@@ -10,4 +10,5 @@ Open `index.html` in a mobile browser and use "Add to Home Screen" so it runs fu
 - Golden tiles that pay bonus coins.
 - 3-star ratings, a lucky chest after every win, and win-streak coin bonuses.
 - Player levels with XP, daily login rewards on a 7-day cycle, and a daily puzzle that pays double.
-- 15 trophies and a shop with hints, shuffles, tile sets and board designs.
+- 18 trophies and a shop with hints, shuffles, 17 tile sets and 13 board designs.
+- Themed boards have falling petals, leaves, bubbles, fireflies, snow or gold dust that scatter when you touch the screen.
