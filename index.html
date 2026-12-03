@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b3326">
-<title>Jade Garden Mahjong</title>
+<title>Beautiful Jennie Darling's Mahjong</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
@@ -19,17 +19,10 @@
    LAYOUT: portrait phone first: thin top bar, board fills the middle, three big thumb buttons at the bottom. */
 :root{color-scheme:dark;--bg1:#1f6b4f;--bg2:#08291e;--ink:#fff6e0;--gold:#f6c945;--red:#d7263d;--panel:rgba(0,0,0,.28);
 --f1:#fffdf5;--f2:#efe3c4;--e1:#dccb9c;--e2:#a98a55}
-:root[data-bg=crimson]{--bg1:#8a1a2b;--bg2:#2a0509}
-:root[data-bg=ocean]{--bg1:#11708f;--bg2:#04202f}
-:root[data-bg=night]{--bg1:#2c3577;--bg2:#06081a}
-:root[data-tiles=jade]{--f1:#f2fff9;--f2:#c6ecdb;--e1:#6cbf9b;--e2:#2b7558}
-:root[data-tiles=rose]{--f1:#fff6f6;--f2:#f5d6da;--e1:#e29aa8;--e2:#a85366}
-:root[data-tiles=midnight]{--f1:#f5f3ff;--f2:#d8d2f6;--e1:#7c6fd0;--e2:#382d86}
-:root[data-tiles=gold]{--f1:#fffbea;--f2:#f6e39c;--e1:#e3b743;--e2:#9c6d06}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:radial-gradient(130% 85% at 50% 28%,var(--bg1),var(--bg2));color:var(--ink);font:16px/1.4 'Baloo 2',system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;background:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 22px)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--pato,.07);background:var(--pat,repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 22px))}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 12px)}
 .hidden{display:none!important}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -56,7 +49,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .fan .tile{position:absolute;top:28px;animation:bob 3.2s ease-in-out infinite}
 .fan::after{content:"";position:absolute;left:10%;right:10%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%)}
 @keyframes bob{50%{translate:0 -7px}}
-h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1;font-weight:800;text-align:center;color:#fff6e0;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 30px rgba(246,201,69,.35)}
+h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;display:grid;gap:4px;font-weight:800;text-align:center;color:#fff6e0;text-shadow:0 4px 0 rgba(0,0,0,.35),0 0 30px rgba(246,201,69,.35)}
+.h1a{font-size:clamp(24px,7.4vw,34px);color:#ffd9e8;text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 24px rgba(255,138,216,.45)}
 .tag{margin:4px 0 0;font-weight:700;color:var(--gold);letter-spacing:.02em;font-size:17px}
 .hb{display:grid;gap:14px;width:100%;max-width:440px;margin:0 auto}
 .play{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;line-height:1.05;animation:glow 2s ease-in-out infinite}
@@ -162,7 +156,7 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1;font-weight:800;text-a
 .it.done{background:rgba(246,201,69,.16)}
 .it.lock{opacity:.6}
 .sw{width:30px;height:40px;border-radius:6px;flex:none;box-shadow:2px 2px 0 var(--e1),3px 3px 0 var(--e2)}
-.bgw{width:40px;height:40px;border-radius:10px;flex:none;border:2px solid rgba(255,255,255,.3)}
+.bgw{width:40px;height:40px;position:relative;overflow:hidden;border-radius:10px;flex:none;border:2px solid rgba(255,255,255,.3)}
 .xpbig{height:14px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden;margin:4px 0 2px}
 .xpbig>div{height:100%;background:linear-gradient(90deg,#7cf0b4,#f6c945);transition:width 1.2s ease-out}
 .xpl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;opacity:.85}
@@ -180,8 +174,8 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1;font-weight:800;text-a
   </div>
   <div class="hero">
     <div class="fan" id="fan"></div>
-    <h1>Jade Garden</h1>
-    <p class="tag">Mahjong solitaire</p>
+    <h1><span class="h1a">Beautiful Jennie Darling's</span><span>Mahjong</span></h1>
+    <p class="tag">Tile-matching solitaire</p>
   </div>
   <div class="hb">
     <button class="btn play" id="playBtn"><span>Play</span><small id="playSub">Level 1</small></button>
@@ -380,10 +374,62 @@ const ACH=[
  ['pl10','Rising star','Reach player level 10',200,()=>S.pl>=10],
  ['st7','Devoted','Play 7 days in a row',250,()=>S.streak>=7],
  ['w50','Master gardener','Win 50 levels',300,()=>S.wins>=50],
+ ['col5','Collector','Own 5 tile sets',150,()=>Object.keys(S.owned).filter(k=>k[0]==='t').length>=5],
+ ['dec5','Interior designer','Own 5 boards',150,()=>Object.keys(S.owned).filter(k=>k[0]==='b').length>=5],
+ ['col16','Curator','Own every tile set',1000,()=>THEMES.every(t=>S.owned['t_'+t[0]])],
 ];
 function checkAch(){let d=0;for(const[id,n,,r,t]of ACH)if(!S.ach[id]&&t()){S.ach[id]=1;save();setTimeout(()=>{toast(`${TROPHY}<div><b>${n}</b><small>Trophy unlocked · +${r} coins</small></div>`);sfx.ach();addCoins(r,innerWidth/2,90)},d);d+=1400}}
-const THEMES=[['ivory','Ivory',0,['#fffdf5','#efe3c4','#dccb9c','#a98a55']],['jade','Jade',200,['#f2fff9','#c6ecdb','#6cbf9b','#2b7558']],['rose','Rose quartz',400,['#fff6f6','#f5d6da','#e29aa8','#a85366']],['midnight','Midnight',600,['#f5f3ff','#d8d2f6','#7c6fd0','#382d86']],['gold','Imperial gold',1000,['#fffbea','#f6e39c','#e3b743','#9c6d06']]];
-const BGS=[['jade','Jade felt',0,'#1f6b4f'],['crimson','Crimson lacquer',300,'#8a1a2b'],['ocean','Deep ocean',500,'#11708f'],['night','Night garden',700,'#2c3577']];
+// Tile sets: [id, name, price, [face light, face shade, edge, deep edge]]
+const THEMES=[
+ ['ivory','Ivory',0,['#fffdf5','#efe3c4','#dccb9c','#a98a55']],
+ ['jade','Jade',200,['#f2fff9','#c6ecdb','#6cbf9b','#2b7558']],
+ ['sakura','Sakura',350,['#fff7fb','#ffd9ea','#f39ac0','#b4497a']],
+ ['rose','Rose quartz',400,['#fff6f6','#f5d6da','#e29aa8','#a85366']],
+ ['sky','Morning sky',450,['#f6fbff','#cfe6fb','#7fb3e6','#2f6aa8']],
+ ['peach','Peach blossom',500,['#fffaf4','#ffdcc0','#f5a878','#b4623a']],
+ ['midnight','Midnight',600,['#f5f3ff','#d8d2f6','#7c6fd0','#382d86']],
+ ['lavender','Lavender',700,['#fbf8ff','#e6dbfa','#b39ae6','#6a4cad']],
+ ['pearl','Pearl',800,['#ffffff','#e8ecf2','#c3cad6','#7d8798']],
+ ['coral','Coral reef',900,['#fff8f3','#ffd2c4','#ff8f78','#c2412f']],
+ ['gold','Imperial gold',1000,['#fffbea','#f6e39c','#e3b743','#9c6d06']],
+ ['ruby','Ruby',1200,['#fff8f8','#f8dada','#d6334a','#7a0f20']],
+ ['sapphire','Sapphire',1200,['#f7faff','#d9e4fb','#2f5fd0','#132f7a']],
+ ['emerald','Emerald',1200,['#f6fff9','#d6f3e0','#1f9a58','#0b4d2a']],
+ ['opal','Opal',1600,['#fdfcff','#dff3ff','#f2b6e5','#8a7bd8']],
+ ['obsidian','Obsidian',1800,['#fafafa','#e2e2e2','#3a3a3a','#0d0d0d']],
+ ['rainbow','Rainbow',3000,['#fffdf8','#fff0f6','#ffd23f','#3fa9ff']],
+];
+const PAT={
+ lattice:'repeating-linear-gradient(45deg,C 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,C 0 1px,transparent 1px 22px)',
+ dots:'radial-gradient(circle,C 1.6px,transparent 2.2px) 0 0/26px 26px',
+ bamboo:'repeating-linear-gradient(90deg,C 0 3px,transparent 3px 46px),repeating-linear-gradient(0deg,transparent 0 70px,C 70px 72px)',
+ waves:'repeating-radial-gradient(circle at 50% 120%,C 0 1px,transparent 1px 26px)',
+ stars:'radial-gradient(circle,C 1.2px,transparent 1.8px) 0 0/37px 41px,radial-gradient(circle,C 2px,transparent 2.6px) 13px 19px/91px 83px',
+ diamonds:'repeating-linear-gradient(60deg,C 0 1px,transparent 1px 30px),repeating-linear-gradient(-60deg,C 0 1px,transparent 1px 30px)',
+ petals:'radial-gradient(ellipse 5px 3px,C 90%,transparent) 0 0/48px 48px,radial-gradient(ellipse 3px 5px,C 90%,transparent) 24px 24px/48px 48px',
+};
+// Boards: [id, name, price, centre colour, edge colour, pattern, pattern colour, pattern opacity]
+const BGS=[
+ ['jade','Jade felt',0,'#1f6b4f','#08291e','lattice','#fff',.07],
+ ['crimson','Crimson lacquer',300,'#8a1a2b','#2a0509','lattice','#fff',.07],
+ ['bamboo','Bamboo grove',400,'#3d7a2a','#0f260b','bamboo','#d8ffb0',.09],
+ ['ocean','Deep ocean',500,'#11708f','#04202f','waves','#fff',.08],
+ ['sakura','Sakura dusk',600,'#b8507a','#3a1028','petals','#ffd6e8',.16],
+ ['lagoon','Teal lagoon',650,'#14a39a','#04302c','dots','#fff',.1],
+ ['night','Night garden',700,'#2c3577','#06081a','stars','#fff',.35],
+ ['lavender','Lavender field',800,'#7a5bb8','#1f1440','bamboo','#f0e6ff',.08],
+ ['temple','Golden temple',900,'#b07a12','#3a2302','lattice','#ffe9a0',.12],
+ ['sunset','Sunset terrace',1000,'#e06a3a','#3b0f3a','waves','#ffd2a0',.1],
+ ['moon','Moonlit lake',1100,'#3b4f7a','#0a0f22','stars','#e8f0ff',.4],
+ ['royal','Royal purple',1200,'#5e2a84','#14051f','diamonds','#f6c945',.12],
+ ['noir','Black and gold',1800,'#2a2a2a','#000000','diamonds','#f6c945',.16],
+];
+(function(){let css='';
+ for(const[id,,,[a,b,c,d]]of THEMES)css+=`:root[data-tiles=${id}]{--f1:${a};--f2:${b};--e1:${c};--e2:${d}}\n`;
+ css+=`:root[data-tiles=rainbow] .tile:not(.sel){box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),inset 2px 2px 0 rgba(255,255,255,.8),1.5px 1.5px 0 #ff5a7a,3px 3px 0 #ffb43f,4.5px 4.5px 0 #ffe23f,6px 6px 0 #3fd49a,7.5px 7.5px 0 #3fa9ff,8px 10px 12px rgba(0,0,0,.45)}\n`;
+ css+=`:root[data-tiles=opal]{--f2:#e8f6ff}:root[data-tiles=opal] .tile:not(.gold){background:linear-gradient(150deg,#fff 20%,#ffe6f6 45%,#dff3ff 70%,#e9ffe9)}\n`;
+ for(const[id,,,a,b,pt,pc,po]of BGS)css+=`:root[data-bg=${id}]{--bg1:${a};--bg2:${b};--pat:${PAT[pt].replaceAll('C',pc)};--pato:${po}}\n`;
+ const st=document.createElement('style');st.textContent=css;document.head.appendChild(st)})();
 function applyLook(){document.documentElement.dataset.tiles=S.theme;document.documentElement.dataset.bg=S.bg}
 
 /* ---------- game ---------- */
@@ -554,18 +600,19 @@ function dailyReward(){
 }
 function shop(){
   const sw=c=>`<span class="sw" style="background:linear-gradient(150deg,${c[0]} 30%,${c[1]});--e1:${c[2]};--e2:${c[3]}"></span>`;
-  const row=(kind,[id,nm,price,look])=>{const k=kind+'_'+id,own=S.owned[k],eq=(kind==='t'?S.theme:S.bg)===id;return`<div class="it">${kind==='t'?sw(look):`<span class="bgw" style="background:radial-gradient(${look},#000)"></span>`}<div class="nm">${nm}<small>${own?(eq?'Equipped':'Owned'):price+' coins'}</small></div><button class="btn ${own?'ghost':'gold'}" data-k="${kind}" data-id="${id}" data-p="${price}" ${eq?'disabled':''}>${eq?'In use':own?'Use':'Buy'}</button></div>`};
+  const bgPrev=id=>{const b=BGS.find(x=>x[0]===id);return`<span class="bgw" style="background:radial-gradient(circle at 50% 35%,${b[3]},${b[4]})"><span style="position:absolute;inset:0;opacity:${Math.min(.5,b[7]*2.5)};background:${PAT[b[5]].replaceAll('C',b[6])}"></span></span>`};
+  const row=(kind,[id,nm,price,look])=>{const k=kind+'_'+id,own=S.owned[k],eq=(kind==='t'?S.theme:S.bg)===id;return`<div class="it">${kind==='t'?sw(look):bgPrev(id)}<div class="nm">${nm}<small>${own?(eq?'Equipped':'Owned'):price+' coins'}</small></div><button class="btn ${own?'ghost':'gold'}" data-k="${kind}" data-id="${id}" data-p="${price}" ${eq?'disabled':''}>${eq?'In use':own?'Use':'Buy'}</button></div>`};
   const html=()=>`<h2>Shop</h2><p class="sub">You have <b>${S.coins}</b> coins</p><h3>Power-ups</h3><div class="list">
    <div class="it"><div class="nm">1 hint<small>You have ${S.hints}</small></div><button class="btn gold" data-b="h1">30</button></div>
    <div class="it"><div class="nm">5 hints<small>Save 30 coins</small></div><button class="btn gold" data-b="h5">120</button></div>
    <div class="it"><div class="nm">1 shuffle<small>You have ${S.shuffles}</small></div><button class="btn gold" data-b="s1">50</button></div></div>
    <h3>Tile sets</h3><div class="list">${THEMES.map(t=>row('t',t)).join('')}</div>
-   <h3>Tables</h3><div class="list">${BGS.map(t=>row('b',t)).join('')}</div>
+   <h3>Boards</h3><div class="list">${BGS.map(t=>row('b',t)).join('')}</div>
    <button class="btn ghost wide" style="margin-top:16px" data-close="1">Done</button>`;
   modal(html(),(c,close)=>{const wire=()=>{
     c.querySelector('[data-close]').onclick=()=>{close();renderHome()};
     c.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const P={h1:[30,()=>S.hints++],h5:[120,()=>S.hints+=5],s1:[50,()=>S.shuffles++]}[b.dataset.b];if(S.coins<P[0]){toast(`<div><b>Not enough coins</b><small>Win levels and open chests to earn more</small></div>`);sfx.bad();return}S.coins-=P[0];P[1]();save();sfx.coin();const[x,y]=center(b);burst(x,y,['#f6c945','#fff'],20,6);redraw()});
-    c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,id=b.dataset.id,p=+b.dataset.p,ok=k+'_'+id;if(!S.owned[ok]){if(S.coins<p){toast(`<div><b>Need ${p-S.coins} more coins</b><small>Keep playing to unlock it!</small></div>`);sfx.bad();return}S.coins-=p;S.owned[ok]=1;sfx.ach();const[x,y]=center(b);burst(x,y,['#f6c945','#fff','#ff8ad8'],40,8)}if(k==='t')S.theme=id;else S.bg=id;save();applyLook();redraw()});
+    c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,id=b.dataset.id,p=+b.dataset.p,ok=k+'_'+id;if(!S.owned[ok]){if(S.coins<p){toast(`<div><b>Need ${p-S.coins} more coins</b><small>Keep playing to unlock it!</small></div>`);sfx.bad();return}S.coins-=p;S.owned[ok]=1;sfx.ach();const[x,y]=center(b);burst(x,y,['#f6c945','#fff','#ff8ad8'],40,8);bigWord('Unlocked!');checkAch()}if(k==='t')S.theme=id;else S.bg=id;save();applyLook();redraw()});
   };const redraw=()=>{c.innerHTML=html();updCoins();wire()};wire()});
 }
 function trophies(){
