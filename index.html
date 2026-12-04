@@ -56,6 +56,13 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .hb{display:grid;gap:14px;width:100%;max-width:440px;margin:0 auto}
 .play{min-height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:28px;line-height:1.05;animation:glow 2s ease-in-out infinite}
 .play small{font-size:15px;font-weight:600;opacity:.92}
+.ttb{min-height:60px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px;line-height:1.05;background:linear-gradient(#5b7cff,#3a2fd0);box-shadow:0 5px 0 #1f1680,0 10px 18px rgba(0,0,0,.35)}
+.ttb:active{box-shadow:0 1px 0 #1f1680}
+.ttb .ico{width:32px;height:32px}
+.ttb span{display:flex;flex-direction:column;align-items:flex-start}
+.ttb small{font-size:14px;font-weight:600;opacity:.92}
+@media (max-height:760px){.fan{height:112px;transform:scale(.78);margin:-14px 0 -8px}.play{min-height:66px}}
+@media (max-height:700px){.fan{display:none}h1{font-size:40px}.hb{gap:11px}}
 @keyframes glow{50%{box-shadow:0 5px 0 #7d0718,0 0 34px rgba(255,90,100,.65)}}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .row3 .btn{font-size:16px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:62px;position:relative}
@@ -74,6 +81,13 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .ginfo{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:700;font-size:16px;gap:8px}
 .ginfo b{font-size:20px}
 .combo{font-weight:800;color:var(--gold);font-size:20px;text-shadow:0 0 12px rgba(246,201,69,.6)}
+.tbar{position:relative;height:14px;border-radius:8px;margin-top:6px;overflow:hidden;background:rgba(0,0,0,.35)}
+.tbar>div{height:100%;width:100%;border-radius:8px;background:linear-gradient(90deg,#3fd4ff,#7cf0b4);transition:width .1s linear}
+.tbar.warn>div{background:linear-gradient(90deg,#ffb43f,#ffe37d)}
+.tbar.crit>div{background:linear-gradient(90deg,#ff3b4f,#ff8a5a);animation:crit .5s ease-in-out infinite}
+@keyframes crit{50%{filter:brightness(1.6)}}
+#gTime.crit{color:#ff6b7a;font-size:22px;font-weight:800;text-shadow:0 0 12px rgba(255,60,80,.8)}
+.float.time{color:#7ff3ff;font-size:22px}
 .cbar{height:5px;border-radius:4px;margin-top:4px;overflow:hidden;background:rgba(0,0,0,.2)}
 .cbar>div{height:100%;width:0;background:var(--gold);box-shadow:0 0 10px var(--gold)}
 #stage{flex:1;position:relative;min-height:0;margin:6px -6px}
@@ -182,6 +196,7 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
   </div>
   <div class="hb">
     <button class="btn play" id="playBtn"><span>Play</span><small id="playSub">Level 1</small></button>
+    <button class="btn ttb" id="ttBtn"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5" fill="#fff6e0"/><circle cx="12" cy="13.5" r="6.5" fill="none" stroke="#3a2fd0" stroke-width="1.4" stroke-dasharray="1 2.4"/><path d="M12 13.5V9M12 13.5l3 2" stroke="#d7263d" stroke-width="2" stroke-linecap="round"/><rect x="9.5" y="2" width="5" height="2.6" rx="1" fill="#fff6e0"/><path d="M19 5.5l1.8 1.8" stroke="#fff6e0" stroke-width="2.2" stroke-linecap="round"/></svg><span>Time trial<small id="ttSub">Level 1</small></span></button>
     <div class="row3">
       <button class="btn gold" id="dailyBtn"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#5a3500"/><rect x="5" y="9" width="14" height="10" rx="1.5" fill="#ffe37d"/><rect x="7" y="2" width="2.5" height="6" rx="1" fill="#5a3500"/><rect x="14.5" y="2" width="2.5" height="6" rx="1" fill="#5a3500"/><path d="M12 10.5l1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4z" fill="#d7263d"/></svg><span>Daily</span><span class="dot hidden" id="dailyDot"></span></button>
       <button class="btn ghost" id="shopBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z" fill="#f6c945"/><path d="M8 9V7a4 4 0 0 1 8 0v2" stroke="#fff6e0" stroke-width="2" fill="none"/></svg><span>Shop</span></button>
@@ -194,6 +209,7 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
     <button class="tg" data-k="vib">Vibration</button>
     <button class="tg" data-k="hl">Dim blocked tiles</button>
     <button class="tg" data-k="amb">Board effects</button>
+    <button class="tg" data-k="music">Music</button>
     <button class="tg" id="helpBtn">How to play</button>
   </div>
 </section>
@@ -205,6 +221,7 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
     <div class="pill"><svg class="ico"><use href="#coin"/></svg><b id="gCoins">0</b></div>
   </div>
   <div class="ginfo"><span>Score <b id="gScore">0</b></span><span class="combo" id="gCombo"></span><span id="gTime">0:00</span></div>
+  <div class="tbar hidden" id="gTb"><div id="gTbar"></div></div>
   <div class="cbar"><div id="gCbar"></div></div>
   <div id="stage"><div id="board"></div></div>
   <div class="tools">
@@ -239,7 +256,8 @@ const TROPHY='<svg class="ico" style="width:34px;height:34px"><use href="#trophy
 /* ---------- save ---------- */
 const KEY='jadeGardenMahjong1';
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-const S=Object.assign({level:1,coins:100,hints:3,shuffles:2,xp:0,pl:1,stars:{},wins:0,matches:0,bestCombo:0,golds:0,three:0,fast:0,pure:0,streak:0,lastDay:'',ach:{},theme:'ivory',bg:'jade',owned:{t_ivory:1,b_jade:1},sound:1,vib:1,hl:1,dailyDone:'',dailies:0,winStreak:0,seenHelp:0,amb:1},saved||{});
+const S=Object.assign({level:1,coins:100,hints:3,shuffles:2,xp:0,pl:1,stars:{},wins:0,matches:0,bestCombo:0,golds:0,three:0,fast:0,pure:0,streak:0,lastDay:'',ach:{},theme:'ivory',bg:'jade',owned:{t_ivory:1,b_jade:1},sound:1,vib:1,hl:1,dailyDone:'',dailies:0,winStreak:0,seenHelp:0,amb:1,music:1,tt:{level:1,stars:{},best:0},seenTT:0},saved||{});
+if(!S.tt||typeof S.tt!=='object')S.tt={level:1,stars:{},best:0};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const dayStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dayStr(d)};
@@ -266,7 +284,35 @@ const sfx={
   chest(){[392,523,659,784,1047,1319,1568].forEach((f,i)=>tone(f,.15,'square',.04,i*.035))},
   shuffle(){for(let i=0;i<8;i++)tone(400+Math.random()*900,.05,'square',.03,i*.035)},
   ach(){[784,1047,1319,1568].forEach((f,i)=>tone(f,.25,'triangle',.12,i*.08))},
+  tick(hi){tone(hi?1760:1320,.06,'square',.06)},
+  fail(){[523,466,415,349,262].forEach((f,i)=>tone(f,.32,'sawtooth',.07,i*.14))},
 };
+
+/* ---------- arcade soundtrack (time trial): a chiptune loop whose tempo climbs as the clock runs down ---------- */
+const MUS={on:false,step:0,next:0,timer:null,g:null,noise:null};
+const ROOT=[45,41,48,43];                                   // A2 F2 C3 G2 (Am F C G)
+const CHD=[[57,60,64],[53,57,60],[55,60,64],[55,59,62]];
+const _=0,MEL=[76,_,74,_,72,_,74,76,_,79,_,76,74,_,72,_, 72,_,74,_,76,_,77,_,76,_,74,_,72,_,69,_, 76,_,79,_,84,_,79,_,76,_,79,81,79,_,76,_, 74,_,76,_,79,_,76,_,74,_,71,_,74,_,79,_];
+const mf=m=>440*2**((m-69)/12);
+function mNote(f,t,d,type,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(MUS.g);o.start(t);o.stop(t+d+.02)}
+function mNoise(t,d,hp,v){const a=AC;if(!MUS.noise){const b=a.createBuffer(1,a.sampleRate*.3,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;MUS.noise=b}const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=MUS.noise;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(f).connect(g).connect(MUS.g);s.start(t);s.stop(t+d+.02)}
+function mKick(t){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(MUS.g);o.start(t);o.stop(t+.18)}
+const timeLeft=()=>G&&G.tt?Math.max(0,G.limit-G.el):Infinity;
+function musBpm(){if(!G||!G.tt)return 120;const f=Math.max(0,Math.min(1,G.el/G.limit));return 116+f*84+(timeLeft()<10000?24:0)}
+function musStep(i,t,spb){
+  const bar=Math.floor(i/16),s=i%16,urg=timeLeft()<10000,tr=urg?3:0,f=m=>mf(m+tr);
+  if(s%4===0)mKick(t);
+  if(s===4||s===12)mNoise(t,.13,1200,.22);
+  if(s%2===1)mNoise(t,.035,7000,.07);else if(urg)mNoise(t,.025,8000,.04);
+  if(s%2===0)mNote(f(ROOT[bar]+(s%4===2?12:0)),t,spb*1.7,'triangle',.32);
+  mNote(f(CHD[bar][s%3]+12),t,spb*.8,'square',.028);
+  if(MEL[i])mNote(f(MEL[i]),t,spb*1.8,'square',.065);
+  if(urg&&MEL[i])mNote(f(MEL[i]+12),t,spb*1.2,'triangle',.03);
+}
+function musSched(){const a=AC;if(!a||!MUS.on)return;if(mOpen||!G||G.done||document.hidden){MUS.next=a.currentTime+.05;return}
+  while(MUS.next<a.currentTime+.12){const spb=60/musBpm()/4;musStep(MUS.step,MUS.next,spb);MUS.next+=spb;MUS.step=(MUS.step+1)%64}}
+function musStart(){if(!S.music||MUS.on)return;const a=ac();if(!a)return;MUS.on=true;MUS.g=a.createGain();MUS.g.gain.value=.45;MUS.g.connect(a.destination);MUS.step=0;MUS.next=a.currentTime+.1;MUS.timer=setInterval(musSched,25)}
+function musStop(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);const g=MUS.g;try{g.gain.setTargetAtTime(0,AC.currentTime,.04)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},400)}
 const buzz=p=>{if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
 
 /* ---------- tile faces ---------- */
@@ -382,6 +428,9 @@ const ACH=[
  ['w50','Master gardener','Win 50 levels',300,()=>S.wins>=50],
  ['col5','Collector','Own 5 tile sets',150,()=>Object.keys(S.owned).filter(k=>k[0]==='t').length>=5],
  ['dec5','Interior designer','Own 5 boards',150,()=>Object.keys(S.owned).filter(k=>k[0]==='b').length>=5],
+ ['tt1','Beat the clock','Clear a time trial level',50,()=>S.tt.level>=2],
+ ['ttph','Photo finish','Clear a time trial with under 5 seconds left',100,()=>S.ttPhoto],
+ ['tt10','Speed demon','Reach time trial level 10',250,()=>S.tt.level>=10],
  ['col16','Curator','Own every tile set',1000,()=>THEMES.every(t=>S.owned['t_'+t[0]])],
 ];
 function checkAch(){let d=0;for(const[id,n,,r,t]of ACH)if(!S.ach[id]&&t()){S.ach[id]=1;save();setTimeout(()=>{toast(`${TROPHY}<div><b>${n}</b><small>Trophy unlocked · +${r} coins</small></div>`);sfx.ach();addCoins(r,innerWidth/2,90)},d);d+=1400}}
@@ -494,25 +543,33 @@ addEventListener('pointerup',()=>{lastPush=null},{capture:true,passive:true});
 const TW=48,TH=64,UX=24,UY=32,DX=5,DY=6,COMBO_MS=4200;
 let G=null;
 const board=$('#board');
-function startGame(daily){
+const ttLimit=(lvl,n)=>{const np=n/2;return Math.round((np*Math.max(3.2,5.2-(lvl-1)*.12)+10))*1000};
+function startGame(mode){
+  if(mode===true)mode='daily';if(!mode)mode='classic';
+  const daily=mode==='daily',tt=mode==='tt';
   let spec,r=Math.random;
-  if(daily){r=rng(hashStr('jg'+dayStr()));spec={lay:LAYOUTS[3+Math.floor(r()*5)],kinds:30,flowers:true}}else spec=levelSpec(S.level);
+  if(daily){r=rng(hashStr('jg'+dayStr()));spec={lay:LAYOUTS[3+Math.floor(r()*5)],kinds:30,flowers:true}}else spec=levelSpec(tt?S.tt.level:S.level);
   const pos=buildLayout(spec.lay),np=pos.length/2;
   const kinds=shuf(KINDS.slice(),r).slice(0,spec.kinds);if(spec.flowers)kinds.unshift('F','S');
   const pairs=[];for(let i=0;i<np;i++){const k=kinds[i%kinds.length];if(k==='F'||k==='S'){const a=shuf([1,2,3,4],r);pairs.push([k+a[0],k+a[1]])}else pairs.push([k,k])}
   const dealt=deal(pos,pairs,r)||(()=>{const fl=shuf(pairs.flat(),r);return pos.map((p,i)=>({f:fl[i],pid:-1}))})();
   const goldP=new Set();const gN=np>30?2:1;while(goldP.size<gN)goldP.add(Math.floor(Math.random()*np));
-  G={on:true,daily,name:spec.lay.name,tiles:pos.map((p,i)=>({...p,id:i,f:dealt[i].f,gold:goldP.has(dealt[i].pid),alive:true})),sel:null,score:0,combo:0,maxCombo:0,last:0,hist:[],helped:false,paid:new Set(),t0:performance.now(),done:false,matched:0};
+  G={on:true,daily,tt,mode,el:0,lastT:performance.now(),limit:tt?ttLimit(S.tt.level,pos.length):0,extended:false,lastSec:-1,name:spec.lay.name,tiles:pos.map((p,i)=>({...p,id:i,f:dealt[i].f,gold:goldP.has(dealt[i].pid),alive:true})),sel:null,score:0,combo:0,maxCombo:0,last:0,hist:[],helped:false,paid:new Set(),t0:performance.now(),done:false,matched:0};
   board.innerHTML='';
   for(const t of G.tiles){const e=document.createElement('div');e.className='tile'+(t.gold?' gold':'');e.innerHTML=face(t.f);e.addEventListener('pointerdown',ev=>{ev.preventDefault();tap(t)});t.el=e;board.appendChild(e)}
   layoutBoard(G.tiles);
-  $('#gLvl').textContent=daily?`Daily puzzle · ${spec.lay.name}`:`Level ${S.level} · ${spec.lay.name}`;
+  $('#gLvl').textContent=daily?`Daily puzzle · ${spec.lay.name}`:tt?`Time trial ${S.tt.level} · ${spec.lay.name}`:`Level ${S.level} · ${spec.lay.name}`;
+  $('#gTb').classList.toggle('hidden',!tt);$('#gTb').className='tbar'+(tt?'':' hidden');$('#gTime').classList.remove('crit');
   $('#home').classList.add('hidden');$('#game').classList.remove('hidden');
   board.parentNode.classList.toggle('dim',!!S.hl);
   updHud();fit();refreshFree();setCombo(0);
-  clearInterval(G.timer);G.timer=setInterval(tick,500);tick();
+  startClock();musStop();
   if(!S.seenHelp){S.seenHelp=1;save();showHelp()}
+  if(tt&&!S.seenTT){S.seenTT=1;save();modal(`<h2>Time trial</h2><div class="help"><div>Clear the board before the clock runs out. The faster you finish, the more stars you earn.</div><div>Combos of 3 or more add <b style="color:#7ff3ff">+1 second</b> each.</div><div>The music speeds up as time runs low!</div></div><button class="btn gold wide" data-close="1">Start the clock</button>`)}
+  if(tt)musStart();
 }
+function startClock(){clearInterval(G.timer);G.lastT=performance.now();G.timer=setInterval(tick,100);tick()}
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function layoutBoard(ts){
   let minL=1e9,minT=1e9,maxL=-1e9,maxT=-1e9;
   for(const t of ts){t.l=t.x*UX-t.z*DX;t.t=t.y*UY-t.z*DY;minL=Math.min(minL,t.l);minT=Math.min(minT,t.t);maxL=Math.max(maxL,t.l);maxT=Math.max(maxT,t.t)}
@@ -527,7 +584,25 @@ function flatten(al){
   board.style.transition='transform .45s';layoutBoard(al);fit();setTimeout(()=>{al.forEach(t=>t.el.classList.remove('mv'));board.style.transition=''},500);
 }
 function fit(){if(!G)return;const st=$('#stage'),W=st.clientWidth,H=st.clientHeight;const s=Math.min(W/G.bw,H/G.bh,1.7);board.style.transform=`translate(${(W-G.bw*s)/2}px,${(H-G.bh*s)/2}px) scale(${s})`}
-function tick(){if(!G||G.done)return;const s=Math.floor((performance.now()-G.t0)/1000);$('#gTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function tick(){
+  if(!G||G.done)return;const now=performance.now(),dt=now-G.lastT;G.lastT=now;
+  if(!mOpen&&!document.hidden)G.el+=Math.min(dt,250);
+  const te=$('#gTime');
+  if(!G.tt){const s=Math.floor(G.el/1000);te.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');return}
+  const rem=G.limit-G.el,fr=Math.max(0,rem/G.limit);te.textContent=fmt(rem);
+  $('#gTbar').style.width=(fr*100)+'%';const tb=$('#gTb');tb.classList.toggle('warn',fr<=.5&&rem>10000);tb.classList.toggle('crit',rem<=10000);te.classList.toggle('crit',rem<=10000);
+  const sec=Math.ceil(rem/1000);if(rem<=10000&&sec!==G.lastSec&&sec>0){G.lastSec=sec;sfx.tick(sec<=3);bump(te);if(sec<=3)buzz(20)}
+  if(rem<=0)timeUp();
+}
+async function timeUp(){
+  G.done=true;clearInterval(G.timer);musStop();sfx.fail();buzz([60,40,60]);
+  if(G.sel){G.sel.el.classList.remove('sel');G.sel=null}
+  const left=alive().length/2,tot=G.tiles.length/2,pct=Math.round(G.matched/tot*100),cost=40;
+  const res=await modal(`<h2>Time's up!</h2><p class="sub">You cleared ${G.matched} of ${tot} pairs. Only ${left} to go!</p><div class="xpbig" style="height:18px"><div style="width:${pct}%"></div></div><div class="xpl"><span>${pct}% cleared</span><span>Score ${G.score.toLocaleString()}</span></div>
+  <div style="display:grid;gap:10px;margin-top:16px">${G.extended?'':`<button class="btn gold wide" id="tx" ${S.coins<cost?'disabled':''}>+20 seconds · ${cost} coins</button>`}<div class="mrow"><button class="btn ghost" data-close="home">Menu</button><button class="btn" data-close="retry">Try again</button></div></div>`,(c,close)=>{const b=c.querySelector('#tx');if(b)b.onclick=()=>{S.coins-=cost;save();updCoins();sfx.coin();close('extend')}});
+  if(res==='extend'){G.done=false;G.extended=true;G.limit=G.el+20000;G.lastSec=-1;floatText(innerWidth/2,innerHeight/2,'+20s','big time');startClock();musStart();return}
+  if(res==='retry')startGame('tt');else showHome();
+}
 const alive=()=>G.tiles.filter(t=>t.alive);
 const isFree=t=>freeIn(t,alive());
 function refreshFree(){const a=alive();for(const t of a)t.el.classList.toggle('blk',!freeIn(t,a))}
@@ -562,6 +637,7 @@ function match(a,b){
   G.hist.push({a,b,pts});
   setCombo(G.combo);updHud();refreshFree();
   if(G.combo===5||G.combo===10||G.combo===20)checkAch();
+  if(G.tt&&G.combo>=3){G.limit+=1000;floatText((ax+bx)/2,(ay+by)/2+30,'+1s','time')}
   if(!alive().length){win();return}
   if(!findPair()){setTimeout(()=>{if(G&&!G.done&&!findPair()){toast(`<div><b>No moves left</b><small>Free shuffle!</small></div>`);doShuffle(true)}},700)}
   else if(alive().length<=6&&alive().length+2>6)toast(`<div><b>Almost there!</b><small>Just ${alive().length/2} pairs to go</small></div>`);
@@ -597,26 +673,27 @@ function outOf(t){
 function chestRoll(){const T=[[30,'c',15],[24,'c',30],[16,'c',60],[12,'h',1],[10,'s',1],[6,'c',150],[2,'c',500]];let v=Math.random()*100;for(const[w,t,n]of T){if((v-=w)<0)return{t,n}}return{t:'c',n:15}}
 const chestLbl=o=>o.t==='c'?`${o.n}<br>coins`:o.t==='h'?`+1<br>hint`:`+1<br>shuffle`;
 async function win(){
-  G.done=true;clearInterval(G.timer);
-  const secs=Math.round((performance.now()-G.t0)/1000),np=G.tiles.length/2,daily=G.daily;
-  const stars=secs<=np*3.5?3:secs<=np*7?2:1;
-  const ws=daily?S.winStreak:S.winStreak+1,mult=1+Math.min(Math.max(ws-1,0),5)*.1;
-  const base=10+Math.floor(np/3),sc=stars*5,cc=G.maxCombo*2,tot=Math.round((base+sc+cc)*mult*(daily?2:1));
-  const lvl=S.level;
-  S.wins++;if(!daily)S.winStreak++;if(stars===3)S.three++;if(secs<60)S.fast=1;if(G.tiles.length>=60&&!G.helped)S.pure=1;
-  if(daily){S.dailyDone=dayStr();S.dailies++}else{S.stars[lvl]=Math.max(S.stars[lvl]||0,stars);S.level++}
+  G.done=true;clearInterval(G.timer);musStop();
+  const secs=Math.round(G.el/1000),np=G.tiles.length/2,daily=G.daily,tt=G.tt,rem=tt?G.limit-G.el:0;
+  const stars=tt?(G.el<=G.limit*.5?3:G.el<=G.limit*.75?2:1):(secs<=np*3.5?3:secs<=np*7?2:1);
+  const ws=(daily||tt)?S.winStreak:S.winStreak+1,mult=tt?1:1+Math.min(Math.max(ws-1,0),5)*.1;
+  const tb=tt?Math.ceil(rem/1000):0;
+  const base=10+Math.floor(np/3),sc=stars*(tt?8:5),cc=G.maxCombo*2,tot=Math.round((base+sc+cc+tb)*mult*(daily?2:1));
+  const lvl=tt?S.tt.level:S.level;
+  S.wins++;if(!daily&&!tt)S.winStreak++;if(stars===3)S.three++;if(secs<60)S.fast=1;if(G.tiles.length>=60&&!G.helped)S.pure=1;
+  if(daily){S.dailyDone=dayStr();S.dailies++}else if(tt){S.tt.stars[lvl]=Math.max(S.tt.stars[lvl]||0,stars);S.tt.level++;if(rem<5000)S.ttPhoto=1}else{S.stars[lvl]=Math.max(S.stars[lvl]||0,stars);S.level++}
   const oldPl=S.pl,oldPct=S.xp/xpNeed(S.pl)*100;const ups=addXP(G.score);save();
   sfx.win();confetti();buzz([30,50,30,50,60]);
   const ch=[chestRoll(),chestRoll(),chestRoll()];
-  const lines=[['Clear',base],[`${stars} star${stars>1?'s':''}`,sc],[`Best combo x${G.maxCombo}`,cc]];
-  const html=`<h2>${daily?'Daily puzzle done!':`Level ${lvl} clear!`}</h2>
+  const lines=[['Clear',base],[`${stars} star${stars>1?'s':''}`,sc],[`Best combo x${G.maxCombo}`,cc]];if(tt)lines.push([`Time left ${fmt(rem)}`,tb]);
+  const html=`<h2>${daily?'Daily puzzle done!':tt?(rem<5000?'Photo finish!':`Time trial ${lvl} clear!`):`Level ${lvl} clear!`}</h2>`+(tt?`<p class="sub" style="margin:4px 0 0">${stars===3?'Lightning fast!':stars===2?'Quick work!':'Just made it!'}</p>`:'')+`
   <div class="stars">${[0,1,2].map(i=>`<svg data-i="${i}"><use href="#nostar"/></svg>`).join('')}</div>
-  <p class="sub">Score <b id="wScore">0</b> · ${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</p>
+  <p class="sub">Score <b id="wScore">0</b> · ${tt?`${fmt(G.el)} of ${fmt(G.limit)}`:Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')}</p>
   <div class="lines">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws} · x${mult.toFixed(1)}</span><span>bonus</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}<div class="tot"><span>Coins</span><span>+${tot}</span></div></div>
   <div class="xpl"><span>Player level <b id="wPl">${oldPl}</b></span><span>+${G.score} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div>
   <h3>Pick a lucky chest!</h3>
   <div class="chests">${ch.map((_,i)=>`<button class="chest wig" data-c="${i}"><svg><use href="#chest"/></svg><span>?</span></button>`).join('')}</div>
-  <div class="mrow"><button class="btn ghost" id="wHome" disabled>Menu</button><button class="btn gold" id="wNext" disabled>${daily?'Play levels':'Next level'}</button></div>`;
+  <div class="mrow"><button class="btn ghost" id="wHome" disabled>Menu</button><button class="btn gold" id="wNext" disabled>${daily?'Play levels':tt?'Next time trial':'Next level'}</button></div>`;
   const res=await modal(html,(c,close)=>{
     c.querySelectorAll('.stars svg').forEach((s,i)=>{if(i<stars)setTimeout(()=>{s.innerHTML='<use href="#star"/>';s.classList.add('on');sfx.star(i);const[x,y]=center(s);burst(x,y,['#f6c945','#fff','#ffe37d'],26,7);buzz(20)},400+i*380)});
     const ws=c.querySelector('#wScore'),totEl=c.querySelector('.tot'),xb=c.querySelector('#wXp'),plEl=c.querySelector('#wPl');const t0=performance.now();(function cnt(){const k=Math.min(1,(performance.now()-t0)/1000);ws.textContent=Math.round(G.score*k).toLocaleString();if(k<1)requestAnimationFrame(cnt)})();
@@ -636,14 +713,15 @@ async function win(){
   });
   if(ups){const rc=40+S.pl*10;await modal(`<h2>Level up!</h2><div class="big" style="margin:14px 0">${S.pl}</div><p class="sub">You reached player level ${S.pl}. Here's a reward:</p><div class="lines"><div><span>Coins</span><span>+${rc}</span></div><div><span>Hint</span><span>+1</span></div></div><button class="btn gold wide" id="lc">Collect</button>`,(c,close)=>{confetti(100);sfx.ach();c.querySelector('#lc').onclick=()=>{const[x,y]=center(c.querySelector('#lc'));S.hints++;addCoins(rc,x,y);close()}})}
   checkAch();
-  if(res==='next'&&!daily)startGame(false);else showHome();
+  if(res==='next'&&!daily)startGame(tt?'tt':'classic');else showHome();
 }
-function leaveGame(){if(G){clearInterval(G.timer);G.on=false}showHome()}
-function showHome(){if(G){clearInterval(G.timer);G.on=false}$('#game').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
+function leaveGame(){if(G){clearInterval(G.timer);G.on=false}musStop();showHome()}
+function showHome(){if(G){clearInterval(G.timer);G.on=false}musStop();$('#game').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
 
 /* ---------- home & menus ---------- */
 function renderHome(){
   $('#hPL').textContent=S.pl;$('#hXP').style.width=Math.min(100,S.xp/xpNeed(S.pl)*100)+'%';updCoins();$('#hStreak b').textContent=S.streak;
+  const ts=levelSpec(S.tt.level);$('#ttSub').textContent=`Level ${S.tt.level} · ${ts.lay.name} · ${fmt(ttLimit(S.tt.level,ts.lay.n))} limit`;
   const sp=levelSpec(S.level);$('#playSub').textContent=`Level ${S.level} · ${sp.lay.name} · ${sp.lay.n} tiles`;
   $('#dailyDot').classList.toggle('hidden',S.dailyDone===dayStr());
   const st=Object.values(S.stars).reduce((a,b)=>a+b,0);$('#sStars').textContent=`${st} stars`;$('#sWins').textContent=`${S.wins} wins`;$('#sCombo').textContent=`Best combo x${S.bestCombo}`;
@@ -683,17 +761,18 @@ function showHelp(){
 }
 
 /* ---------- wiring ---------- */
-$('#playBtn').onclick=()=>{ac();startGame(false)};
-$('#dailyBtn').onclick=()=>{ac();if(S.dailyDone===dayStr()){modal(`<h2>Daily puzzle</h2><p class="sub">You finished today's puzzle. A new one unlocks tomorrow!</p><button class="btn gold wide" data-close="1">OK</button>`);return}startGame(true)};
+$('#playBtn').onclick=()=>{ac();startGame('classic')};
+$('#ttBtn').onclick=()=>{ac();startGame('tt')};
+$('#dailyBtn').onclick=()=>{ac();if(S.dailyDone===dayStr()){modal(`<h2>Daily puzzle</h2><p class="sub">You finished today's puzzle. A new one unlocks tomorrow!</p><button class="btn gold wide" data-close="1">OK</button>`);return}startGame('daily')};
 $('#shopBtn').onclick=()=>{ac();shop()};
 $('#achBtn').onclick=()=>{ac();trophies()};
 $('#helpBtn').onclick=showHelp;
-document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='sound'&&S.sound){ac();sfx.coin()}});
+document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music)musStop();if(k==='sound'&&S.sound){ac();sfx.coin()}});
 $('#undoBtn').onclick=undo;$('#hintBtn').onclick=hint;$('#shufBtn').onclick=()=>doShuffle(false);
-$('#backBtn').onclick=()=>{if(!G||G.done)return leaveGame();modal(`<h2>Leave level?</h2><p class="sub">${S.winStreak>1?`Your ${S.winStreak}-win streak bonus will be lost!`:'Your progress on this board will be lost.'}</p><div class="mrow"><button class="btn ghost" id="lv">Leave</button><button class="btn gold" data-close="0">Keep playing</button></div>`,(c,close)=>{c.querySelector('#lv').onclick=()=>{if(!G.daily)S.winStreak=0;save();close();leaveGame()}})};
+$('#backBtn').onclick=()=>{if(!G||G.done)return leaveGame();modal(`<h2>Leave level?</h2><p class="sub">${G.tt?'Your time trial run will end.':S.winStreak>1?`Your ${S.winStreak}-win streak bonus will be lost!`:'Your progress on this board will be lost.'}</p><div class="mrow"><button class="btn ghost" id="lv">Leave</button><button class="btn gold" data-close="0">Keep playing</button></div>`,(c,close)=>{c.querySelector('#lv').onclick=()=>{if(!G.daily&&!G.tt)S.winStreak=0;save();close();leaveGame()}})};
 addEventListener('resize',()=>{sizeFx();ambSize();fit()});
 sizeFx();ambSize();applyLook();buildFan();renderHome();dailyReward();checkAch();
-window.__mj={S,get G(){return G},findPair,match,startGame,get amb(){return AP}};
+window.__mj={S,get G(){return G},findPair,match,startGame,get amb(){return AP},get mus(){return MUS.on?MUS.step:-1}};
 }
 </script>
 </body>
