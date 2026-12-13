@@ -475,8 +475,11 @@ function toast(html){const t=document.createElement('div');t.className='toast';t
 
 /* ---------- modal queue ---------- */
 const MQ=[];let mOpen=false;
+// A pop-up that opens under a finger (e.g. the win screen after the last match) must not take that same touch as a tap.
+let lastDown=0;addEventListener('pointerdown',()=>{lastDown=performance.now()},{capture:true,passive:true});
+$('#mcard').addEventListener('click',e=>{const t0=$("#mcard")._t0||0;if(e.detail&&(lastDown<t0||performance.now()-t0<250)){e.stopPropagation();e.preventDefault()}},true);
 function modal(html,mount){return new Promise(res=>{MQ.push({html,mount,res});if(!mOpen)nextModal()})}
-function nextModal(){const m=MQ.shift();const box=$('#modal');if(!m){mOpen=false;box.classList.add('hidden');return}mOpen=true;box.classList.remove('hidden');const c=$('#mcard');c.innerHTML=m.html;c.scrollTop=0;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');let done=false;const close=v=>{if(done)return;done=true;m.res(v);nextModal()};c.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));m.mount&&m.mount(c,close)}
+function nextModal(){const m=MQ.shift();const box=$('#modal');if(!m){mOpen=false;box.classList.add('hidden');return}mOpen=true;box.classList.remove('hidden');const c=$('#mcard');c._t0=performance.now();c.innerHTML=m.html;c.scrollTop=0;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');let done=false;const close=v=>{if(done)return;done=true;m.res(v);nextModal()};c.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));m.mount&&m.mount(c,close)}
 
 /* ---------- progression ---------- */
 const xpNeed=l=>150+(l-1)*90;
@@ -859,7 +862,7 @@ function match(a,b){
   setCombo(G.combo);updHud();refreshFree();
   if(G.combo===5||G.combo===10||G.combo===20)checkAch();
   if(G.tt&&G.combo>=3){G.limit+=1000;floatText((ax+bx)/2,(ay+by)/2+30,'+1s','time')}
-  if(!alive().length){win();return}
+  if(!alive().length){G.done=true;clearInterval(G.timer);setTimeout(win,450);return}
   if(!findPair()){setTimeout(()=>{if(G&&!G.done&&!findPair())noMoves()},650)}
   else if(alive().length<=6&&alive().length+2>6)toast(`<div><b>Almost there!</b><small>Just ${alive().length/2} pairs to go</small></div>`);
 }
