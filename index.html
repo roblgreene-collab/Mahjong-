@@ -92,7 +92,9 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .float.time{color:#7ff3ff;font-size:22px}
 .cbar{height:5px;border-radius:4px;margin-top:4px;overflow:hidden;background:rgba(0,0,0,.2)}
 .cbar>div{height:100%;width:0;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-#stage{flex:1;position:relative;min-height:0;margin:6px -6px}
+#stage{flex:1;position:relative;min-height:0;margin:6px -6px;overflow:hidden;touch-action:none}
+#zoomOut{position:absolute;right:8px;top:6px;z-index:9000;min-height:36px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:14px;color:#fff;background:rgba(10,8,20,.6);box-shadow:0 3px 0 rgba(0,0,0,.35);display:none}
+#zoomOut.on{display:block}
 #board{position:absolute;left:0;top:0;transform-origin:0 0}
 .shake{animation:shake .35s}
 @keyframes shake{20%{translate:-6px 3px}40%{translate:5px -4px}60%{translate:-4px -2px}80%{translate:3px 3px}}
@@ -230,7 +232,7 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
   <div class="ginfo"><span>Score <b id="gScore">0</b></span><span class="combo" id="gCombo"></span><span id="gTime">0:00</span></div>
   <div class="tbar hidden" id="gTb"><div id="gTbar"></div></div>
   <div class="cbar"><div id="gCbar"></div></div>
-  <div id="stage"><div id="board"></div></div>
+  <div id="stage"><div id="board"></div><button id="zoomOut" aria-label="Zoom out to fit the board">Fit board</button></div>
   <div class="tools">
     <button class="tool" id="undoBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5" stroke="#fff6e0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 12H14a5.5 5.5 0 0 1 0 11h-3" stroke="#fff6e0" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Undo</button>
     <button class="tool" id="hintBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z" fill="#f6c945"/><rect x="8.5" y="19" width="7" height="3" rx="1.2" fill="#fff6e0"/></svg>Hint<i id="hintN">0</i></button>
@@ -728,14 +730,15 @@ function startGame(mode){
   const dealt=makeDeal(pos,pairs,spec.hard,r)||(()=>{const fl=shuf(pairs.flat(),r);return pos.map((p,i)=>({f:fl[i],pid:-1}))})();
   const goldP=new Set();const gN=np>30?2:1;while(goldP.size<gN)goldP.add(Math.floor(Math.random()*np));
   G={on:true,daily,tt,mode,free:spec.free,boss:!!spec.boss,stuck:dealt.stuck||0,el:0,lastT:performance.now(),limit:tt?ttLimit(S.tt.level,pos.length):0,extended:false,lastSec:-1,name:spec.lay.name,tiles:pos.map((p,i)=>({...p,id:i,f:dealt[i].f,gold:goldP.has(dealt[i].pid),alive:true})),sel:null,score:0,combo:0,maxCombo:0,last:0,hist:[],helped:false,paid:new Set(),t0:performance.now(),done:false,matched:0};
-  board.innerHTML='';
-  for(const t of G.tiles){const e=document.createElement('div');e.className='tile'+(t.gold?' gold':'');e.innerHTML=face(t.f);e.addEventListener('pointerdown',ev=>{ev.preventDefault();tap(t)});t.el=e;board.appendChild(e)}
+  board.innerHTML='';Z.z=1;Z.cx=Z.cy=null;
+  for(const t of G.tiles){const e=document.createElement('div');e.className='tile'+(t.gold?' gold':'');e.innerHTML=face(t.f);e._t=t;t.el=e;board.appendChild(e)}
   layoutBoard(G.tiles);
   $('#gLvl').textContent=daily?`Daily puzzle · ${spec.name}`:tt?`Time trial ${S.tt.level} · ${spec.name}`:`Level ${S.level} · ${spec.name}`;
   $('#gTb').classList.toggle('hidden',!tt);$('#gTb').className='tbar'+(tt?'':' hidden');$('#gTime').classList.remove('crit');
   $('#home').classList.add('hidden');$('#game').classList.remove('hidden');
   board.parentNode.classList.toggle('dim',!!S.hl);
   updHud();fit();refreshFree();setCombo(0);
+  if(!S.seenZoom&&TW*Z.base<44){S.seenZoom=1;save();setTimeout(()=>toast(`<div><b>Tiles looking small?</b><small>Pinch to zoom, drag to look around, double-tap empty space to fit.</small></div>`),900)}
   startClock();musStop();
   if(!S.seenHelp){S.seenHelp=1;save();showHelp()}
   if(tt&&!S.seenTT){S.seenTT=1;save();modal(`<h2>Time trial</h2><div class="help"><div>Clear the board before the clock runs out. The faster you finish, the more stars you earn.</div><div>Combos of 3 or more add <b style="color:#7ff3ff">+1 second</b> each.</div><div>The music speeds up as time runs low!</div></div><button class="btn gold wide" data-close="1">Start the clock</button>`)}
@@ -754,9 +757,54 @@ function flatten(al){
   const xs=al.map(t=>t.x),ys=al.map(t=>t.y),cols=Math.max(2,Math.min(7,Math.ceil(Math.sqrt(al.length*1.3)))),rows=Math.ceil(al.length/cols);
   const mx=(Math.max(...xs)+Math.min(...xs))/2,my=(Math.max(...ys)+Math.min(...ys))/2;
   al.forEach((t,i)=>{const r=Math.floor(i/cols),c=i%cols,inRow=Math.min(cols,al.length-r*cols);t.x=Math.round(mx-(inRow-1)+c*2);t.y=Math.round(my-(rows-1)+r*2);t.z=0;t.el.classList.add('mv')});
-  board.style.transition='transform .45s';layoutBoard(al);fit();setTimeout(()=>{al.forEach(t=>t.el.classList.remove('mv'));board.style.transition=''},500);
+  board.style.transition='transform .45s';layoutBoard(al);Z.z=1;Z.cx=Z.cy=null;fit();setTimeout(()=>{al.forEach(t=>t.el.classList.remove('mv'));board.style.transition=''},500);
 }
-function fit(){if(!G)return;const st=$('#stage'),W=st.clientWidth,H=st.clientHeight;const s=Math.min(W/G.bw,H/G.bh,1.7);board.style.transform=`translate(${(W-G.bw*s)/2}px,${(H-G.bh*s)/2}px) scale(${s})`}
+/* ---------- board view: fit to screen, plus pinch / wheel zoom and drag to pan ---------- */
+const Z={z:1,cx:null,cy:null,s:1,tx:0,ty:0,base:1};
+const ZMAX=()=>Math.max(1,Math.min(4,1.8/Z.base));
+function fit(){if(!G)return;const st=$('#stage'),W=st.clientWidth,H=st.clientHeight;
+  Z.base=Math.min(W/G.bw,H/G.bh,1.7);Z.z=Math.max(1,Math.min(ZMAX(),Z.z));const s=Z.base*Z.z;
+  if(Z.cx==null){Z.cx=G.bw/2;Z.cy=G.bh/2}
+  // keep the board edges from leaving the screen; centre an axis that fits
+  const cl=(c,len,view)=>len*s<=view?len/2:Math.max(view/2/s,Math.min(len-view/2/s,c));
+  Z.cx=cl(Z.cx,G.bw,W);Z.cy=cl(Z.cy,G.bh,H);
+  Z.s=s;Z.tx=W/2-Z.cx*s;Z.ty=H/2-Z.cy*s;
+  board.style.transform=`translate(${Z.tx}px,${Z.ty}px) scale(${s})`;
+  $('#zoomOut').classList.toggle('on',Z.z>1.03);
+}
+function zoomAt(nz,mx,my){ // keep board point under (mx,my) fixed while zooming
+  const bx=(mx-Z.tx)/Z.s,by=(my-Z.ty)/Z.s;nz=Math.max(1,Math.min(ZMAX(),nz));
+  const st=$('#stage'),s=Z.base*nz;Z.z=nz;Z.cx=bx+(st.clientWidth/2-mx)/s;Z.cy=by+(st.clientHeight/2-my)/s;fit()}
+function zoomReset(anim){if(anim){board.style.transition='transform .3s';setTimeout(()=>board.style.transition='',320)}Z.z=1;Z.cx=Z.cy=null;fit()}
+function panTo(ts){if(Z.z<=1.03||!ts.length)return;const st=$('#stage').getBoundingClientRect();
+  const off=ts.some(t=>{const r=t.el.getBoundingClientRect();return r.left<st.left||r.right>st.right||r.top<st.top||r.bottom>st.bottom});if(!off)return;
+  const ls=ts.map(t=>parseFloat(t.el.style.left)),tp=ts.map(t=>parseFloat(t.el.style.top)),x0=Math.min(...ls),x1=Math.max(...ls)+TW,y0=Math.min(...tp),y1=Math.max(...tp)+TH;
+  Z.cx=(x0+x1)/2;Z.cy=(y0+y1)/2;const need=Math.min(st.width/(x1-x0+TW*1.5),st.height/(y1-y0+TH*1.2));if(Z.s>need)Z.z=Math.max(1,need/Z.base);
+  board.style.transition='transform .35s';fit();setTimeout(()=>board.style.transition='',380)}
+{
+  const st=$('#stage'),P=new Map();let g=null; // g: current gesture
+  const loc=e=>{const r=st.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  const two=()=>{const [a,b]=[...P.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,m:[(a[0]+b[0])/2,(a[1]+b[1])/2]}};
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('#zoomOut'))return;e.preventDefault();P.set(e.pointerId,loc(e));try{st.setPointerCapture(e.pointerId)}catch(_){}
+    if(P.size===1){const el=e.target.closest('.tile');g={tile:el&&el._t,start:loc(e),last:loc(e),moved:false,multi:false,t0:performance.now()}}
+    else if(P.size===2&&g){const w=two();g.multi=true;g.d0=w.d;g.z0=Z.z;g.m=w.m}});
+  st.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!g)return;const p=loc(e);P.set(e.pointerId,p);
+    if(P.size>=2){const w=two();zoomAt(g.z0*w.d/g.d0,w.m[0],w.m[1]);Z.cx-=(w.m[0]-g.m[0])/Z.s;Z.cy-=(w.m[1]-g.m[1])/Z.s;g.m=w.m;fit();return}
+    if(!g.moved&&Math.hypot(p[0]-g.start[0],p[1]-g.start[1])>10)g.moved=true;
+    if(g.moved&&!g.multi&&Z.z>1.03){Z.cx-=(p[0]-g.last[0])/Z.s;Z.cy-=(p[1]-g.last[1])/Z.s;fit()}
+    g.last=p});
+  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);
+    if(P.size===1&&g&&g.multi){const p=[...P.values()][0];g.last=p;return} // one finger lifted mid-pinch: keep panning with the other
+    if(P.size===0&&g){const tapped=!g.moved&&!g.multi&&e.type==='pointerup';
+      if(tapped&&g.tile&&G&&!G.done)tap(g.tile);
+      else if(tapped&&!g.tile){const n=performance.now();if(n-(st._lt||0)<320&&Z.z>1.03)zoomReset(true);st._lt=n}
+      g=null}};
+  st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  st.addEventListener('wheel',e=>{if(!G)return;e.preventDefault();const p=loc(e);zoomAt(Z.z*Math.exp(-e.deltaY*.0022),p[0],p[1])},{passive:false});
+  $('#zoomOut').addEventListener('click',()=>zoomReset(true));
+  // stop iOS Safari's own page pinch (it ignores user-scalable=no) while on the board
+  ['gesturestart','gesturechange'].forEach(n=>st.addEventListener(n,e=>e.preventDefault()));
+}
 function tick(){
   if(!G||G.done)return;const now=performance.now(),dt=now-G.lastT;G.lastT=now;
   if(!mOpen&&!document.hidden)G.el+=Math.min(dt,250);
@@ -837,7 +885,7 @@ function hint(){
   if(!G||G.done)return;
   if(S.hints<=0){outOf('h');return}
   const p=findPair();if(!p){doShuffle(true);return}
-  S.hints--;G.helped=true;save();clearHint();p.forEach(t=>t.el.classList.add('hint'));tone(1047,.2,'sine',.12);tone(1568,.25,'sine',.08,.08);updHud();
+  S.hints--;G.helped=true;save();clearHint();p.forEach(t=>t.el.classList.add('hint'));panTo(p);tone(1047,.2,'sine',.12);tone(1568,.25,'sine',.08,.08);updHud();
 }
 function doShuffle(free){
   if(!G||G.done)return;
@@ -944,7 +992,7 @@ function trophies(){
   modal(`<h2>Trophies</h2><p class="sub">${n} of ${ACH.length} unlocked</p><div class="list">${ACH.map(([id,nm,d,r])=>`<div class="it ${S.ach[id]?'done':'lock'}"><svg class="ico" style="width:32px;height:32px;${S.ach[id]?'':'filter:grayscale(1)'}"><use href="#trophy"/></svg><div class="nm">${nm}<small>${d}</small></div><span class="pill">${COINI}${r}</span></div>`).join('')}</div><button class="btn ghost wide" style="margin-top:16px" data-close="1">Close</button>`);
 }
 function showHelp(){
-  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 stars, then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
+  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 stars, then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins.</div><div>Pinch the board to zoom in and drag to look around. Tap <b>Fit board</b> or double-tap empty space to see it all again.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
 }
 
 function resetProgress(){
