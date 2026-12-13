@@ -217,6 +217,7 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
     <button class="tg" data-k="amb">Board effects</button>
     <button class="tg" data-k="music">Music</button>
     <button class="tg" id="helpBtn">How to play</button>
+    <button class="tg" id="resetBtn">Reset progress</button>
   </div>
 </section>
 
@@ -266,7 +267,7 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const S=Object.assign({level:1,coins:100,hints:3,shuffles:2,xp:0,pl:1,stars:{},wins:0,matches:0,bestCombo:0,golds:0,three:0,fast:0,pure:0,streak:0,lastDay:'',ach:{},theme:'ivory',bg:'jade',owned:{t_ivory:1,b_jade:1,a_classic:1},art:'classic',sound:1,vib:1,hl:1,dailyDone:'',dailies:0,winStreak:0,seenHelp:0,amb:1,music:1,tt:{level:1,stars:{},best:0},seenTT:0},saved||{});
 if(!S.owned.a_classic)S.owned.a_classic=1;if(!S.art)S.art='classic';
 if(!S.tt||typeof S.tt!=='object')S.tt={level:1,stars:{},best:0};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(window.__resetting)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const dayStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dayStr(d)};
 
@@ -946,6 +947,12 @@ function showHelp(){
   modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 stars, then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
 }
 
+function resetProgress(){
+  modal(`<h2>Reset progress?</h2><p class="sub">This erases your level, coins, stars, trophies, time trial records and everything you've bought, and starts you again from level 1. It can't be undone.</p><div style="display:grid;gap:10px"><button class="btn wide" id="rsY">Reset everything</button><button class="btn ghost wide" data-close="1">Keep my progress</button></div>`,(c,close)=>{
+    const y=c.querySelector('#rsY');let armed=false;
+    y.onclick=()=>{if(!armed){armed=true;y.textContent='Tap again to erase everything';buzz(30);return}
+      window.__resetting=true;try{localStorage.removeItem(KEY)}catch(e){}location.reload()}});
+}
 /* ---------- wiring ---------- */
 $('#playBtn').onclick=()=>{ac();startGame('classic')};
 $('#ttBtn').onclick=()=>{ac();startGame('tt')};
@@ -953,6 +960,7 @@ $('#dailyBtn').onclick=()=>{ac();if(S.dailyDone===dayStr()){modal(`<h2>Daily puz
 $('#shopBtn').onclick=()=>{ac();shop()};
 $('#achBtn').onclick=()=>{ac();trophies()};
 $('#helpBtn').onclick=showHelp;
+$('#resetBtn').onclick=resetProgress;
 document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music)musStop();if(k==='sound'&&S.sound){ac();sfx.coin()}});
 $('#undoBtn').onclick=undo;$('#hintBtn').onclick=hint;$('#shufBtn').onclick=()=>doShuffle(false);
 $('#backBtn').onclick=()=>{if(!G||G.done)return leaveGame();modal(`<h2>Leave level?</h2><p class="sub">${G.tt?'Your time trial run will end.':S.winStreak>1?`Your ${S.winStreak}-win streak bonus will be lost!`:'Your progress on this board will be lost.'}</p><div class="mrow"><button class="btn ghost" id="lv">Leave</button><button class="btn gold" data-close="0">Keep playing</button></div>`,(c,close)=>{c.querySelector('#lv').onclick=()=>{if(!G.daily&&!G.tt)S.winStreak=0;save();close();leaveGame()}})};
