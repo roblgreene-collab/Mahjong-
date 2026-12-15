@@ -6,6 +6,7 @@ Open `index.html` in a mobile browser and use "Add to Home Screen" so it runs fu
 
 ## Features
 - Time trial mode: beat the clock on each level, earn stars for speed, and play to a chiptune soundtrack that speeds up as time runs out.
+- A calm, ever-changing garden soundtrack in normal and daily games (a new melody every loop), switchable with the Music button.
 - Endless procedurally generated layouts (9 shapes × 5 building styles) that grow from 36 to 144 tiles and up to 6 layers, with end-cap tiles that block whole rows on later levels.
 - Difficulty ramps like classic mahjong solitaire: more tiles, taller stacks, fewer free tiles at the start, and deals chosen to be trickier as you climb. Every deal can be solved.
 - Boss level every 10 levels, paying double coins. Free shuffles only on the first 8 levels; after that a dead end offers a shuffle, undo or restart.

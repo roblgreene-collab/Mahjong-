@@ -305,11 +305,35 @@ const ROOT=[45,41,48,43];                                   // A2 F2 C3 G2 (Am F
 const CHD=[[57,60,64],[53,57,60],[55,60,64],[55,59,62]];
 const _=0,MEL=[76,_,74,_,72,_,74,76,_,79,_,76,74,_,72,_, 72,_,74,_,76,_,77,_,76,_,74,_,72,_,69,_, 76,_,79,_,84,_,79,_,76,_,79,81,79,_,76,_, 74,_,76,_,79,_,76,_,74,_,71,_,74,_,79,_];
 const mf=m=>440*2**((m-69)/12);
-function mNote(f,t,d,type,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(MUS.g);o.start(t);o.stop(t+d+.02)}
+function mNote(f,t,d,type,v,dst,att=.005,det=0){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(det)o.detune.setValueAtTime(det,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(dst||MUS.g);o.start(t);o.stop(t+d+.02)}
+/* calm garden soundtrack for the normal game: D major pentatonic, soft plucks with echo over a slow pad */
+const CALM={len:128,bass:[38,35,31,33,38,35,31,33],pad:[[62,66,69,76],[59,62,66,69],[55,59,62,66],[57,62,64,69],[62,66,69,73],[59,62,66,71],[55,59,62,69],[57,61,64,69]],
+  scale:[62,64,66,69,71,74,76,78,81,83,86],mel:[]};
+function calmCompose(){ // a fresh 8-bar melody each loop so it never feels stuck on repeat
+  const r=Math.random,sc=CALM.scale,m=new Array(CALM.len).fill(0);let k=5+Math.floor(r()*3);
+  for(let bar=0;bar<8;bar++){const ch=CALM.pad[bar].map(n=>n%12);
+    for(let s=0;s<16;s+=2){const i=bar*16+s,strong=s===0||s===8;
+      if(bar%4===3&&s>8)continue; // breathe at phrase ends
+      if(!strong&&r()<.5)continue;
+      k=Math.max(2,Math.min(sc.length-1,k+[-2,-1,-1,0,1,1,2][Math.floor(r()*7)]));
+      if(strong){let best=k;for(let d=0;d<3;d++)for(const j of[k-d,k+d])if(j>=0&&j<sc.length&&ch.includes(sc[j]%12)){best=j;d=9;break}k=best}
+      m[i]=sc[k];
+      if(r()<.12&&s<14)m[i+1]=sc[Math.min(sc.length-1,k+1)]; // little grace-note flourish
+    }}
+  CALM.mel=m}
+function calmStep(i,t,spb){
+  if(i===0)calmCompose();
+  const bar=Math.floor(i/16),s=i%16,barLen=spb*16;
+  if(s===0){CALM.pad[bar].forEach((n,j)=>{mNote(mf(n),t,barLen*1.15,'sine',.045,MUS.g,.9,j%2?6:-6);mNote(mf(n),t,barLen*1.15,'triangle',.018,MUS.g,1.1,j%2?-9:9)})}
+  if(s===0||s===8)mNote(mf(CALM.bass[bar]),t,spb*7,'sine',.22,MUS.g,.02);
+  if(s===12&&bar%2===1)mNote(mf(CALM.bass[bar]+7),t,spb*4,'sine',.12,MUS.g,.02);
+  const n=CALM.mel[i];if(n){mNote(mf(n),t,spb*5,'triangle',.11,MUS.mel);mNote(mf(n+12),t,spb*2,'sine',.035,MUS.mel)}
+  if(s===6&&Math.random()<.18)mNote(mf(CALM.scale[7+Math.floor(Math.random()*4)]+12),t,spb*8,'sine',.03,MUS.mel); // distant wind chime
+}
 function mNoise(t,d,hp,v){const a=AC;if(!MUS.noise){const b=a.createBuffer(1,a.sampleRate*.3,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;MUS.noise=b}const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=MUS.noise;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(f).connect(g).connect(MUS.g);s.start(t);s.stop(t+d+.02)}
 function mKick(t){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(MUS.g);o.start(t);o.stop(t+.18)}
 const timeLeft=()=>G&&G.tt?Math.max(0,G.limit-G.el):Infinity;
-function musBpm(){if(!G||!G.tt)return 120;const f=Math.max(0,Math.min(1,G.el/G.limit));return 116+f*84+(timeLeft()<10000?24:0)}
+function musBpm(){if(!G||!G.tt)return 72;const f=Math.max(0,Math.min(1,G.el/G.limit));return 116+f*84+(timeLeft()<10000?24:0)}
 function musStep(i,t,spb){
   const bar=Math.floor(i/16),s=i%16,urg=timeLeft()<10000,tr=urg?3:0,f=m=>mf(m+tr);
   if(s%4===0)mKick(t);
@@ -321,8 +345,13 @@ function musStep(i,t,spb){
   if(urg&&MEL[i])mNote(f(MEL[i]+12),t,spb*1.2,'triangle',.03);
 }
 function musSched(){const a=AC;if(!a||!MUS.on)return;if(mOpen||!G||G.done||document.hidden){MUS.next=a.currentTime+.05;return}
-  while(MUS.next<a.currentTime+.12){const spb=60/musBpm()/4;musStep(MUS.step,MUS.next,spb);MUS.next+=spb;MUS.step=(MUS.step+1)%64}}
-function musStart(){if(!S.music||MUS.on)return;const a=ac();if(!a)return;MUS.on=true;MUS.g=a.createGain();MUS.g.gain.value=.45;MUS.g.connect(a.destination);MUS.step=0;MUS.next=a.currentTime+.1;MUS.timer=setInterval(musSched,25)}
+  while(MUS.next<a.currentTime+.12){const spb=60/musBpm()/4,calm=MUS.mode==='calm';(calm?calmStep:musStep)(MUS.step,MUS.next,spb);MUS.next+=spb;MUS.step=(MUS.step+1)%(calm?CALM.len:64)}}
+function musStart(){if(!S.music||MUS.on||!G)return;const a=ac();if(!a)return;MUS.on=true;MUS.mode=G.tt?'arcade':'calm';MUS.g=a.createGain();MUS.g.connect(a.destination);
+  if(MUS.mode==='calm'){MUS.g.gain.setValueAtTime(0,a.currentTime);MUS.g.gain.linearRampToValueAtTime(.5,a.currentTime+2.5); // fade in gently
+    const spb=60/72/4;MUS.mel=a.createGain();const dl=a.createDelay(1),fb=a.createGain(),wet=a.createGain(),lp=a.createBiquadFilter();
+    dl.delayTime.value=spb*3;fb.gain.value=.33;wet.gain.value=.38;lp.type='lowpass';lp.frequency.value=2600;
+    MUS.mel.connect(MUS.g);MUS.mel.connect(dl);dl.connect(lp).connect(fb).connect(dl);lp.connect(wet).connect(MUS.g)}
+  else MUS.g.gain.value=.45;MUS.step=0;MUS.next=a.currentTime+.1;MUS.timer=setInterval(musSched,25)}
 function musStop(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);const g=MUS.g;try{g.gain.setTargetAtTime(0,AC.currentTime,.04)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},400)}
 const buzz=p=>{if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
 
@@ -745,7 +774,7 @@ function startGame(mode){
   startClock();musStop();
   if(!S.seenHelp){S.seenHelp=1;save();showHelp()}
   if(tt&&!S.seenTT){S.seenTT=1;save();modal(`<h2>Time trial</h2><div class="help"><div>Clear the board before the clock runs out. The faster you finish, the more stars you earn.</div><div>Combos of 3 or more add <b style="color:#7ff3ff">+1 second</b> each.</div><div>The music speeds up as time runs low!</div></div><button class="btn gold wide" data-close="1">Start the clock</button>`)}
-  if(tt)musStart();
+  musStart();
 }
 function startClock(){clearInterval(G.timer);G.lastT=performance.now();G.timer=setInterval(tick,100);tick()}
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
