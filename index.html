@@ -7,6 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b3326">
+<meta name="apple-mobile-web-app-title" content="Jennie's Mahjong">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Beautiful Jennie Darling's Mahjong</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1046,6 +1050,7 @@ $('#undoBtn').onclick=undo;$('#hintBtn').onclick=hint;$('#shufBtn').onclick=()=>
 $('#backBtn').onclick=()=>{if(!G||G.done)return leaveGame();modal(`<h2>Leave level?</h2><p class="sub">${G.tt?'Your time trial run will end.':S.winStreak>1?`Your ${S.winStreak}-win streak bonus will be lost!`:'Your progress on this board will be lost.'}</p><div class="mrow"><button class="btn ghost" id="lv">Leave</button><button class="btn gold" data-close="0">Keep playing</button></div>`,(c,close)=>{c.querySelector('#lv').onclick=()=>{if(!G.daily&&!G.tt)S.winStreak=0;save();close();leaveGame()}})};
 addEventListener('resize',()=>{sizeFx();ambSize();fit();drawScene()});
 sizeFx();ambSize();applyLook();buildFan();renderHome();dailyReward();checkAch();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__mj={S,get G(){return G},findPair,match,startGame,get amb(){return AP},get mus(){return MUS.on?MUS.step:-1},levelSpec,makePairs,makeDeal,ARTS,sceneDraw};
 }
 </script>
