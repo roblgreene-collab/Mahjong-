@@ -357,7 +357,8 @@ function musStart(){if(!S.music||MUS.on||!G)return;const a=ac();if(!a)return;MUS
     MUS.mel.connect(MUS.g);MUS.mel.connect(dl);dl.connect(lp).connect(fb).connect(dl);lp.connect(wet).connect(MUS.g)}
   else MUS.g.gain.value=.45;MUS.step=0;MUS.next=a.currentTime+.1;MUS.timer=setInterval(musSched,25)}
 function musStop(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);const g=MUS.g;try{g.gain.setTargetAtTime(0,AC.currentTime,.04)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},400)}
-const buzz=p=>{if(S.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
+// Many Android vibration motors can't be felt below ~35 ms, so stretch every pulse (even entries) and keep gaps (odd entries) clear.
+const buzz=(p,force)=>{if((!S.vib&&!force)||!navigator.vibrate)return;const a=(Array.isArray(p)?p:[p]).map((v,i)=>i%2?Math.max(45,v):Math.min(160,Math.max(40,Math.round(v*2))));try{navigator.vibrate(a)}catch(e){}};
 
 /* ---------- tile faces ---------- */
 const KINDS=[];for(const s of 'dbc')for(let n=1;n<=9;n++)KINDS.push(s+n);KINDS.push('wE','wS','wW','wN','rR','rG','rW');
@@ -1045,7 +1046,7 @@ $('#shopBtn').onclick=()=>{ac();shop()};
 $('#achBtn').onclick=()=>{ac();trophies()};
 $('#helpBtn').onclick=showHelp;
 $('#resetBtn').onclick=resetProgress;
-document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music)musStop();if(k==='sound'&&S.sound){ac();sfx.coin()}});
+document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music)musStop();if(k==='sound'&&S.sound){ac();sfx.coin()}if(k==='vib'&&S.vib)buzz([120,80,120],true)});
 $('#undoBtn').onclick=undo;$('#hintBtn').onclick=hint;$('#shufBtn').onclick=()=>doShuffle(false);
 $('#backBtn').onclick=()=>{if(!G||G.done)return leaveGame();modal(`<h2>Leave level?</h2><p class="sub">${G.tt?'Your time trial run will end.':S.winStreak>1?`Your ${S.winStreak}-win streak bonus will be lost!`:'Your progress on this board will be lost.'}</p><div class="mrow"><button class="btn ghost" id="lv">Leave</button><button class="btn gold" data-close="0">Keep playing</button></div>`,(c,close)=>{c.querySelector('#lv').onclick=()=>{if(!G.daily&&!G.tt)S.winStreak=0;save();close();leaveGame()}})};
 addEventListener('resize',()=>{sizeFx();ambSize();fit();drawScene()});
