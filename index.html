@@ -177,6 +177,11 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .toast.out{opacity:0;transform:translateY(-20px)}
 @keyframes tin{from{transform:translateY(-40px) scale(.8);opacity:0}}
 /* modal */
+#pause{position:fixed;inset:0;z-index:78;background:radial-gradient(circle at 50% 30%,#2a1b3d,#0d0a18 75%);display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 16px);animation:pin .18s ease-out}
+#pause .pin{width:min(340px,100%);display:grid;gap:12px;text-align:center}
+#pause h2{font-size:34px;margin:0;color:#fff6e0}#pause .sub{margin:0 0 8px;opacity:.8}
+#pause .ptile{font-size:44px;line-height:1}
+@keyframes pin{from{opacity:0}to{opacity:1}}
 #modal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 12px)}
 .card{width:100%;max-width:420px;max-height:100%;overflow:auto;border-radius:24px;padding:20px 18px;text-align:center;background:linear-gradient(170deg,#24604a,#0f3427);border:2px solid rgba(246,201,69,.55);box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2)}
 .card.pop{animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
@@ -259,9 +264,17 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
   </div>
 </section>
 
+<div id="pause" class="hidden" role="dialog" aria-label="Paused"><div class="pin">
+  <div class="ptile">⏸</div><h2>Paused</h2><p class="sub" id="pSub"></p>
+  <button class="btn gold" id="pRes">Resume</button>
+  <button class="btn ghost" id="pShop">Shop</button>
+  <button class="btn ghost" id="pRst">Restart level</button>
+  <button class="btn ghost" id="pMap">Level select</button>
+  <button class="btn ghost" id="pHome">Quit to home</button>
+</div></div>
 <section id="game" class="screen hidden">
   <div class="gbar">
-    <button class="ib" id="backBtn" aria-label="Back to menu"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#fff6e0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="ib" id="backBtn" aria-label="Pause"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.5" fill="#fff6e0"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.5" fill="#fff6e0"/></svg></button>
     <div class="gmid"><div class="glvl" id="gLvl">Level 1</div><div class="prog"><div id="gProg"></div></div></div>
     <div class="pill"><svg class="ico"><use href="#coin"/></svg><b id="gCoins">0</b></div>
   </div>
@@ -424,7 +437,7 @@ function musStep(i,t,spb){
   if(MEL[i])mNote(f(MEL[i]),t,spb*1.8,'square',.065);
   if(urg&&MEL[i])mNote(f(MEL[i]+12),t,spb*1.2,'triangle',.03);
 }
-function musSched(){const a=AC;if(!a||!MUS.on)return;if(mOpen||!G||G.done||document.hidden){MUS.next=a.currentTime+.05;return}
+function musSched(){const a=AC;if(!a||!MUS.on)return;if(mOpen||!G||G.done||G.paused||document.hidden){MUS.next=a.currentTime+.05;return}
   while(MUS.next<a.currentTime+.12){const spb=60/musBpm()/4,calm=MUS.mode==='calm';(calm?calmStep:musStep)(MUS.step,MUS.next,spb);MUS.next+=spb;MUS.step=(MUS.step+1)%(calm?CALM.len:64)}}
 // Calm mode routing: a reverb bus (dry + wet), a slowly sweeping low-pass for the pad and a warm low-pass for the bass.
 function calmGraph(a){
@@ -945,7 +958,7 @@ const LOCKB=`<span class="badge lockb"><svg viewBox="0 0 24 24"><path d="M7 11V8
 const KEYB=`<span class="badge keyb"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5" fill="none" stroke="#5a3500" stroke-width="3.4"/><circle cx="7.5" cy="12" r="4.5" fill="none" stroke="#f6c945" stroke-width="2"/><path d="M12 12h9M18 12v3.5M21 12v2.5" stroke="#5a3500" stroke-width="3.4" stroke-linecap="round"/><path d="M12 12h9M18 12v3.5M21 12v2.5" stroke="#f6c945" stroke-width="2" stroke-linecap="round"/></svg></span>`;
 function paint(t){t.el.innerHTML=t.hid?BACK:face(t.f)+(t.lock?LOCKB:'')+(t.key?KEYB:'');t.el.classList.toggle('hid',!!t.hid);t.el.classList.toggle('locked',!!t.lock);t.el.classList.toggle('gold',!!t.gold&&!t.hid)}
 const ttLimit=(lvl,n)=>{const np=n/2;return Math.round(np*Math.max(3.6,5.4-(lvl-1)*.06)+15)*1000};
-function startGame(mode,lvl){
+function startGame(mode,lvl){hidePause();
   if(mode===true)mode='daily';if(!mode)mode='classic';
   const daily=mode==='daily',tt=mode==='tt',L=daily?Math.max(8,Math.min(40,S.level+3)):tt?S.tt.level:Math.min(S.level,lvl||S.level);
   let spec,r=Math.random;
@@ -1081,7 +1094,7 @@ function panTo(ts){if(Z.z<=1.03||!ts.length)return;const st=$('#stage').getBound
 }
 function tick(){
   if(!G||G.done)return;const now=performance.now(),dt=now-G.lastT;G.lastT=now;
-  if(!mOpen&&!document.hidden)G.el+=Math.min(dt,250);
+  if(!mOpen&&!G.paused&&!document.hidden)G.el+=Math.min(dt,250);
   const te=$('#gTime');
   if(!G.tt){const s=Math.floor(G.el/1000);te.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(G.obj&&G.obj.id==='speed'&&!G.obj.st&&s!==G.lastSec){G.lastSec=s;objUpd('tick')}return}
   const rem=G.limit-G.el,fr=Math.max(0,rem/G.limit);te.textContent=fmt(rem);
@@ -1241,7 +1254,7 @@ async function win(){
   if(res==='next'&&replay)openMap();else if(res==='next'&&!daily)startGame(tt?'tt':'classic');else showHome();
 }
 function leaveGame(){if(G){clearInterval(G.timer);G.on=false}musStop();showHome()}
-function showHome(){if(G){clearInterval(G.timer);G.on=false}musStop();$('#game').classList.add('hidden');$('#map').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
+function showHome(){hidePause();if(G){clearInterval(G.timer);G.on=false}musStop();$('#game').classList.add('hidden');$('#map').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
 
 /* ---------- chapters: ten levels each, with a clear prize and a 30-star prize ---------- */
 const CHT=[['Bamboo Grove','🎋','#2e8b57'],['Lotus Pond','🌺','#c2557a'],['Cherry Hill','🌸','#d27aa6'],['Moon Gate','🌕','#4f63c9'],['Jade Temple','🏯','#1f8f6e'],
@@ -1256,7 +1269,7 @@ async function chapterDone(c){if(S.chDone&&S.chDone[c])return;const i=chInfo(c),
   await modal(`<div class="chapb">${i.em}</div><h2>Chapter ${c} complete!</h2><p class="sub">${i.name}</p><div class="lines"><div><span>Coins</span><span>+${chPrize(c)}</span></div><div><span>Hints</span><span>+2</span></div><div><span>Shuffle</span><span>+1</span></div></div><p class="sub">Up next: ${n.em} Chapter ${c+1} · ${n.name}</p><button class="btn gold wide" id="cc">Collect</button>`,
     (card,close)=>{confetti(160);sfx.win();buzz([60,40,60,40,120]);card.querySelector('#cc').onclick=()=>{chClaim(c,card.querySelector('#cc'));close()}})}
 function nodeIcon(sp){return sp.boss?'👑':sp.lay.classic?'🏛️':sp.breather?'🍃':sp.goldN>=5?'💰':sp.locks?'🔒':sp.hidden?'🎴':''}
-function openMap(){if(G){clearInterval(G.timer);G.on=false}musStop();$('#home').classList.add('hidden');$('#game').classList.add('hidden');$('#map').classList.remove('hidden');renderMap()}
+function openMap(){hidePause();if(G){clearInterval(G.timer);G.on=false}musStop();$('#home').classList.add('hidden');$('#game').classList.add('hidden');$('#map').classList.remove('hidden');renderMap()}
 function renderMap(){
   const cur=S.level,curC=Math.ceil(cur/10),last=curC+1,sc=$('#mapScroll'),W=Math.min(sc.clientWidth||360,460)-24,ROWH=84;let h='';
   const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);$('#mapStars').textContent=tot;$('#mapSub').textContent=`Chapter ${curC} · ${chInfo(curC).name}`;
@@ -1346,7 +1359,20 @@ $('#helpBtn').onclick=showHelp;
 $('#resetBtn').onclick=resetProgress;
 document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music)musStop();if(k==='sound'&&S.sound){ac();sfx.coin()}if(k==='vib'&&S.vib)buzz([120,80,120],true)});
 $('#undoBtn').onclick=undo;$('#hintBtn').onclick=hint;$('#shufBtn').onclick=()=>doShuffle(false);
-$('#backBtn').onclick=()=>{if(!G||G.done)return leaveGame();modal(`<h2>Leave level?</h2><p class="sub">${G.tt?'Your time trial run will end.':S.winStreak>1?`Your ${S.winStreak}-win streak bonus will be lost!`:'Your progress on this board will be lost.'}</p><div class="mrow"><button class="btn ghost" id="lv">Leave</button><button class="btn gold" data-close="0">Keep playing</button></div>`,(c,close)=>{c.querySelector('#lv').onclick=()=>{if(!G.daily&&!G.tt)S.winStreak=0;save();close();leaveGame()}})};
+function hidePause(){$('#pause').classList.add('hidden');if(G)G.paused=false}
+function openPause(){if(!G||G.done||G.paused||mOpen)return;G.paused=true;sfx.tap&&sfx.tap();
+  $('#pSub').textContent=(G.daily?'Daily puzzle':G.tt?'Time trial · level '+G.lvl:'Level '+G.lvl)+(G.name?' · '+G.name:'');
+  $('#pause').classList.remove('hidden')}
+function pauseLeave(then){const lose=!G.daily&&!G.tt&&!G.replay&&S.winStreak>1;
+  modal(`<h2>Are you sure?</h2><p class="sub">${G.tt?'Your time trial run will end.':lose?`Your ${S.winStreak}-win streak bonus will be lost!`:'Your progress on this board will be lost.'}</p><div class="mrow"><button class="btn ghost" data-close="0">Cancel</button><button class="btn gold" id="lv">Yes</button></div>`,
+   (c,close)=>{c.querySelector('#lv').onclick=()=>{if(!G.daily&&!G.tt&&!G.replay)S.winStreak=0;save();close();then()}})}
+$('#backBtn').onclick=()=>{if(!G||G.done)return leaveGame();openPause()};
+$('#pRes').onclick=()=>{hidePause();if(G)G.lastT=performance.now()};
+$('#pShop').onclick=()=>{shop();const w=setInterval(()=>{if(!mOpen){clearInterval(w);if(G)updHud()}},200)};
+$('#pRst').onclick=()=>pauseLeave(()=>startGame(G.mode,G.lvl));
+$('#pMap').onclick=()=>pauseLeave(openMap);
+$('#pHome').onclick=()=>pauseLeave(leaveGame);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.on&&!G.done&&!$('#game').classList.contains('hidden'))openPause()});
 addEventListener('resize',()=>{sizeFx();ambSize();fit();drawScene()});
 sizeFx();ambSize();applyLook();buildFan();renderHome();dailyReward();checkAch();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{});
