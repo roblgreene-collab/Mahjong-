@@ -14,19 +14,19 @@
 <title>Beautiful Jennie Darling's Mahjong</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700&text=%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD%E4%B8%83%E5%85%AB%E4%B9%9D%E8%90%AC%E6%9D%B1%E5%8D%97%E8%A5%BF%E5%8C%97%E4%B8%AD%E7%99%BC&display=block" rel="stylesheet">
 <style>
 /* VOICE: a cosy, celebratory tea-house game table; every action answers with light, sound and coins.
    IDEA: a lacquered mahjong table under lantern light, ivory tiles stacked on jade felt.
    PICTURE: the stacked tile layout itself fills the screen; on home, a fan of tiles glows above the title.
-   COLOUR and TYPE: jade felt green, lacquer red buttons, imperial gold rewards; Baloo 2 for the playful UI.
+   COLOUR and TYPE: jade felt green, lacquer red buttons, imperial gold rewards; Candy jewel colours; Bagel Fat One title, Mochiy Pop One headings, M PLUS Rounded 1c body.
    LAYOUT: portrait phone first: thin top bar, board fills the middle, three big thumb buttons at the bottom. */
 :root{color-scheme:dark;--bg1:#1f6b4f;--bg2:#08291e;--ink:#fff6e0;--gold:#f6c945;--red:#d7263d;--panel:rgba(0,0,0,.28);
 --f1:#fffdf5;--f2:#efe3c4;--e1:#dccb9c;--e2:#a98a55}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
-body{background:radial-gradient(130% 85% at 50% 28%,var(--bg1),var(--bg2));color:var(--ink);font:16px/1.4 'Baloo 2',system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
+body{background:radial-gradient(130% 85% at 50% 28%,var(--bg1),var(--bg2));color:var(--ink);font:500 16px/1.4 'M PLUS Rounded 1c',system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--pato,.07);background:var(--pat,repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 22px))}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 12px)}
 .hidden{display:none!important}
@@ -233,7 +233,7 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
    a same-hue darker "lip" instead of a grey shadow, a soft coloured glow, and a glossy highlight.
    Surfaces are deep plum-indigo glass, which sits well on every board and lets the jewels pop.
    Gold stays reserved for rewards: coins, stars and prizes. */
-:root{--rose1:#ff8cc6;--rose2:#ff4f9a;--rose3:#e0157a;--roseL:#a10c55;
+:root{--tf:'Bagel Fat One','M PLUS Rounded 1c',sans-serif;--sf:'Mochiy Pop One','M PLUS Rounded 1c',sans-serif;--rose1:#ff8cc6;--rose2:#ff4f9a;--rose3:#e0157a;--roseL:#a10c55;
  --vio1:#b19bff;--vio2:#7a52ff;--vio3:#5a32f0;--vioL:#3418a8;
  --sun1:#fff38a;--sun2:#ffd23f;--sun3:#ffb31a;--sunL:#c47a00;
  --mint1:#8dffd8;--mint2:#2fe0a4;--mint3:#14b884;--mintL:#0a7a56;
@@ -317,6 +317,32 @@ body.scn .opts{background:linear-gradient(rgba(60,25,110,.7),rgba(30,10,60,.7))}
 .swt i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.4);transition:left .2s cubic-bezier(.3,1.5,.5,1)}
 .opt.on .swt{background:linear-gradient(var(--rose1),var(--rose3))}.opt.on .swt i{left:25px}
 .ob{margin-bottom:12px}.ob .btn{font-size:16px}
+
+/* ===== Candy title: each letter of Mahjong is a different jewel, outlined in plum with a 3D lip and a glossy shine ===== */
+h1{isolation:isolate;text-shadow:none!important;gap:0}
+.ttl{display:flex;justify-content:center;font-family:var(--tf);font-size:clamp(58px,17vw,82px);line-height:1;letter-spacing:.01em;padding:4px 10px 10px}
+.ttl b{position:relative;display:inline-block;font-weight:400;animation:bounceL 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.12s);transform:rotate(var(--r))}
+.ttl b i{position:relative;font-style:normal;color:transparent;background:linear-gradient(var(--a) 15%,var(--b) 60%,var(--c));-webkit-background-clip:text;background-clip:text}
+.ttl b::before{content:attr(data-l);position:absolute;inset:0;color:#2a0b4d;-webkit-text-stroke:9px #2a0b4d;text-shadow:0 7px 0 #2a0b4d,0 12px 18px rgba(0,0,0,.45)}
+.ttl b::after{content:attr(data-l);position:absolute;inset:0;color:transparent;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0) 45%);-webkit-background-clip:text;background-clip:text;pointer-events:none}
+.ttl b:nth-child(1){--a:#ffc2e0;--b:#ff4f9a;--c:#d4126f;--i:0;--r:-6deg}
+.ttl b:nth-child(2){--a:#ffd7b5;--b:#ff8a4a;--c:#f05a1a;--i:1;--r:4deg}
+.ttl b:nth-child(3){--a:#fff6b0;--b:#ffd23f;--c:#f2a200;--i:2;--r:-3deg}
+.ttl b:nth-child(4){--a:#c8ffe9;--b:#2fe0a4;--c:#0fa874;--i:3;--r:5deg}
+.ttl b:nth-child(5){--a:#cdeeff;--b:#45b4ff;--c:#1f78e6;--i:4;--r:-4deg}
+.ttl b:nth-child(6){--a:#e2d8ff;--b:#9a7bff;--c:#5a32f0;--i:5;--r:3deg}
+.ttl b:nth-child(7){--a:#ffc2e0;--b:#ff4f9a;--c:#d4126f;--i:6;--r:-5deg}
+@keyframes bounceL{0%,100%{translate:0 0}12%{translate:0 -7px}24%{translate:0 0}}
+.h1a{position:relative;font-family:var(--sf);font-size:clamp(19px,5.6vw,27px);line-height:1.15;white-space:nowrap;color:transparent;background:linear-gradient(#ffffff 20%,#ffd6ea 60%,#ffa8d2);-webkit-background-clip:text;background-clip:text;padding:0 6px}
+.h1a::before{content:attr(data-l);position:absolute;inset:0;padding:0 6px;z-index:-1;color:#2a0b4d;-webkit-text-stroke:6px #2a0b4d;text-shadow:0 4px 0 #2a0b4d,0 0 18px rgba(255,90,170,.7)}
+@media (prefers-reduced-motion:reduce){.ttl b{animation:none}}
+/* type: Mochiy Pop One for headings and big buttons, M PLUS Rounded 1c for everything else */
+.card h2,#pause h2,.play>span,.ttb>span>b,.ttb>span:not(:has(b)),.chap h3,.word,.big,.glvl,.tag,.opts span{font-family:var(--sf);font-weight:400;letter-spacing:.01em}
+.card h2{font-size:31px}.play>span{font-size:27px}.word{-webkit-text-stroke-width:3px}
+.btn,.tg,.tool,.pill,.opt{font-weight:800}
+.play small,.ttb small{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700}
+.tag{font-size:15px;letter-spacing:.04em}
+.h1a{word-spacing:.14em}.play small{margin-top:5px}.ttb small{margin-top:4px;line-height:1.1}.play>span,.ttb>span{line-height:1.05}
 @media (prefers-reduced-motion:reduce){.opts,.fan .tile,.play,.chest.wig svg,.dot{animation:none}}
 </style>
 </head>
@@ -329,7 +355,7 @@ body.scn .opts{background:linear-gradient(rgba(60,25,110,.7),rgba(30,10,60,.7))}
   </div>
   <div class="hero">
     <div class="fan" id="fan"></div>
-    <h1><span class="h1a">Beautiful Jennie Darling's</span><span>Mahjong</span></h1>
+    <h1 aria-label="Beautiful Jennie Darling's Mahjong"><span class="h1a" data-l="Beautiful Jennie Darling's">Beautiful Jennie Darling's</span><span class="ttl" aria-hidden="true"><b data-l="M"><i>M</i></b><b data-l="a"><i>a</i></b><b data-l="h"><i>h</i></b><b data-l="j"><i>j</i></b><b data-l="o"><i>o</i></b><b data-l="n"><i>n</i></b><b data-l="g"><i>g</i></b></span></h1>
     <p class="tag">Tile-matching solitaire</p>
   </div>
   <div class="hb">
