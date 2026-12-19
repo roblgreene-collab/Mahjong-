@@ -359,6 +359,7 @@ function calmStep(i,t,spb){
   if(s===0){CALM.pad[bar].forEach((n,j)=>{mNote(mf(n),t,barLen*1.15,'sine',.045,MUS.g,.9,j%2?6:-6);mNote(mf(n),t,barLen*1.15,'triangle',.018,MUS.g,1.1,j%2?-9:9)})}
   if(s===0||s===8)mNote(mf(CALM.bass[bar]),t,spb*7,'sine',.22,MUS.g,.02);
   if(s===12&&bar%2===1)mNote(mf(CALM.bass[bar]+7),t,spb*4,'sine',.12,MUS.g,.02);
+  if(s===6&&Math.random()<.18){const n=[78,81,83,86,88][Math.floor(Math.random()*5)]+12;mNote(mf(n),t,spb*8,'sine',.03,MUS.g);if(Math.random()<.5)mNote(mf(n-3),t+spb*.5,spb*6,'sine',.018,MUS.g)} // occasional distant wind chime
 }
 function mNoise(t,d,hp,v){const a=AC;if(!MUS.noise){const b=a.createBuffer(1,a.sampleRate*.3,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;MUS.noise=b}const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=MUS.noise;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(f).connect(g).connect(MUS.g);s.start(t);s.stop(t+d+.02)}
 function mKick(t){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(MUS.g);o.start(t);o.stop(t+.18)}
