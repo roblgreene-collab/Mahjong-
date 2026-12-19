@@ -6,12 +6,14 @@ Open `index.html` in a mobile browser and use "Add to Home Screen" so it runs fu
 
 ## Features
 - Time trial mode: beat the clock on each level, earn stars for speed, and play to a chiptune soundtrack that speeds up as time runs out.
-- A calm, ever-changing garden soundtrack in normal and daily games (a new melody every loop), switchable with the Music button.
+- A calm pad-and-bass soundtrack in normal and daily games, switchable with the Music button.
 - Endless procedurally generated layouts (9 shapes × 5 building styles) that grow from 36 to 144 tiles and up to 6 layers, with end-cap tiles that block whole rows on later levels.
 - Difficulty ramps like classic mahjong solitaire: more tiles, taller stacks, fewer free tiles at the start, and deals chosen to be trickier as you climb. Every deal can be solved.
 - 11 classic layouts redrawn for portrait phones (Turtle, Pyramid, Owl, Fortress, Spider, Cat, Crab, Angel, Castle, Fish, Flower) on the 5th and 8th level of each set of ten, and often as the daily puzzle.
 - A varied rhythm in every set of ten: a smaller breather after each boss, a gold rush on the 7th, and difficulty that rises towards the boss.
-- Twists for later levels: hidden tiles that flip over once free (from level 31) and padlocked tiles opened by matching the key tiles (from level 41). Twist levels pay 25% more coins.
+- Twists for later levels: hidden tiles that flip over once free (from level 31), padlocked tiles opened by matching the key tiles (from level 41), and no dimming of blocked tiles (from level 71). Twist levels pay 25% more coins.
+- A bonus objective on every level from 3 (combos, speed, no hints, no undo, golden pairs, flowers, opening locks); completing it earns a second chest pick.
+- A chapter map: ten themed levels per chapter with a clear prize and a 30-star prize, and replays of earlier levels to improve stars.
 - Boss level every 10 levels, paying double coins. Free shuffles only on the first 8 levels; after that a dead end offers a shuffle, undo or restart.
 - Combo chains: quick matches multiply your score, with combo callouts, particles, rising chimes and haptics.
 - Golden tiles that pay bonus coins.
@@ -20,5 +22,5 @@ Open `index.html` in a mobile browser and use "Add to Home Screen" so it runs fu
 - Pinch to zoom on every board (or mouse wheel on a computer), drag to look around, and a Fit board button or double-tap to see it all again. Hints pan to show both tiles.
 - Installable as a phone app: app icon, full-screen launch and offline play once hosted at its own web address (Add to Home Screen).
 - A Reset progress button (with a two-tap confirm) to start over from level 1.
-- 27 trophies and a shop with hints, shuffles, 7 tile picture sets (classic, fruit, animals, snacks, nature, winter, games), 17 tile colours, 13 patterned boards and 6 pixel-art landscape boards.
+- 30 trophies and a shop with hints, shuffles, 7 tile picture sets (classic, fruit, animals, snacks, nature, winter, games), 17 tile colours, 13 patterned boards and 6 pixel-art landscape boards.
 - Themed boards have falling petals, leaves, bubbles, fireflies, snow or gold dust that scatter when you touch the screen.
