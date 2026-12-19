@@ -378,12 +378,12 @@ function calmStep(i,t,spb){
   const bar=Math.floor(i/16),s=i%16,barLen=spb*16;
   if(i===0){ // new pass through the loop: move along the form and pick a swing feel
     MUS.cyc=(MUS.cyc==null?-1:MUS.cyc)+1;const f=CALM.form[MUS.cyc%CALM.form.length];
-    MUS.cv={tr:f[0],prog:f[1],lvl:f[2],sw:.26+Math.random()*.12}}
+    MUS.cv={tr:f[0],prog:f[1],lvl:f[2]}}
   const C=MUS.cv,tr=C.tr,ci=CALM.prog[C.prog][bar],ch=CALM.pad[ci].map(n=>n+tr),lvl=C.lvl;
   if(s===0&&bar%4===0){ // new 4-bar phrase: pick fresh figures so no two phrases sound quite alike
     MUS.ph={arp:mPick(lvl?CALM.arps:CALM.arps.slice(3)),oct:Math.random()<.25?12:24,bass:lvl?mPick(CALM.bassP.slice(0,lvl>1?4:3)):[[0,0,16,.19]],
-      inv:Math.random()<.3,rest:Math.random()<.2?1+Math.floor(Math.random()*3):-1,shk:Math.random()<.5}}
-  const P=MUS.ph,sw=s%4===2?spb*C.sw:s%2===1?spb*C.sw*.5:0,hum=()=>(Math.random()-.5)*.018,T=t+sw;
+      inv:Math.random()<.3,rest:Math.random()<.2?1+Math.floor(Math.random()*3):-1,shk:Math.random()<.5,sw:lvl&&Math.random()<.35?.09+Math.random()*.07:0}} // light swing on roughly one phrase in three
+  const P=MUS.ph,sw=s%4===2?spb*P.sw:s%2===1?spb*P.sw*.5:0,hum=()=>(Math.random()-.5)*.012,T=t+sw;
   if(s===0){ // pad: two soft detuned layers plus a quiet filtered string layer; sometimes inverted
     const v=P.inv?ch.slice(1).concat(ch[0]+12):ch;
     v.forEach((n,j)=>{mNote(mf(n+12),t,barLen*1.2,'sine',.032,MUS.padF,.9,j%2?7:-7);mNote(mf(n+12),t,barLen*1.2,'triangle',.014,MUS.padF,1.2,j%2?-10:10);
