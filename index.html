@@ -352,14 +352,39 @@ const CHD=[[57,60,64],[53,57,60],[55,60,64],[55,59,62]];
 const _=0,MEL=[76,_,74,_,72,_,74,76,_,79,_,76,74,_,72,_, 72,_,74,_,76,_,77,_,76,_,74,_,72,_,69,_, 76,_,79,_,84,_,79,_,76,_,79,81,79,_,76,_, 74,_,76,_,79,_,76,_,74,_,71,_,74,_,79,_];
 const mf=m=>440*2**((m-69)/12);
 function mNote(f,t,d,type,v,dst,att=.005,det=0){const a=AC,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(det)o.detune.setValueAtTime(det,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(dst||MUS.g);o.start(t);o.stop(t+d+.02)}
-/* calm garden soundtrack for the normal game: a slow pentatonic pad over a soft bass, leaving room for the sound effects */
-const CALM={len:128,bass:[38,35,31,33,38,35,31,33],pad:[[62,66,69,76],[59,62,66,69],[55,59,62,66],[57,62,64,69],[62,66,69,73],[59,62,66,71],[55,59,62,69],[57,61,64,69]]};
+/* calm garden soundtrack for the normal game (our own piece): lush extended chords on a slowly breathing pad, a soft
+   bell arpeggio, a warm round bass, a faint string layer, a hushed shaker and wind chimes that only ever use notes of the
+   current chord, all in a large reverb. 8 bars of 16 steps at 72 bpm. */
+const CALM={len:128,
+  // Dmaj9, Bm9, Gmaj9, A6sus, Em9, F#m7, Gmaj7(9), Asus13: voiced close and warm
+  pad:[[50,57,61,64,66],[47,54,57,61,62],[43,50,54,57,59],[45,52,54,59,62],[52,55,59,62,66],[54,57,61,64,69],[55,59,62,66,69],[57,62,64,66,71]],
+  bass:[38,35,31,33,40,42,43,45],
+  arp:[0,2,4,3,1,3,4,2],     // which chord tone the bell plays on each 8th note
+  chime:[[4,3,2],[3,1],[4,2,1],[2,0]]};
+function mBell(f,t,d,v,dst){const a=AC,c=a.createOscillator(),m=a.createOscillator(),mg=a.createGain(),g=a.createGain();
+  c.frequency.value=f;m.frequency.value=f*2;mg.gain.setValueAtTime(f*1.2,t);mg.gain.exponentialRampToValueAtTime(f*.04,t+.7);m.connect(mg).connect(c.frequency);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0004,t+d);c.connect(g).connect(dst);
+  c.start(t);m.start(t);c.stop(t+d+.05);m.stop(t+d+.05)}
+function mChime(f,t,v){mNote(f,t,3.2,'sine',v,MUS.verb,.003);mNote(f*2.76,t,1.1,'sine',v*.22,MUS.verb,.003)} // bell-like inharmonic partial
 function calmStep(i,t,spb){
-  const bar=Math.floor(i/16),s=i%16,barLen=spb*16;
-  if(s===0){CALM.pad[bar].forEach((n,j)=>{mNote(mf(n),t,barLen*1.15,'sine',.045,MUS.g,.9,j%2?6:-6);mNote(mf(n),t,barLen*1.15,'triangle',.018,MUS.g,1.1,j%2?-9:9)})}
-  if(s===0||s===8)mNote(mf(CALM.bass[bar]),t,spb*7,'sine',.22,MUS.g,.02);
-  if(s===12&&bar%2===1)mNote(mf(CALM.bass[bar]+7),t,spb*4,'sine',.12,MUS.g,.02);
-  if(s===6&&Math.random()<.18){const n=[78,81,83,86,88][Math.floor(Math.random()*5)]+12;mNote(mf(n),t,spb*8,'sine',.03,MUS.g);if(Math.random()<.5)mNote(mf(n-3),t+spb*.5,spb*6,'sine',.018,MUS.g)} // occasional distant wind chime
+  const bar=Math.floor(i/16),s=i%16,barLen=spb*16,ch=CALM.pad[bar];
+  if(s===0){ // pad: two soft detuned layers plus a quiet filtered string layer that swells in
+    ch.forEach((n,j)=>{mNote(mf(n+12),t,barLen*1.2,'sine',.032,MUS.padF,.9,j%2?7:-7);mNote(mf(n+12),t,barLen*1.2,'triangle',.014,MUS.padF,1.2,j%2?-10:10);
+      if(j>0)mNote(mf(n+12),t,barLen*1.25,'sawtooth',.0065,MUS.padF,1.8,j%2?4:-4)})}
+  // round bass with a gentle syncopation
+  const B=CALM.bass[bar];
+  if(s===0)mNote(mf(B),t,spb*6,'triangle',.2,MUS.bassF,.03);
+  if(s===6)mNote(mf(B+7),t,spb*3,'triangle',.12,MUS.bassF,.03);
+  if(s===10)mNote(mf(B+12),t,spb*2,'triangle',.08,MUS.bassF,.03);
+  if(s===12)mNote(mf(B),t,spb*4,'triangle',.14,MUS.bassF,.03);
+  // soft bell arpeggio on 8th notes, upper octave, gentler on the second half of each 4-bar phrase
+  if(s%2===0){const k=CALM.arp[s/2],n=ch[k]+24;mBell(mf(n),t,spb*6,(bar%4>1?.05:.06)*(s%4===0?1:.75),MUS.verb)}
+  // hushed shaker on the off-beats and a faint heartbeat on the downbeat
+  if(s%4===2)mNoise(t,.06,7000,.028);else if(s%2===1)mNoise(t,.03,9000,.012);
+  if(s===0)mNote(55,t,.35,'sine',.09,MUS.g,.004);
+  // wind chimes: a short falling figure of chord tones at the end of each phrase, sometimes mid-phrase
+  if(s===8&&(bar%4===3||(bar%2===1&&Math.random()<.5))){const fig=CALM.chime[Math.floor(Math.random()*CALM.chime.length)];
+    fig.forEach((k,m)=>mChime(mf(ch[k]+36),t+m*spb*1.5,.022-m*.004))}
 }
 function mNoise(t,d,hp,v){const a=AC;if(!MUS.noise){const b=a.createBuffer(1,a.sampleRate*.3,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;MUS.noise=b}const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=MUS.noise;f.type='highpass';f.frequency.value=hp;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(f).connect(g).connect(MUS.g);s.start(t);s.stop(t+d+.02)}
 function mKick(t){const a=AC,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g).connect(MUS.g);o.start(t);o.stop(t+.18)}
@@ -377,10 +402,20 @@ function musStep(i,t,spb){
 }
 function musSched(){const a=AC;if(!a||!MUS.on)return;if(mOpen||!G||G.done||document.hidden){MUS.next=a.currentTime+.05;return}
   while(MUS.next<a.currentTime+.12){const spb=60/musBpm()/4,calm=MUS.mode==='calm';(calm?calmStep:musStep)(MUS.step,MUS.next,spb);MUS.next+=spb;MUS.step=(MUS.step+1)%(calm?CALM.len:64)}}
+// Calm mode routing: a reverb bus (dry + wet), a slowly sweeping low-pass for the pad and a warm low-pass for the bass.
+function calmGraph(a){
+  if(!MUS.ir||MUS.ir.sampleRate!==a.sampleRate){const len=Math.floor(a.sampleRate*3.4),ir=a.createBuffer(2,len,a.sampleRate);
+    for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}MUS.ir=ir}
+  const cv=a.createConvolver();cv.buffer=MUS.ir;const wet=a.createGain();wet.gain.value=.42;
+  MUS.verb=a.createGain();MUS.verb.connect(MUS.g);MUS.verb.connect(cv);cv.connect(wet).connect(MUS.g);
+  MUS.padF=a.createBiquadFilter();MUS.padF.type='lowpass';MUS.padF.frequency.value=1500;MUS.padF.Q.value=.4;MUS.padF.connect(MUS.verb);
+  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.055;lg.gain.value=650;lfo.connect(lg).connect(MUS.padF.frequency);lfo.start();MUS.lfo=lfo;
+  MUS.bassF=a.createBiquadFilter();MUS.bassF.type='lowpass';MUS.bassF.frequency.value=520;MUS.bassF.connect(MUS.g);
+  const bs=a.createGain();bs.gain.value=.12;MUS.bassF.connect(bs).connect(cv)}
 function musStart(){if(!S.music||MUS.on||!G)return;const a=ac();if(!a)return;MUS.on=true;MUS.mode=G.tt?'arcade':'calm';MUS.g=a.createGain();MUS.g.connect(a.destination);
-  if(MUS.mode==='calm'){MUS.g.gain.setValueAtTime(0,a.currentTime);MUS.g.gain.linearRampToValueAtTime(.5,a.currentTime+2.5)} // fade in gently
+  if(MUS.mode==='calm'){MUS.g.gain.setValueAtTime(0,a.currentTime);MUS.g.gain.linearRampToValueAtTime(.8,a.currentTime+2.5);calmGraph(a)} // fade in gently
   else MUS.g.gain.value=.45;MUS.step=0;MUS.next=a.currentTime+.1;MUS.timer=setInterval(musSched,25)}
-function musStop(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);const g=MUS.g;try{g.gain.setTargetAtTime(0,AC.currentTime,.04)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},400)}
+function musStop(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);if(MUS.lfo){try{MUS.lfo.stop(AC.currentTime+.5)}catch(e){}MUS.lfo=null}const g=MUS.g;try{g.gain.setTargetAtTime(0,AC.currentTime,.04)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},400)}
 // Many Android vibration motors can't be felt below ~35 ms, so stretch every pulse (even entries) and keep gaps (odd entries) clear.
 const buzz=(p,force)=>{if((!S.vib&&!force)||!navigator.vibrate)return;const a=(Array.isArray(p)?p:[p]).map((v,i)=>i%2?Math.max(45,v):Math.min(160,Math.max(40,Math.round(v*2))));try{navigator.vibrate(a)}catch(e){}};
 
@@ -1291,6 +1326,9 @@ $('#backBtn').onclick=()=>{if(!G||G.done)return leaveGame();modal(`<h2>Leave lev
 addEventListener('resize',()=>{sizeFx();ambSize();fit();drawScene()});
 sizeFx();ambSize();applyLook();buildFan();renderHome();dailyReward();checkAch();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.__mjRender=async sec=>{const keep=AC,off=new OfflineAudioContext(2,Math.floor(44100*sec),44100);AC=off;const m=MUS.mode;MUS.mode='calm';
+  MUS.g=off.createGain();MUS.g.gain.value=.8;MUS.g.connect(off.destination);MUS.noise=null;calmGraph(off);const spb=60/72/4;let tt=.05,i=0;while(tt<sec-.5){calmStep(i,tt,spb);tt+=spb;i=(i+1)%CALM.len}
+  const buf=await off.startRendering();AC=keep;MUS.mode=m;MUS.noise=null;MUS.lfo=null;return[buf.getChannelData(0),buf.getChannelData(1)]};
 window.__mj={S,get G(){return G},findPair,match,startGame,get amb(){return AP},get mus(){return MUS.on?MUS.step:-1},levelSpec,makePairs,makeDeal,ARTS,sceneDraw};
 }
 </script>
