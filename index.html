@@ -318,20 +318,20 @@ body.scn .opts{background:linear-gradient(rgba(60,25,110,.7),rgba(30,10,60,.7))}
 .opt.on .swt{background:linear-gradient(var(--rose1),var(--rose3))}.opt.on .swt i{left:25px}
 .ob{margin-bottom:12px}.ob .btn{font-size:16px}
 
-/* ===== Candy title: each letter of Mahjong is a different jewel, outlined in plum with a 3D lip and a glossy shine ===== */
+/* ===== Candy title: Mahjong fades letter by letter from rose to lilac, outlined in plum with a 3D lip and a glossy shine ===== */
 h1{isolation:isolate;text-shadow:none!important;gap:0}
 .ttl{display:flex;justify-content:center;font-family:var(--tf);font-size:clamp(58px,17vw,82px);line-height:1;letter-spacing:.01em;padding:4px 10px 10px}
 .ttl b{position:relative;display:inline-block;font-weight:400;animation:bounceL 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.12s);transform:rotate(var(--r))}
 .ttl b i{position:relative;font-style:normal;color:transparent;background:linear-gradient(var(--a) 15%,var(--b) 60%,var(--c));-webkit-background-clip:text;background-clip:text}
 .ttl b::before{content:attr(data-l);position:absolute;inset:0;color:#2a0b4d;-webkit-text-stroke:9px #2a0b4d;text-shadow:0 7px 0 #2a0b4d,0 12px 18px rgba(0,0,0,.45)}
 .ttl b::after{content:attr(data-l);position:absolute;inset:0;color:transparent;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0) 45%);-webkit-background-clip:text;background-clip:text;pointer-events:none}
-.ttl b:nth-child(1){--a:#ffc2e0;--b:#ff4f9a;--c:#d4126f;--i:0;--r:-6deg}
-.ttl b:nth-child(2){--a:#ffd7b5;--b:#ff8a4a;--c:#f05a1a;--i:1;--r:4deg}
-.ttl b:nth-child(3){--a:#fff6b0;--b:#ffd23f;--c:#f2a200;--i:2;--r:-3deg}
-.ttl b:nth-child(4){--a:#c8ffe9;--b:#2fe0a4;--c:#0fa874;--i:3;--r:5deg}
-.ttl b:nth-child(5){--a:#cdeeff;--b:#45b4ff;--c:#1f78e6;--i:4;--r:-4deg}
-.ttl b:nth-child(6){--a:#e2d8ff;--b:#9a7bff;--c:#5a32f0;--i:5;--r:3deg}
-.ttl b:nth-child(7){--a:#ffc2e0;--b:#ff4f9a;--c:#d4126f;--i:6;--r:-5deg}
+.ttl b:nth-child(1){--a:#ffd9ea;--b:#f78fbf;--c:#d9579a;--i:0;--r:-6deg}
+.ttl b:nth-child(2){--a:#ffdcec;--b:#f290c8;--c:#cf5aa6;--i:1;--r:4deg}
+.ttl b:nth-child(3){--a:#fbdcf0;--b:#e892d2;--c:#c25cb2;--i:2;--r:-3deg}
+.ttl b:nth-child(4){--a:#f5ddf5;--b:#dc94dc;--c:#b35fbe;--i:3;--r:5deg}
+.ttl b:nth-child(5){--a:#efdff9;--b:#cf98e4;--c:#a364c8;--i:4;--r:-4deg}
+.ttl b:nth-child(6){--a:#e9e1fb;--b:#c39ceb;--c:#9468d0;--i:5;--r:3deg}
+.ttl b:nth-child(7){--a:#e4e3fc;--b:#b8a0f0;--c:#866cd6;--i:6;--r:-5deg}
 @keyframes bounceL{0%,100%{translate:0 0}12%{translate:0 -7px}24%{translate:0 0}}
 .h1a{position:relative;font-family:var(--sf);font-size:clamp(19px,5.6vw,27px);line-height:1.15;white-space:nowrap;color:transparent;background:linear-gradient(#ffffff 20%,#ffd6ea 60%,#ffa8d2);-webkit-background-clip:text;background-clip:text;padding:0 6px}
 .h1a::before{content:attr(data-l);position:absolute;inset:0;padding:0 6px;z-index:-1;color:#2a0b4d;-webkit-text-stroke:6px #2a0b4d;text-shadow:0 4px 0 #2a0b4d,0 0 18px rgba(255,90,170,.7)}
