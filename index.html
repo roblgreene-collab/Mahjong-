@@ -342,7 +342,7 @@ h1{isolation:isolate;text-shadow:none!important;gap:0}
 .btn,.tg,.tool,.pill,.opt{font-weight:800}
 .play small,.ttb small{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700}
 .tag{font-size:15px;letter-spacing:.04em}
-.h1a{word-spacing:.14em}.play small{margin-top:5px}.ttb small{margin-top:4px;line-height:1.1}.play>span,.ttb>span{line-height:1.05}
+.h1a{word-spacing:.14em;justify-self:center;width:max-content;max-width:none}.ttl{justify-self:center;width:max-content}.play small{margin-top:5px}.ttb small{margin-top:4px;line-height:1.1}.play>span,.ttb>span{line-height:1.05}
 @media (prefers-reduced-motion:reduce){.opts,.fan .tile,.play,.chest.wig svg,.dot{animation:none}}
 </style>
 </head>
@@ -1363,7 +1363,7 @@ async function win(){
   if(res==='next'&&replay)openMap();else if(res==='next'&&!daily)startGame(tt?'tt':'classic');else showHome();
 }
 function leaveGame(){if(G){clearInterval(G.timer);G.on=false}musStop();showHome()}
-function showHome(){hidePause();if(G){clearInterval(G.timer);G.on=false}musStop();$('#game').classList.add('hidden');$('#map').classList.add('hidden');$('#home').classList.remove('hidden');renderHome()}
+function showHome(){hidePause();if(G){clearInterval(G.timer);G.on=false}musStop();$('#game').classList.add('hidden');$('#map').classList.add('hidden');$('#home').classList.remove('hidden');renderHome();fitTitle()}
 
 /* ---------- chapters: ten levels each, with a clear prize and a 30-star prize ---------- */
 const CHT=[['Bamboo Grove','🎋','#2e8b57'],['Lotus Pond','🌺','#c2557a'],['Cherry Hill','🌸','#d27aa6'],['Moon Gate','🌕','#4f63c9'],['Jade Temple','🏯','#1f8f6e'],
@@ -1492,7 +1492,10 @@ $('#pRst').onclick=()=>pauseLeave(()=>startGame(G.mode,G.lvl));
 $('#pMap').onclick=()=>pauseLeave(openMap);
 $('#pHome').onclick=()=>pauseLeave(leaveGame);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.on&&!G.done&&!$('#game').classList.contains('hidden'))openPause()});
-addEventListener('resize',()=>{sizeFx();ambSize();fit();drawScene()});
+// shrink the title lines to fit if the phone's text-size setting makes them wider than the screen
+function fitTitle(){const av=Math.min(innerWidth,document.documentElement.clientWidth)-36;document.querySelectorAll('.h1a,.ttl').forEach(e=>{e.style.fontSize='';const w=e.offsetWidth;if(w>av)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*av/w)+'px'})}
+document.fonts&&document.fonts.ready.then(fitTitle);fitTitle();
+addEventListener('resize',()=>{fitTitle();sizeFx();ambSize();fit();drawScene()});
 sizeFx();ambSize();applyLook();buildFan();renderHome();dailyReward();checkAch();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{});
 window.__mjRender=async sec=>{const keep=AC,off=new OfflineAudioContext(2,Math.floor(44100*sec),44100);AC=off;const m=MUS.mode;MUS.mode='calm';
