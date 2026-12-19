@@ -7,7 +7,7 @@ Open `index.html` in a mobile browser and use "Add to Home Screen" so it runs fu
 ## Features
 - Time trial mode: beat the clock on each level, earn stars for speed, and play to a chiptune soundtrack that speeds up as time runs out.
 - A calm, layered soundtrack in normal and daily games (lush extended-chord pad, soft bell figures, round bass, shaker with an occasional light swing, reverb, and in-key wind chimes at phrase ends). It is a fixed piece of just under 10 minutes that then repeats, moving through sparse and fuller sections, two chord orders and two gentle key shifts, with different bell and bass figures every phrase. Switchable with the Music button.
-- A pause button in every game opens a full-screen pause menu (the board is hidden and the clock and music stop) with Resume, Shop, Restart level, Level select and Quit to home. The game also pauses itself when you switch away from it.
+- A pause button in every game opens a full-screen pause menu (the board is hidden and the clock and music stop) with Resume, Shop, Restart level, Level select and Quit to home, plus Sound, Music and Vibration toggles. The game also pauses itself when you switch away from it.
 - Endless procedurally generated layouts (9 shapes × 5 building styles) that grow from 36 to 144 tiles and up to 6 layers, with end-cap tiles that block whole rows on later levels.
 - Difficulty ramps like classic mahjong solitaire: more tiles, taller stacks, fewer free tiles at the start, and deals chosen to be trickier as you climb. Every deal can be solved.
 - 11 classic layouts redrawn for portrait phones (Turtle, Pyramid, Owl, Fortress, Spider, Cat, Crab, Angel, Castle, Fish, Flower) on the 5th and 8th level of each set of ten, and often as the daily puzzle.

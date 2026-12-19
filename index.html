@@ -271,6 +271,7 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
   <button class="btn ghost" id="pRst">Restart level</button>
   <button class="btn ghost" id="pMap">Level select</button>
   <button class="btn ghost" id="pHome">Quit to home</button>
+  <div class="sets"><button class="tg" data-k="sound">Sound</button><button class="tg" data-k="music">Music</button><button class="tg" data-k="vib">Vibration</button></div>
 </div></div>
 <section id="game" class="screen hidden">
   <div class="gbar">
@@ -1367,7 +1368,7 @@ function pauseLeave(then){const lose=!G.daily&&!G.tt&&!G.replay&&S.winStreak>1;
   modal(`<h2>Are you sure?</h2><p class="sub">${G.tt?'Your time trial run will end.':lose?`Your ${S.winStreak}-win streak bonus will be lost!`:'Your progress on this board will be lost.'}</p><div class="mrow"><button class="btn ghost" data-close="0">Cancel</button><button class="btn gold" id="lv">Yes</button></div>`,
    (c,close)=>{c.querySelector('#lv').onclick=()=>{if(!G.daily&&!G.tt&&!G.replay)S.winStreak=0;save();close();then()}})}
 $('#backBtn').onclick=()=>{if(!G||G.done)return leaveGame();openPause()};
-$('#pRes').onclick=()=>{hidePause();if(G)G.lastT=performance.now()};
+$('#pRes').onclick=()=>{hidePause();if(G){G.lastT=performance.now();if(S.music&&!MUS.on)musStart()}};
 $('#pShop').onclick=()=>{shop();const w=setInterval(()=>{if(!mOpen){clearInterval(w);if(G)updHud()}},200)};
 $('#pRst').onclick=()=>pauseLeave(()=>startGame(G.mode,G.lvl));
 $('#pMap').onclick=()=>pauseLeave(openMap);
