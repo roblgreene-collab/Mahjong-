@@ -343,6 +343,12 @@ h1{isolation:isolate;text-shadow:none!important;gap:0}
 .play small,.ttb small{font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700}
 .tag{font-size:15px;letter-spacing:.04em}
 .h1a{word-spacing:.14em;justify-self:center;width:max-content;max-width:none}.ttl{justify-self:center;width:max-content}.play small{margin-top:5px}.ttb small{margin-top:4px;line-height:1.1}.play>span,.ttb>span{line-height:1.05}
+
+/* Lucky charm icons: cash coin, red lacquer chest with jade clasp, gold plum blossom stars */
+.chest svg{width:66px;height:62px}.chest.got svg{animation:pop .45s}
+.node .ns{display:flex;gap:0;bottom:-15px}.node .ns svg{width:15px;height:15px}
+.cst{display:inline-flex;align-items:center;gap:4px}.cst svg{width:18px;height:18px}
+.chest.got{background:radial-gradient(circle at 50% 40%,rgba(255,207,58,.35),rgba(255,255,255,.05) 70%)}
 @media (prefers-reduced-motion:reduce){.opts,.fan .tile,.play,.chest.wig svg,.dot{animation:none}}
 </style>
 </head>
@@ -350,7 +356,7 @@ h1{isolation:isolate;text-shadow:none!important;gap:0}
 <section id="home" class="screen">
   <div class="top">
     <div class="lv"><div class="lvb" id="hPL">1</div><div class="xpw"><div id="hXP"></div></div></div>
-    <div class="pill" id="hStreak"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ff8a1f"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 2-3 0 1 .5 1.5 1 1.5 0-1.5-.5-2.5 0-3.5z" fill="#ffe37d"/></svg><b>0</b></div>
+    <div class="pill" id="hStreak"><svg class="ico"><use href="#flame"/></svg><b>0</b></div>
     <div class="pill"><svg class="ico"><use href="#coin"/></svg><b id="hCoins">0</b></div>
   </div>
   <div class="hero">
@@ -403,7 +409,7 @@ h1{isolation:isolate;text-shadow:none!important;gap:0}
   <div class="gbar">
     <button class="ib" id="mapBack" aria-label="Back to menu"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" stroke="#fff6e0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="gmid"><div class="glvl">Journey</div><small id="mapSub" style="font-weight:700;opacity:.85"></small></div>
-    <div class="pill"><svg class="ico" viewBox="0 0 24 24"><use href="#star"/></svg><b id="mapStars">0</b></div>
+    <div class="pill"><svg class="ico"><use href="#star"/></svg><b id="mapStars">0</b></div>
   </div>
   <div id="mapScroll"></div>
 </section>
@@ -415,12 +421,20 @@ h1{isolation:isolate;text-shadow:none!important;gap:0}
 <div id="modal" class="hidden"><div class="card" id="mcard"></div></div>
 
 <svg width="0" height="0" style="position:absolute">
+<defs><radialGradient id="lcAk1" cx="0.35" cy="0.3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.5" stop-color="#ffcf3a"/><stop offset="1" stop-color="#e09a00"/></radialGradient><linearGradient id="lcBrb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8283c"/><stop offset="1" stop-color="#8a0a1c"/></linearGradient><linearGradient id="lcBrl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4a5c"/><stop offset="1" stop-color="#b0122a"/></linearGradient><radialGradient id="lcBjd" cx="0.35" cy="0.3" r=".8"><stop offset="0" stop-color="#b8ffd9"/><stop offset="1" stop-color="#16a06c"/></radialGradient><radialGradient id="lcCchg" cx=".5" cy=".45" r=".5"><stop offset="0" stop-color="#fff6b0" stop-opacity=".95"/><stop offset=".5" stop-color="#ffd23f" stop-opacity=".45"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient><linearGradient id="lcCchb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8283c"/><stop offset="1" stop-color="#8a0a1c"/></linearGradient><linearGradient id="lcCchl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a0a1c"/><stop offset="1" stop-color="#4a0410"/></linearGradient><radialGradient id="lcDpb" cx="0.5" cy="0.5" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.6" stop-color="#ffcf3a"/><stop offset="1" stop-color="#e09a00"/></radialGradient><linearGradient id="lcErf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb84a"/><stop offset="1" stop-color="#d8283c"/></linearGradient><radialGradient id="lcFjd2" cx="0.35" cy="0.3" r=".8"><stop offset="0" stop-color="#c8ffe6"/><stop offset="0.6" stop-color="#2fbf85"/><stop offset="1" stop-color="#0a7a56"/></radialGradient></defs>
+<symbol id="coin" viewBox="0 0 64 64"><circle cx="32" cy="33" r="26" fill="#a86400"/><circle cx="32" cy="31" r="26" fill="url(#lcAk1)"/><circle cx="32" cy="31" r="21" fill="none" stroke="#c98200" stroke-width="2"/><rect x="25" y="24" width="14" height="14" rx="1.5" fill="#7a3a00"/><rect x="25" y="24" width="14" height="14" rx="1.5" fill="none" stroke="#ffe680" stroke-width="1.4" transform="translate(0 1)" opacity=".5"/><g fill="#b06a00" font-family="serif" font-weight="900" font-size="10" text-anchor="middle"><text x="32" y="20">福</text><text x="32" y="50">寿</text><text x="17" y="35">吉</text><text x="47" y="35">祥</text></g><path d="M12 22a22 22 0 0 1 12-12" stroke="#fff8d0" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="chest" viewBox="0 0 64 64"><rect x="6" y="26" width="52" height="30" rx="4" fill="url(#lcBrb)"/><path d="M6 28c0-11 11-17 26-17s26 6 26 17z" fill="url(#lcBrl)"/><rect x="6" y="26" width="52" height="4" fill="#f2b84a"/><path d="M6 40c4 0 6-3 6-6M58 40c-4 0-6-3-6-6M6 48c3 0 5 3 5 6M58 48c-3 0-5 3-5 6" stroke="#f2b84a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="32" cy="36" r="7.5" fill="#f2b84a"/><circle cx="32" cy="36" r="5" fill="url(#lcBjd)"/><path d="M22 16c3-2 7-3 11-3" stroke="#ff9a9a" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="chestO" viewBox="0 0 64 64"><circle cx="32" cy="26" r="30" fill="url(#lcCchg)"/>
+ <path d="M9 30L13 9Q32 3 51 9L55 30Z" fill="url(#lcCchl)"/><path d="M13 9Q32 3 51 9" stroke="#f2b84a" stroke-width="3" fill="none"/>
+ <ellipse cx="32" cy="30" rx="22" ry="4" fill="#f2a800"/><circle cx="24" cy="27" r="5" fill="#ffd23f"/><circle cx="38" cy="27" r="5" fill="#ffd23f"/><circle cx="31" cy="23" r="5.2" fill="#ffe680"/><rect x="29.5" y="21.5" width="3" height="3" fill="#a86400"/>
+ <path d="M8 30h48v21a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="url(#lcCchb)"/><path d="M8 30h48v5H8z" fill="#f2b84a"/>
+ <path d="M50 6l1 2.6 2.6 1-2.6 1-1 2.6-1-2.6-2.6-1 2.6-1zM12 14l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z" fill="#fff"/></symbol>
+<symbol id="star" viewBox="0 0 64 64"><g transform="translate(32 32)"><g fill="url(#lcDpb)"><circle r="11" cx="0" cy="-15" transform="rotate(0)"/><circle r="11" cx="0" cy="-15" transform="rotate(72)"/><circle r="11" cx="0" cy="-15" transform="rotate(144)"/><circle r="11" cx="0" cy="-15" transform="rotate(216)"/><circle r="11" cx="0" cy="-15" transform="rotate(288)"/></g><circle r="9" fill="#fff3b0"/><g fill="#e09a00"><circle r="1.8" cx="0" cy="-5.5" transform="rotate(36)"/><circle r="1.8" cx="0" cy="-5.5" transform="rotate(108)"/><circle r="1.8" cx="0" cy="-5.5" transform="rotate(180)"/><circle r="1.8" cx="0" cy="-5.5" transform="rotate(252)"/><circle r="1.8" cx="0" cy="-5.5" transform="rotate(324)"/></g></g><path d="M22 12a9 9 0 0 1 8-3" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="flame" viewBox="0 0 64 64"><path d="M32 6c3 9 17 15 17 31a17 17 0 0 1-34 0c0-9 6-14 9-17 0 6 3 9 6 9 0-10-3-15 2-23z" fill="url(#lcErf)"/><path d="M32 32c3 5 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-8 0 3 1.5 4.5 3 4.5 0-4-1.5-7 0-10.5z" fill="#ffe680"/></symbol>
+<symbol id="jade" viewBox="0 0 64 64"><ellipse cx="32" cy="34" rx="22" ry="20" fill="url(#lcFjd2)"/><ellipse cx="32" cy="34" rx="10" ry="9" fill="none" stroke="#0a6a46" stroke-width="3" opacity=".6"/><path d="M18 24a16 14 0 0 1 10-6" stroke="#eafff4" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M32 4v10" stroke="#d8283c" stroke-width="3"/><circle cx="32" cy="6" r="3" fill="#f2b84a"/></symbol>
+<symbol id="nostar" viewBox="0 0 64 64"><g transform="translate(32 32)" fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.22)" stroke-width="1.5"><circle r="11" cx="0" cy="-15" transform="rotate(0)"/><circle r="11" cx="0" cy="-15" transform="rotate(72)"/><circle r="11" cx="0" cy="-15" transform="rotate(144)"/><circle r="11" cx="0" cy="-15" transform="rotate(216)"/><circle r="11" cx="0" cy="-15" transform="rotate(288)"/></g><circle cx="32" cy="32" r="8" fill="rgba(0,0,0,.25)"/></symbol>
   <defs>
-    <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#c98a0b"/><circle cx="12" cy="11" r="10" fill="#f6c945"/><circle cx="12" cy="11" r="7" fill="none" stroke="#e0a21b" stroke-width="1.6"/><rect x="9.5" y="8.5" width="5" height="5" rx=".8" fill="#c98a0b"/></symbol>
-    <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.4 7 1-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7L1.9 9.2l7-1z" fill="#f6c945" stroke="#a26b00" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 5l2 4.3 4.3.6" stroke="#fff6c0" stroke-width="1.4" fill="none" stroke-linecap="round"/></symbol>
-    <symbol id="nostar" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.4 7 1-5.1 4.9 1.2 7-6.2-3.3-6.2 3.3 1.2-7L1.9 9.2l7-1z" fill="rgba(0,0,0,.35)" stroke="rgba(255,255,255,.2)" stroke-width="1.2" stroke-linejoin="round"/></symbol>
     <symbol id="trophy" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0z" fill="#f6c945"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" stroke="#f6c945" stroke-width="2" fill="none"/><rect x="10.8" y="12" width="2.4" height="5" fill="#e0a21b"/><rect x="7.5" y="17" width="9" height="4" rx="1" fill="#e0a21b"/></symbol>
-    <symbol id="chest" viewBox="0 0 64 56"><rect x="6" y="24" width="52" height="28" rx="4" fill="#8a3b12"/><path d="M6 26a26 18 0 0 1 52 0z" fill="#b5541c"/><rect x="6" y="24" width="52" height="5" fill="#f6c945"/><rect x="28" y="20" width="8" height="14" rx="2" fill="#f6c945"/><rect x="30.5" y="26" width="3" height="5" rx="1" fill="#5a3500"/><rect x="12" y="24" width="4" height="28" fill="#e0a21b"/><rect x="48" y="24" width="4" height="28" fill="#e0a21b"/></symbol>
   </defs>
 </svg>
 
@@ -1332,12 +1346,12 @@ async function win(){
   const ch=[chestRoll(),chestRoll(),chestRoll()];
   const lines=[['Clear',base],[`${stars} star${stars>1?'s':''}`,sc],[`Best combo x${G.maxCombo}`,cc]];if(tt)lines.push([`Time left ${fmt(rem)}`,tb]);
   const html=`<h2>${daily?'Daily puzzle done!':tt?(rem<5000?'Photo finish!':`Time trial ${lvl} clear!`):`Level ${lvl} clear!`}</h2>`+(tt?`<p class="sub" style="margin:4px 0 0">${stars===3?'Lightning fast!':stars===2?'Quick work!':'Just made it!'}</p>`:'')+`
-  <div class="stars">${[0,1,2].map(i=>`<svg data-i="${i}"><use href="#nostar"/></svg>`).join('')}</div>
+  <div class="stars">${[0,1,2].map(i=>`<svg data-i="${i}" viewBox="0 0 64 64"><use href="#nostar"/></svg>`).join('')}</div>
   <p class="sub">Score <b id="wScore">0</b> · ${tt?`${fmt(G.el)} of ${fmt(G.limit)}`:Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')}</p>
   <div class="lines">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws} · x${mult.toFixed(1)}</span><span>bonus</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}${G.boss?'<div><span>Boss level</span><span>x2</span></div>':''}${tw?'<div><span>Twist bonus</span><span>x1.25</span></div>':''}${replay?'<div><span>Replay</span><span>x0.5</span></div>':''}${bonus?'<div><span>Bonus objective</span><span>+25</span></div>':''}<div class="tot"><span>Coins</span><span>+${tot}</span></div></div>
   <div class="xpl"><span>Player level <b id="wPl">${oldPl}</b></span><span>+${G.score} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div>
   <h3>${bonus?'Bonus objective done: pick 2 chests!':'Pick a lucky chest!'}</h3>
-  <div class="chests">${ch.map((_,i)=>`<button class="chest wig" data-c="${i}"><svg><use href="#chest"/></svg><span>?</span></button>`).join('')}</div>
+  <div class="chests">${ch.map((_,i)=>`<button class="chest wig" data-c="${i}"><svg viewBox="0 0 64 64"><use href="#chest"/></svg><span>?</span></button>`).join('')}</div>
   <div class="mrow"><button class="btn ghost" id="wHome" disabled>Menu</button><button class="btn gold" id="wNext" disabled>${daily?'Play levels':tt?'Next time trial':replay?'Journey map':'Next level'}</button></div>`;
   const res=await modal(html,(c,close)=>{
     c.querySelectorAll('.stars svg').forEach((s,i)=>{if(i<stars)setTimeout(()=>{s.innerHTML='<use href="#star"/>';s.classList.add('on');sfx.star(i);const[x,y]=center(s);burst(x,y,['#f6c945','#fff','#ffe37d'],26,7);buzz(20)},400+i*380)});
@@ -1348,12 +1362,12 @@ async function win(){
     c.querySelectorAll('.chest').forEach(b=>b.onclick=()=>{
       if(left<=0||b.classList.contains('got'))return;left--;const i=+b.dataset.c,o=ch[i];
       if(!left)c.querySelectorAll('.chest').forEach(x=>x.classList.remove('wig'));else b.classList.remove('wig');
-      b.classList.add('got');b.querySelector('span').innerHTML=chestLbl(o);if(o.n>=150)b.classList.add('jack');
+      b.classList.add('got');b.querySelector('svg').innerHTML='<use href="#chestO"/>';b.querySelector('span').innerHTML=chestLbl(o);if(o.n>=150)b.classList.add('jack');
       sfx.chest();buzz([20,40,20]);const[x,y]=center(b);burst(x,y,['#f6c945','#fff','#ff8ad8','#7cf0b4'],o.n>=150?70:36,o.n>=150?11:8);
       if(o.n>=150){bigWord(o.n>=500?'JACKPOT!':'Big win!');confetti(80)}
       if(o.t==='c')addCoins(o.n,x,y);else{o.t==='h'?S.hints++:S.shuffles++;save();floatText(x,y-40,o.t==='h'?'+1 hint':'+1 shuffle','big')}
       if(left)return;
-      setTimeout(()=>{c.querySelectorAll('.chest').forEach((x,j)=>{if(!x.classList.contains('got')){x.classList.add('miss');x.querySelector('span').innerHTML=chestLbl(ch[j])}});c.querySelector('#wNext').disabled=false;c.querySelector('#wHome').disabled=false},700);
+      setTimeout(()=>{c.querySelectorAll('.chest').forEach((x,j)=>{if(!x.classList.contains('got')){x.classList.add('miss');x.querySelector('svg').innerHTML='<use href="#chestO"/>';x.querySelector('span').innerHTML=chestLbl(ch[j])}});c.querySelector('#wNext').disabled=false;c.querySelector('#wHome').disabled=false},700);
     });
     c.querySelector('#wNext').onclick=()=>close('next');c.querySelector('#wHome').onclick=()=>close('home');
   });
@@ -1385,13 +1399,13 @@ function renderMap(){
   for(let c=1;c<=last;c++){const i=chInfo(c),st=chStars(c),done=cur>c*10,lock=c>curC,dn=S.chDone&&S.chDone[c],sd=S.chStar&&S.chStar[c];
     h+=`<div class="chap ${lock?'lockd':''}" style="--cc:${i.col}" id="ch${c}"><div class="ch1"><span class="em">${i.em}</span><div><small>Chapter ${c} · levels ${(c-1)*10+1}-${c*10}</small><h3>${i.name}</h3></div></div>
       <div class="cbar2"><div style="width:${st/30*100}%"></div></div>
-      <div class="pz"><span>★ ${st}/30 stars</span><span>${lock?`Unlocks at level ${(c-1)*10+1}`:''}</span></div>
+      <div class="pz"><span class="cst"><svg><use href="#star"/></svg> ${st}/30 stars</span><span>${lock?`Unlocks at level ${(c-1)*10+1}`:''}</span></div>
       <div class="pz"><span>Clear prize: ${chPrize(c)} coins, 2 hints, 1 shuffle</span>${dn?'<span>✓</span>':done?`<button class="btn gold" data-cc="${c}">Claim</button>`:''}</div>
       <div class="pz"><span>30-star prize: ${chStarPrize(c)} coins</span>${sd?'<span>✓</span>':st>=30?`<button class="btn gold" data-cs="${c}">Claim</button>`:''}</div></div>`;
     const pts=[];for(let k=0;k<10;k++){const x=W/2+12+Math.sin(k*.95+c)*W*.3,y=46+k*ROWH;pts.push([x,y])}
     h+=`<div class="path" style="height:${10*ROWH+20}px"><svg class="ln"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="rgba(255,246,224,.35)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/></svg>`;
     for(let k=0;k<10;k++){const L=(c-1)*10+k+1,sp=levelSpec(L),s=S.stars[L]||0,cls=L<cur?'':L===cur?'cur':'lk',ic=nodeIcon(sp);
-      h+=`<button class="node ${cls} ${sp.boss?'boss':''}" data-l="${L}" style="left:${pts[k][0]}px;top:${pts[k][1]}px" aria-label="Level ${L}">${L<=cur?L:'🔒'}${ic?`<span class="ni">${ic}</span>`:''}${L<cur?`<span class="ns">${'★'.repeat(s)}<i>${'★'.repeat(3-s)}</i></span>`:''}</button>`}
+      h+=`<button class="node ${cls} ${sp.boss?'boss':''}" data-l="${L}" style="left:${pts[k][0]}px;top:${pts[k][1]}px" aria-label="Level ${L}">${L<=cur?L:'🔒'}${ic?`<span class="ni">${ic}</span>`:''}${L<cur?`<span class="ns">${'<svg><use href="#star"/></svg>'.repeat(s)}${'<svg><use href="#nostar"/></svg>'.repeat(3-s)}</span>`:''}</button>`}
     h+='</div>'}
   sc.innerHTML=h;
   sc.querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>{chClaim(+b.dataset.cc,b);renderMap()});
