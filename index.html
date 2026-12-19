@@ -227,7 +227,97 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .xpl{display:flex;justify-content:space-between;font-size:14px;font-weight:700;opacity:.85}
 .big{font-size:54px;font-weight:800;color:var(--gold);line-height:1;text-shadow:0 4px 0 rgba(0,0,0,.35)}
 .help{text-align:left;margin:8px 0 14px;display:grid;gap:6px}
-@media (prefers-reduced-motion:reduce){.fan .tile,.play,.chest.wig svg,.dot{animation:none}}
+
+/* ===== Candy jewel theme =====
+   Six jewel hues of matched brightness, each a three-stop gradient (light top, rich middle, deep base),
+   a same-hue darker "lip" instead of a grey shadow, a soft coloured glow, and a glossy highlight.
+   Surfaces are deep plum-indigo glass, which sits well on every board and lets the jewels pop.
+   Gold stays reserved for rewards: coins, stars and prizes. */
+:root{--rose1:#ff8cc6;--rose2:#ff4f9a;--rose3:#e0157a;--roseL:#a10c55;
+ --vio1:#b19bff;--vio2:#7a52ff;--vio3:#5a32f0;--vioL:#3418a8;
+ --sun1:#fff38a;--sun2:#ffd23f;--sun3:#ffb31a;--sunL:#c47a00;
+ --mint1:#8dffd8;--mint2:#2fe0a4;--mint3:#14b884;--mintL:#0a7a56;
+ --tang1:#ffc08a;--tang2:#ff8a4a;--tang3:#ff6a2e;--tangL:#b8461a;
+ --sky1:#9ee4ff;--sky2:#45b4ff;--sky3:#2a8cff;--skyL:#1258b8;
+ --plum1:#3d1a6e;--plum2:#1e0b3c;--glass:rgba(255,255,255,.13);--glassB:rgba(255,255,255,.22);--panel:rgba(30,10,60,.45)}
+.btn{position:relative;overflow:hidden;isolation:isolate;border-radius:18px;
+ background:linear-gradient(var(--rose1),var(--rose2) 45%,var(--rose3));box-shadow:0 5px 0 var(--roseL),0 10px 20px rgba(224,21,122,.35);text-shadow:0 2px 0 rgba(120,0,60,.35)}
+.btn::before{content:"";position:absolute;left:7%;right:7%;top:3px;height:44%;border-radius:14px 14px 50% 50%/14px 14px 100% 100%;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.05));pointer-events:none;z-index:-1}
+.btn:active{box-shadow:0 1px 0 var(--roseL),0 4px 8px rgba(0,0,0,.3)}
+.btn.gold{background:linear-gradient(var(--sun1),var(--sun2) 45%,var(--sun3));color:#6a3a00;text-shadow:0 1px 0 rgba(255,255,255,.5);box-shadow:0 5px 0 var(--sunL),0 10px 20px rgba(255,179,26,.35)}
+.btn.gold:active{box-shadow:0 1px 0 var(--sunL)}
+.btn.ghost{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.08));border:2px solid var(--glassB);box-shadow:0 4px 0 rgba(20,5,40,.45);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.btn.ghost::before{opacity:.35}
+body.scn .btn.ghost{background:linear-gradient(rgba(60,25,110,.7),rgba(30,10,60,.7))}
+.btn.ghost.red{color:#ffb3cf}
+.play{background:linear-gradient(var(--rose1),var(--rose2) 45%,var(--rose3));box-shadow:0 6px 0 var(--roseL),0 12px 26px rgba(255,79,154,.45);animation:glowC 2.2s ease-in-out infinite}
+@keyframes glowC{50%{box-shadow:0 6px 0 var(--roseL),0 0 36px rgba(255,120,190,.8)}}
+.ttb{background:linear-gradient(var(--vio1),var(--vio2) 45%,var(--vio3));box-shadow:0 5px 0 var(--vioL),0 10px 22px rgba(122,82,255,.4);text-shadow:0 2px 0 rgba(40,10,120,.4)}
+.ttb:active{box-shadow:0 1px 0 var(--vioL)}
+#dailyBtn{background:linear-gradient(var(--sun1),var(--sun2) 45%,var(--sun3));box-shadow:0 5px 0 var(--sunL),0 8px 18px rgba(255,179,26,.35);color:#6a3a00;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+#mapBtn{background:linear-gradient(var(--mint1),var(--mint2) 45%,var(--mint3));box-shadow:0 5px 0 var(--mintL),0 8px 18px rgba(20,184,132,.35);color:#053d2b;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+#shopBtn{background:linear-gradient(var(--tang1),var(--tang2) 45%,var(--tang3));box-shadow:0 5px 0 var(--tangL),0 8px 18px rgba(255,106,46,.35);text-shadow:0 2px 0 rgba(140,40,0,.35)}
+#achBtn{background:linear-gradient(var(--sky1),var(--sky2) 45%,var(--sky3));box-shadow:0 5px 0 var(--skyL),0 8px 18px rgba(42,140,255,.35);text-shadow:0 2px 0 rgba(10,50,130,.35)}
+#dailyBtn:active{box-shadow:0 1px 0 var(--sunL)}#mapBtn:active{box-shadow:0 1px 0 var(--mintL)}#shopBtn:active{box-shadow:0 1px 0 var(--tangL)}#achBtn:active{box-shadow:0 1px 0 var(--skyL)}
+.row3 .btn{min-height:78px;border-radius:20px;font-size:14px;gap:2px;padding:6px 2px}
+.row3 .btn .ico{width:40px;height:40px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.22))}
+.opts{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;font-size:17px;background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.08));border:2px solid var(--glassB);box-shadow:0 4px 0 rgba(20,5,40,.45);width:100%;max-width:440px;margin:12px auto 0}
+body.scn .opts{background:linear-gradient(rgba(60,25,110,.7),rgba(30,10,60,.7))}
+.opts .ico{width:28px;height:28px}
+.pill{background:linear-gradient(rgba(60,25,110,.65),rgba(30,10,60,.65));border:2px solid rgba(255,140,198,.35);box-shadow:0 3px 0 rgba(20,5,40,.4)}
+.lvb{background:radial-gradient(circle at 35% 28%,#fff,var(--rose1) 30%,var(--rose3));color:#fff;text-shadow:0 2px 0 var(--roseL);box-shadow:0 3px 0 var(--roseL),0 0 14px rgba(255,79,154,.5)}
+.xpw,.prog,.xpbig{background:rgba(20,5,40,.55)}
+.xpw>div,.prog>div,.xpbig>div{background:linear-gradient(90deg,var(--mint2),var(--sky2),var(--vio2),var(--rose2))}
+.dot{background:var(--sun2);box-shadow:0 0 0 3px #fff,0 0 10px var(--sun2)}
+.tag{color:var(--sun1)}
+.h1a{color:#ffd0e6}
+/* game */
+.ib{background:linear-gradient(var(--vio1),var(--vio2) 45%,var(--vio3));box-shadow:0 4px 0 var(--vioL);border-radius:15px}
+.ib:active{transform:translateY(3px);box-shadow:0 1px 0 var(--vioL)}
+.ib .ico{width:26px;height:26px}
+.tool{background:linear-gradient(rgba(70,30,125,.82),rgba(35,12,70,.88));border:2px solid var(--glassB);box-shadow:0 4px 0 rgba(15,4,30,.6);border-radius:18px;font-size:14px}
+.tool .ico{width:30px;height:30px}
+.tool i{background:linear-gradient(var(--rose1),var(--rose3));box-shadow:0 2px 0 var(--roseL),0 0 0 2px #fff}
+.obj{background:linear-gradient(rgba(70,30,125,.72),rgba(35,12,70,.78))}
+.cbar>div{background:linear-gradient(90deg,var(--sun2),var(--rose2));box-shadow:0 0 10px var(--rose2)}
+.tbar>div{background:linear-gradient(90deg,var(--sky2),var(--mint2))}
+#zoomOut{background:linear-gradient(var(--vio1),var(--vio3));box-shadow:0 3px 0 var(--vioL)}
+/* surfaces */
+#modal{background:rgba(15,5,35,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.card{background:radial-gradient(120% 60% at 50% 0%,rgba(255,79,154,.22),transparent 60%),linear-gradient(170deg,var(--plum1),var(--plum2));border:2px solid rgba(255,140,198,.6);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 0 6px rgba(255,140,198,.08),inset 0 1px 0 rgba(255,255,255,.25)}
+.card h2{text-shadow:0 3px 0 rgba(120,20,90,.55),0 0 24px rgba(255,140,198,.45)}
+.card h3{color:var(--rose1)}
+.it,.lines,.chest,.dc{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.1)}
+.it.done{background:rgba(255,210,63,.14);border-color:rgba(255,210,63,.4)}
+.chest.got{background:rgba(255,210,63,.25)}
+.toast{background:linear-gradient(var(--plum1),var(--plum2));border-color:var(--rose1)}
+.toast small{color:var(--sun1)}
+.word{-webkit-text-stroke:2px var(--roseL);text-shadow:0 5px 0 var(--roseL),0 0 40px rgba(255,140,198,.9)}
+.chap{box-shadow:0 5px 0 rgba(20,5,40,.5);border:2px solid rgba(255,255,255,.18)}
+.node.boss{background:radial-gradient(circle at 35% 30%,var(--rose1),var(--rose3));box-shadow:0 4px 0 var(--roseL),0 8px 14px rgba(0,0,0,.35)}
+.node.cur{background:radial-gradient(circle at 35% 30%,var(--sun1),var(--sun3));box-shadow:0 4px 0 var(--sunL),0 0 0 5px rgba(255,210,63,.45),0 0 26px rgba(255,210,63,.9)}
+.node.lk{background:#3a2a5a;box-shadow:0 4px 0 #21163a}
+/* pause */
+#pause{background:radial-gradient(circle at 22% 14%,rgba(255,79,154,.55),transparent 42%),radial-gradient(circle at 85% 88%,rgba(122,82,255,.6),transparent 48%),radial-gradient(circle at 90% 20%,rgba(69,180,255,.25),transparent 35%),linear-gradient(160deg,#2b0f4a,#120624)}
+#pause .ptile{width:76px;height:76px;margin:0 auto;border-radius:24px;display:grid;place-items:center;background:linear-gradient(var(--vio1),var(--vio2) 45%,var(--vio3));box-shadow:0 6px 0 var(--vioL),0 0 30px rgba(122,82,255,.7)}
+#pause .ptile .ico{width:40px;height:40px}
+#pause h2{font-size:38px;text-shadow:0 3px 0 rgba(120,20,90,.6),0 0 24px rgba(255,140,198,.5)}
+#pause .btn{display:flex;align-items:center;justify-content:center;gap:10px}
+#pause .btn .ico{width:28px;height:28px}
+#pause .sets{margin-top:6px}
+.tg{background:linear-gradient(rgba(255,255,255,.18),rgba(255,255,255,.06));border:2px solid var(--glassB)}
+.tg.on{background:linear-gradient(var(--rose1),var(--rose3));border-color:#ffc2de;color:#fff;box-shadow:0 0 12px rgba(255,79,154,.5)}
+/* options */
+.olist{display:grid;gap:8px;margin:14px 0}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12);min-height:62px;transition:background .2s,border-color .2s}
+.opt.on{background:rgba(255,140,198,.14);border-color:rgba(255,140,198,.45)}
+.oi{width:34px;height:34px;flex:none}
+.on1{flex:1;font-weight:800;font-size:17px;line-height:1.15}.on1 small{display:block;font-weight:600;font-size:13px;opacity:.72}
+.swt{width:52px;height:30px;border-radius:999px;flex:none;position:relative;background:rgba(0,0,0,.4);box-shadow:inset 0 2px 4px rgba(0,0,0,.4);transition:background .2s}
+.swt i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.4);transition:left .2s cubic-bezier(.3,1.5,.5,1)}
+.opt.on .swt{background:linear-gradient(var(--rose1),var(--rose3))}.opt.on .swt i{left:25px}
+.ob{margin-bottom:12px}.ob .btn{font-size:16px}
+@media (prefers-reduced-motion:reduce){.opts,.fan .tile,.play,.chest.wig svg,.dot{animation:none}}
 </style>
 </head>
 <body>
@@ -246,36 +336,28 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
     <button class="btn play" id="playBtn"><span>Play</span><small id="playSub">Level 1</small></button>
     <button class="btn ttb" id="ttBtn"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="8.5" fill="#fff6e0"/><circle cx="12" cy="13.5" r="6.5" fill="none" stroke="#3a2fd0" stroke-width="1.4" stroke-dasharray="1 2.4"/><path d="M12 13.5V9M12 13.5l3 2" stroke="#d7263d" stroke-width="2" stroke-linecap="round"/><rect x="9.5" y="2" width="5" height="2.6" rx="1" fill="#fff6e0"/><path d="M19 5.5l1.8 1.8" stroke="#fff6e0" stroke-width="2.2" stroke-linecap="round"/></svg><span>Time trial<small id="ttSub">Level 1</small></span></button>
     <div class="row3">
-      <button class="btn gold" id="dailyBtn"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3" fill="#5a3500"/><rect x="5" y="9" width="14" height="10" rx="1.5" fill="#ffe37d"/><rect x="7" y="2" width="2.5" height="6" rx="1" fill="#5a3500"/><rect x="14.5" y="2" width="2.5" height="6" rx="1" fill="#5a3500"/><path d="M12 10.5l1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4z" fill="#d7263d"/></svg><span>Daily</span><span class="dot hidden" id="dailyDot"></span></button>
-      <button class="btn ghost" id="mapBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#7cf0b4"/><path d="M9 4v14M15 6v14" stroke="#145a3e" stroke-width="1.6"/><circle cx="12" cy="11" r="2.2" fill="#d7263d"/></svg><span>Map</span><span class="dot hidden" id="mapDot"></span></button>
-      <button class="btn ghost" id="shopBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16l-1.5 12h-13z" fill="#f6c945"/><path d="M8 9V7a4 4 0 0 1 8 0v2" stroke="#fff6e0" stroke-width="2" fill="none"/></svg><span>Shop</span></button>
-      <button class="btn ghost" id="achBtn"><svg class="ico"><use href="#trophy"/></svg><span>Trophies</span></button>
+      <button class="btn gold" id="dailyBtn"><svg viewBox="0 0 48 48" class="ico"><rect x="6" y="9" width="36" height="34" rx="7" fill="#fff8ec"/><path d="M6 16a7 7 0 0 1 7-7h22a7 7 0 0 1 7 7v4H6z" fill="#ff4f6d"/><rect x="13" y="4" width="5" height="10" rx="2.5" fill="#7a2340"/><rect x="30" y="4" width="5" height="10" rx="2.5" fill="#7a2340"/><g transform="translate(24 31)"><g fill="#ff8fb8"><circle cy="-6" r="3.6"/><circle cx="5.7" cy="-1.9" r="3.6"/><circle cx="3.5" cy="4.9" r="3.6"/><circle cx="-3.5" cy="4.9" r="3.6"/><circle cx="-5.7" cy="-1.9" r="3.6"/></g><circle r="2.6" fill="#ffd34d"/></g></svg><span>Daily</span><span class="dot hidden" id="dailyDot"></span></button>
+      <button class="btn ghost" id="mapBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M8 11l10-4 12 4 10-4v30l-10 4-12-4-10 4z" fill="#ffe9b8"/><path d="M18 7v30M30 11v30" stroke="#e0b870" stroke-width="2"/><path d="M12 33c5-2 6-8 12-8s6-7 12-9" stroke="#18a86c" stroke-width="2.6" stroke-dasharray="3 3" fill="none" stroke-linecap="round"/><path d="M36 6c-4 0-6 3-6 5.5C30 16 36 22 36 22s6-6 6-10.5C42 9 40 6 36 6z" fill="#ff4f6d"/><circle cx="36" cy="11.5" r="2.2" fill="#fff"/></svg><span>Map</span><span class="dot hidden" id="mapDot"></span></button>
+      <button class="btn ghost" id="shopBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M9 16h30l-2.5 26h-25z" fill="#ffefe0"/><path d="M9 16h30l-.6 6H9.6z" fill="#ffd2b0"/><path d="M17 18v-5a7 7 0 0 1 14 0v5" stroke="#8a3410" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="31" r="6.5" fill="#ffd34d" stroke="#c48a00" stroke-width="1.6"/><rect x="21.8" y="28.8" width="4.4" height="4.4" fill="#c48a00" rx=".6"/></svg><span>Shop</span></button>
+      <button class="btn ghost" id="achBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M14 7h20v9a10 10 0 0 1-20 0z" fill="#ffc93d"/><path d="M14 10H8a6 6 0 0 0 7 9M34 10h6a6 6 0 0 1-7 9" stroke="#ffe27a" stroke-width="3" fill="none"/><rect x="21" y="25" width="6" height="8" fill="#e0a000"/><rect x="14" y="33" width="20" height="8" rx="3" fill="#7a3fd0"/><path d="M24 10l2 4 4.4.6-3.2 3 .8 4.4L24 20l-4 2 .8-4.4-3.2-3 4.4-.6z" fill="#fff4c2"/><rect x="19" y="35.5" width="10" height="3" rx="1.5" fill="#ffd34d"/></svg><span>Trophies</span></button>
     </div>
     <div class="stats"><span id="sStars">0 stars</span><span id="sWins">0 wins</span><span id="sCombo">Best combo x0</span></div>
   </div>
-  <div class="sets">
-    <button class="tg" data-k="sound">Sound</button>
-    <button class="tg" data-k="vib">Vibration</button>
-    <button class="tg" data-k="hl">Dim blocked tiles</button>
-    <button class="tg" data-k="amb">Board effects</button>
-    <button class="tg" data-k="music">Music</button>
-    <button class="tg" id="helpBtn">How to play</button>
-    <button class="tg" id="resetBtn">Reset progress</button>
-  </div>
+  <button class="btn opts" id="optBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M24 4l4 5 6-2 1 6 6 2-2 6 5 3-5 3 2 6-6 2-1 6-6-2-4 5-4-5-6 2-1-6-6-2 2-6-5-3 5-3-2-6 6-2 1-6 6 2z" fill="#d9ccff"/><circle cx="24" cy="24" r="8" fill="#6a3cff"/><circle cx="24" cy="24" r="3.5" fill="#fff"/></svg><span>Options</span></button>
 </section>
 
 <div id="pause" class="hidden" role="dialog" aria-label="Paused"><div class="pin">
-  <div class="ptile">⏸</div><h2>Paused</h2><p class="sub" id="pSub"></p>
-  <button class="btn gold" id="pRes">Resume</button>
-  <button class="btn ghost" id="pShop">Shop</button>
-  <button class="btn ghost" id="pRst">Restart level</button>
-  <button class="btn ghost" id="pMap">Level select</button>
-  <button class="btn ghost" id="pHome">Quit to home</button>
+  <div class="ptile"><svg viewBox="0 0 48 48" class="ico"><rect x="12" y="10" width="8.5" height="28" rx="3.5" fill="#fff"/><rect x="27.5" y="10" width="8.5" height="28" rx="3.5" fill="#fff"/></svg></div><h2>Paused</h2><p class="sub" id="pSub"></p>
+  <button class="btn" id="pRes"><svg viewBox="0 0 48 48" class="ico"><circle cx="24" cy="24" r="19" fill="#fff" opacity=".25"/><path d="M19 14l15 10-15 10z" fill="#fff"/></svg>Resume</button>
+  <button class="btn ghost" id="pShop"><svg viewBox="0 0 48 48" class="ico"><path d="M9 16h30l-2.5 26h-25z" fill="#ffefe0"/><path d="M9 16h30l-.6 6H9.6z" fill="#ffd2b0"/><path d="M17 18v-5a7 7 0 0 1 14 0v5" stroke="#8a3410" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="31" r="6.5" fill="#ffd34d" stroke="#c48a00" stroke-width="1.6"/><rect x="21.8" y="28.8" width="4.4" height="4.4" fill="#c48a00" rx=".6"/></svg>Shop</button>
+  <button class="btn ghost" id="pRst"><svg viewBox="0 0 48 48" class="ico"><path d="M36 24a12 12 0 1 1-4-9" stroke="#7ad8ff" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M34 7v10H24" stroke="#7ad8ff" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Restart level</button>
+  <button class="btn ghost" id="pMap"><svg viewBox="0 0 48 48" class="ico"><path d="M8 11l10-4 12 4 10-4v30l-10 4-12-4-10 4z" fill="#ffe9b8"/><path d="M18 7v30M30 11v30" stroke="#e0b870" stroke-width="2"/><path d="M12 33c5-2 6-8 12-8s6-7 12-9" stroke="#18a86c" stroke-width="2.6" stroke-dasharray="3 3" fill="none" stroke-linecap="round"/><path d="M36 6c-4 0-6 3-6 5.5C30 16 36 22 36 22s6-6 6-10.5C42 9 40 6 36 6z" fill="#ff4f6d"/><circle cx="36" cy="11.5" r="2.2" fill="#fff"/></svg>Level select</button>
+  <button class="btn ghost" id="pHome"><svg viewBox="0 0 48 48" class="ico"><path d="M4 21L24 8l20 13" stroke="#ff4f9a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 21c3 0 4-2 4-2h26s1 2 4 2" fill="#ff4f9a"/><rect x="11" y="21" width="26" height="20" rx="2" fill="#fff8ec"/><rect x="20" y="29" width="8" height="12" rx="4" fill="#7a2340"/></svg>Quit to home</button>
   <div class="sets"><button class="tg" data-k="sound">Sound</button><button class="tg" data-k="music">Music</button><button class="tg" data-k="vib">Vibration</button></div>
 </div></div>
 <section id="game" class="screen hidden">
   <div class="gbar">
-    <button class="ib" id="backBtn" aria-label="Pause"><svg class="ico" viewBox="0 0 24 24"><rect x="6" y="5" width="4.2" height="14" rx="1.5" fill="#fff6e0"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.5" fill="#fff6e0"/></svg></button>
+    <button class="ib" id="backBtn" aria-label="Pause"><svg viewBox="0 0 48 48" class="ico"><rect x="12" y="10" width="8.5" height="28" rx="3.5" fill="#fff"/><rect x="27.5" y="10" width="8.5" height="28" rx="3.5" fill="#fff"/></svg></button>
     <div class="gmid"><div class="glvl" id="gLvl">Level 1</div><div class="prog"><div id="gProg"></div></div></div>
     <div class="pill"><svg class="ico"><use href="#coin"/></svg><b id="gCoins">0</b></div>
   </div>
@@ -285,9 +367,9 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
   <div class="cbar"><div id="gCbar"></div></div>
   <div id="stage"><div id="board"></div><button id="zoomOut" aria-label="Zoom out to fit the board">Fit board</button></div>
   <div class="tools">
-    <button class="tool" id="undoBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5" stroke="#fff6e0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 12H14a5.5 5.5 0 0 1 0 11h-3" stroke="#fff6e0" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Undo</button>
-    <button class="tool" id="hintBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 12 2z" fill="#f6c945"/><rect x="8.5" y="19" width="7" height="3" rx="1.2" fill="#fff6e0"/></svg>Hint<i id="hintN">0</i></button>
-    <button class="tool" id="shufBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h4c4 0 6 10 10 10h3M3 17h4c1.6 0 2.8-1.6 3.8-3.5M14 9.5C15 8 16 7 17 7h3" stroke="#7cf0b4" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3" stroke="#7cf0b4" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle<i id="shufN">0</i></button>
+    <button class="tool" id="undoBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M18 12L8 22l10 10" stroke="#7ad8ff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 22h19a10 10 0 0 1 0 20h-6" stroke="#7ad8ff" stroke-width="5" fill="none" stroke-linecap="round"/></svg>Undo</button>
+    <button class="tool" id="hintBtn"><svg viewBox="0 0 48 48" class="ico"><circle cx="24" cy="19" r="15" fill="#ffe66b" opacity=".25"/><path d="M24 6a12 12 0 0 0-7 21.8V33h14v-5.2A12 12 0 0 0 24 6z" fill="#ffd34d"/><path d="M20 22c1.5 2 6.5 2 8 0" stroke="#c48a00" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="17" y="35" width="14" height="4" rx="2" fill="#fff8ec"/><rect x="19" y="40" width="10" height="4" rx="2" fill="#fff8ec"/><circle cx="19" cy="13" r="2.4" fill="#fff8d0"/></svg>Hint<i id="hintN">0</i></button>
+    <button class="tool" id="shufBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M6 14h7c10 0 12 20 22 20h5" stroke="#5ff0c0" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M6 34h7c4 0 6.5-3 8.5-7M27 20c2-3 4.5-6 8-6h5" stroke="#ff8cc6" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M36 8l6 6-6 6" stroke="#ff8cc6" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 28l6 6-6 6" stroke="#5ff0c0" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle<i id="shufN">0</i></button>
   </div>
 </section>
 
@@ -1356,9 +1438,19 @@ $('#mapBtn').onclick=()=>{ac();openMap()};$('#mapBack').onclick=showHome;
 $('#dailyBtn').onclick=()=>{ac();if(S.dailyDone===dayStr()){modal(`<h2>Daily puzzle</h2><p class="sub">You finished today's puzzle. A new one unlocks tomorrow!</p><button class="btn gold wide" data-close="1">OK</button>`);return}startGame('daily')};
 $('#shopBtn').onclick=()=>{ac();shop()};
 $('#achBtn').onclick=()=>{ac();trophies()};
-$('#helpBtn').onclick=showHelp;
-$('#resetBtn').onclick=resetProgress;
-document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music)musStop();if(k==='sound'&&S.sound){ac();sfx.coin()}if(k==='vib'&&S.vib)buzz([120,80,120],true)});
+$('#optBtn').onclick=()=>{ac();openOptions()};
+function togg(k){S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music)musStop();if(k==='sound'&&S.sound){ac();sfx.coin()}if(k==='vib'&&S.vib)buzz([120,80,120],true)}
+document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>togg(b.dataset.k));
+const OPTS=[['sound','Sound','Taps, matches and rewards','<path d="M8 18h7l10-8v28l-10-8H8z" fill="#ff8cc6"/><path d="M31 17a10 10 0 0 1 0 14M35 12a16 16 0 0 1 0 24" stroke="#ff8cc6" stroke-width="3.5" fill="none" stroke-linecap="round"/>'],
+ ['music','Music','Calm soundtrack and time trial music','<path d="M18 34V12l20-5v22" stroke="#9d7bff" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="13" cy="35" r="6" fill="#9d7bff"/><circle cx="33" cy="30" r="6" fill="#9d7bff"/>'],
+ ['vib','Vibration','Buzz on matches, combos and wins','<rect x="16" y="6" width="16" height="36" rx="4" fill="#5ff0c0"/><rect x="19" y="11" width="10" height="22" rx="1.5" fill="#0b6b4a"/><path d="M9 16v16M4 20v8M39 16v16M44 20v8" stroke="#5ff0c0" stroke-width="3" stroke-linecap="round"/>'],
+ ['hl','Dim blocked tiles','Shade tiles you can\'t pick yet (until level 70)','<rect x="6" y="10" width="16" height="22" rx="3" fill="#fff8ec"/><rect x="26" y="16" width="16" height="22" rx="3" fill="#6a5a8a"/><circle cx="14" cy="21" r="4" fill="#ff4f6d"/>'],
+ ['amb','Board effects','Falling petals, snow and fireflies','<g fill="#ffb47a"><circle cx="14" cy="14" r="5"/><circle cx="34" cy="20" r="4"/><circle cx="20" cy="34" r="4.5"/><circle cx="38" cy="38" r="3"/></g><path d="M8 40c6-3 8-9 14-10" stroke="#ff8cc6" stroke-width="3" fill="none" stroke-linecap="round"/>']];
+function openOptions(){
+  modal(`<h2>Options</h2><div class="olist">${OPTS.map(([k,n,d,ic])=>`<button class="opt ${S[k]?'on':''}" data-k="${k}" role="switch" aria-checked="${!!S[k]}"><svg viewBox="0 0 48 48" class="oi">${ic}</svg><span class="on1">${n}<small>${d}</small></span><span class="swt"><i></i></span></button>`).join('')}</div>
+   <div class="mrow ob"><button class="btn ghost" id="oHelp">How to play</button><button class="btn ghost red" id="oReset">Reset progress</button></div><button class="btn wide" data-close="1">Done</button>`,(c,close)=>{
+    c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{togg(b.dataset.k);const on=!!S[b.dataset.k];b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+    c.querySelector('#oHelp').onclick=()=>{close();showHelp()};c.querySelector('#oReset').onclick=()=>{close();resetProgress()}})}
 $('#undoBtn').onclick=undo;$('#hintBtn').onclick=hint;$('#shufBtn').onclick=()=>doShuffle(false);
 function hidePause(){$('#pause').classList.add('hidden');if(G)G.paused=false}
 function openPause(){if(!G||G.done||G.paused||mOpen)return;G.paused=true;sfx.tap&&sfx.tap();
