@@ -121,6 +121,16 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 @keyframes sheen{to{background-position:60px 0}}
 .tile.nope{animation:nope .3s}
 @keyframes nope{25%{translate:-4px 0}75%{translate:4px 0}}
+.tile.hid{background:linear-gradient(150deg,#2f9a6c 20%,#145a3e)}
+.tile.locked>svg{filter:saturate(.35) brightness(.7)}
+.tile.locked::before{content:"";position:absolute;inset:0;border-radius:7px;background:repeating-linear-gradient(135deg,rgba(40,25,70,.32) 0 5px,rgba(40,25,70,.12) 5px 10px);pointer-events:none}
+.badge{position:absolute;left:50%;bottom:3px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff6e0;box-shadow:0 2px 0 rgba(0,0,0,.4);display:grid;place-items:center;pointer-events:none;z-index:2}
+.badge svg{width:18px;height:18px}
+.keyb{left:auto;bottom:auto;right:2px;top:2px;margin:0;width:20px;height:20px;background:#ffe9a8}
+.keyb svg{width:16px;height:16px}
+.tile:has(.keyb){box-shadow:inset 0 0 0 3px #f6c945,2px 2px 0 var(--e1),4px 4px 0 var(--e1),5px 5px 0 var(--e2),6px 8px 10px rgba(0,0,0,.45);animation:keyglow 1.6s ease-in-out infinite}
+@keyframes keyglow{50%{box-shadow:inset 0 0 0 3px #f6c945,2px 2px 0 var(--e1),4px 4px 0 var(--e1),5px 5px 0 var(--e2),0 0 16px 5px rgba(246,201,69,.85)}}
+.tile.pop{animation:pop .4s}
 .tile.gone{animation:gone .32s ease-in forwards;pointer-events:none}
 @keyframes gone{40%{transform:translateY(-10px) scale(1.12);filter:brightness(1.5)}100%{transform:translateY(-24px) scale(.3);opacity:0}}
 .tile.mv{transition:left .45s,top .45s,transform .12s}
@@ -449,9 +459,103 @@ function genLayout(L,salt){
   }
   return best;
 }
+// Classic-style layouts redrawn for portrait phones. Each layer is drawn on the same grid as the base:
+// '#' a tile, '+' a tile shifted half a tile right, '*' shifted half right and half down, ':' shifted half down.
+const CLASSICS={
+ turtle:['Turtle',[
+  ['...##...','.######.','########','########','########','########','########','.######.','.#.##.#.','...+....'],
+  ['........','........','.######.','.######.','.######.','.######.','.######.','........'],
+  ['........','........','........','..####..','..####..','..####..'],
+  ['........','........','........','........','...##...'],
+  ['........','........','........','........','...+....'],
+ ],[[-2,9,0],[16,9,0]]],
+ pyramid:['Pyramid',[
+  ['########','########','########','########','########','########','########','########'],
+  ['........','.######.','.######.','.######.','.######.','.######.','.######.'],
+  ['........','........','..####..','..####..','..####..','..####..'],
+  ['........','........','........','...##...','...##...'],
+  ['........','........','........','...##...'],
+ ]],
+ owl:['Owl',[
+  ['#......#','##....##','.######.','.##..##.','.######.','..####..','########','########','.######.','..#..#..'],
+  ['........','........','..####..','........','..####..','...##...','.######.','.######.','..####..'],
+  ['........','........','...##...','........','........','...##...','..####..','..####..'],
+  ['........','........','........','........','........','........','...##...','...##...'],
+ ]],
+ fortress:['Fortress',[
+  ['##.##.##','########','##....##','##.##.##','########','##.##.##','##....##','########','##.##.##'],
+  ['##....##','##....##','........','...##...','..####..','...##...','........','##....##','##....##'],
+  ['##....##','##....##','........','........','...##...','........','........','##....##','##....##'],
+  ['*......*','........','........','........','........','........','........','*......*'],
+ ]],
+ spider:['Spider',[
+  ['#......#','##....##','.##..##.','..####..','#.####.#','########','#.####.#','..####..','.##..##.','##....##','#......#'],
+  ['........','........','........','..####..','..####..','..####..','..####..','..####..'],
+  ['........','........','........','........','...##...','...##...','...##...'],
+  ['........','........','........','........','...##...'],
+ ]],
+ cat:['Cat',[
+  ['#....#..','##..##..','######..','######..','######..','.####...','.#######','.#######','.#######','.##..##.'],
+  ['........','........','.####...','.#..#...','.####...','........','..####..','..#####.','..####..'],
+  ['........','........','..##....','........','........','........','...##...','...##...'],
+ ]],
+ crab:['Crab',[
+  ['##....##','#.#..#.#','##....##','..####..','.######.','########','########','.######.','#.#..#.#','#......#'],
+  ['##....##','........','........','........','..####..','.######.','.######.','..####..'],
+  ['........','........','........','........','........','..####..','..####..'],
+  ['........','........','........','........','........','...##...'],
+ ]],
+ angel:['Angel',[
+  ['..####..','........','...##...','##.##.##','###..###','########','.######.','..####..','.######.','########'],
+  ['........','........','...##...','##.##.##','##....##','.######.','..####..','...##...','..####..','.######.'],
+  ['........','........','........','#..##..#','........','..####..','...##...','........','...##...','..####..'],
+  ['........','........','........','........','........','...##...'],
+ ]],
+ castle:['Castle',[
+  ['#.#..#.#','########','########','##.##.##','########','########','##....##','########'],
+  ['#.#..#.#','##....##','##.##.##','...##...','##.##.##','##....##','##....##','##....##'],
+  ['#......#','#......#','...##...','...##...','#......#','........','........','........'],
+  ['........','........','...##...'],
+ ]],
+ fish:['Fish',[
+  ['...##...','..####..','.######.','########','########','########','.######.','..####..','...##...','..####..','.######.'],
+  ['........','........','..####..','.######.','.######.','.######.','..####..','...##...'],
+  ['........','........','........','..####..','..####..','..####..'],
+  ['........','........','........','...##...','...##...'],
+ ]],
+ flower:['Flower',[
+  ['..####..','.######.','##.##.##','########','###..###','########','##.##.##','.######.','..####..'],
+  ['........','.##..##.','.#....#.','..####..','.##..##.','..####..','.#....#.','.##..##.'],
+  ['........','........','........','..####..','..#..#..','..####..'],
+  ['........','........','........','...##...','........','...##...'],
+ ]],
+};
+function classicPos(k){const[,Ls,X=[]]=CLASSICS[k],P=[];
+  Ls.forEach((rows,z)=>rows.forEach((row,r)=>[...row].forEach((ch,c)=>{const d={'#':[0,0],'+':[1,0],'*':[1,1],':':[0,1]}[ch];if(d)P.push({x:2*c+d[0],y:2*r+d[1],z})})));
+  X.forEach(([x,y,z])=>P.push({x,y,z}));
+  const mx=Math.min(...P.map(p=>p.x)),my=Math.min(...P.map(p=>p.y));P.forEach(p=>{p.x-=mx;p.y-=my});return P}
+const CK=Object.keys(CLASSICS);
+function classicLayout(k,boss){const pos=classicPos(k);return{name:(boss?'Boss · ':'')+'Classic '+CLASSICS[k][0],pos,n:pos.length,boss,classic:k,layers:Math.max(...pos.map(p=>p.z))+1}}
+/* Level plan. Every 10 levels: a breather just after the boss, difficulty rising through the set, a classic layout on
+   the 5th (from 15) and 8th (from 28), a gold rush on the 7th, and a boss on the 10th. Hidden tiles join from 31, locks and keys from 41. */
 const LCACHE={};
-function levelSpec(L,salt=''){const k=salt+'|'+L;if(LCACHE[k])return LCACHE[k];const lay=genLayout(L,salt);
-  return LCACHE[k]={...lay,lay,ppk:L<=2?3:2,flowers:L>=4,hard:L<3?0:Math.min(lay.boss?1:.85,(L-2)/40+(lay.boss?.3:0)),free:L<=8}}
+function levelSpec(L,salt=''){const k=salt+'|'+L;if(LCACHE[k])return LCACHE[k];
+  const main=!salt,cyc=L%10,boss=main&&cyc===0,breather=main&&L>10&&cyc===1,gold=main&&L>=17&&cyc===7;
+  let lay=null;
+  const dayClassic=salt[0]==='d'&&hashStr(salt)%2===0;
+  const isCl=l=>(l>=15&&l%10===5)||(l>=28&&l%10===8);
+  if((main&&isCl(L))||dayClassic){let n=0;for(let l=15;l<L;l++)if(isCl(l))n++;const ck=dayClassic?CK[hashStr(salt+'c')%CK.length]:CK[n%CK.length],c=classicLayout(ck,false);
+    if(dealG(c.pos,graph(c.pos),c.pos.map(()=>['d1','d1']).slice(0,c.n/2),rng(7),40))lay=c}
+  if(!lay)lay=breather?genLayout(Math.max(6,Math.min(13,Math.round(L*.4))),'b'+L):genLayout(L,salt);
+  if(breather)lay={...lay,name:'Breather · '+lay.name};
+  if(gold)lay={...lay,name:'Gold rush · '+lay.name};
+  const base=L<3?0:Math.min(.82,(L-2)/40),saw=cyc===0?0:(cyc-5)*.02;
+  let hard=boss?Math.min(1,base+.3):Math.max(0,Math.min(.9,base+saw));if(breather)hard*=.4;
+  const twist=L>=41?L%3:-1; // 0: hidden + locks, 1: hidden only, 2: locks only
+  const hidden=breather||L<31?0:twist===2?0:Math.min(.45,.15+(L-31)*.006);
+  const locks=breather||L<41||twist===1?0:Math.min(6,2+Math.floor((L-41)/8));
+  return LCACHE[k]={...lay,lay,ppk:L<=2?3:2,flowers:L>=4,hard,free:L<=8,breather,goldN:gold?5:breather?3:0,hidden,locks}}
+const twistTags=sp=>[sp.lay.classic&&'classic',sp.breather&&'breather',sp.goldN>=5&&'gold',sp.hidden&&'hidden',sp.locks&&'locks'].filter(Boolean);
 // Each face appears 4 times (2 pairs) like a real set; the first levels use extra copies to stay gentle.
 function makePairs(np,ppk,flowers,r){const kinds=shuf(KINDS.slice(),r);if(flowers)kinds.unshift('F','S');const pairs=[];let perm=null;
   while(pairs.length<np)for(const k of kinds){for(let i=0;i<ppk&&pairs.length<np;i++){if(k==='F'||k==='S'){if(i%2===0)perm=shuf([1,2,3,4],r);pairs.push(i%2===0?[k+perm[0],k+perm[1]]:[k+perm[2],k+perm[3]])}else pairs.push([k,k])}if(pairs.length>=np)break}
@@ -543,6 +647,9 @@ const ACH=[
  ['lvl30','Grandmaster','Reach level 30',400,()=>S.level>=30],
  ['art3','Gallery','Own 3 picture tile sets',150,()=>Object.keys(S.owned).filter(k=>k[0]==='a').length>=4],
  ['col16','Curator','Own every tile set',1000,()=>THEMES.every(t=>S.owned['t_'+t[0]])],
+ ['unlock','Locksmith','Open the locks on a board',150,()=>(S.unlocks||0)>=1],
+ ['classic5','Classicist','Clear 5 different classic layouts',300,()=>Object.keys(S.classics||{}).length>=5],
+ ['classicAll','Museum piece','Clear every classic layout',800,()=>Object.keys(S.classics||{}).length>=CK.length],
 ];
 function checkAch(){let d=0;for(const[id,n,,r,t]of ACH)if(!S.ach[id]&&t()){S.ach[id]=1;save();setTimeout(()=>{toast(`${TROPHY}<div><b>${n}</b><small>Trophy unlocked · +${r} coins</small></div>`);sfx.ach();addCoins(r,innerWidth/2,90)},d);d+=1400}}
 // Tile sets: [id, name, price, [face light, face shade, edge, deep edge]]
@@ -756,6 +863,10 @@ addEventListener('pointerup',()=>{lastPush=null},{capture:true,passive:true});
 const TW=48,TH=64,UX=24,UY=32,DX=5,DY=6,COMBO_MS=4200;
 let G=null;
 const board=$('#board');
+const BACK=`<svg viewBox="0 0 40 56"><rect x="5" y="6" width="30" height="44" rx="4" fill="none" stroke="#f6c945" stroke-width="1.6" opacity=".75"/><g transform="translate(20 28)" fill="#f6c945" opacity=".9">${[0,72,144,216,288].map(a=>`<ellipse rx="3.6" ry="6.5" cy="-6.5" transform="rotate(${a})"/>`).join('')}<circle r="3" fill="#fff6e0"/></g></svg>`;
+const LOCKB=`<span class="badge lockb"><svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="#5a3500" stroke-width="2.6" fill="none"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.5" fill="#f6c945" stroke="#5a3500" stroke-width="1.6"/><circle cx="12" cy="15.5" r="1.8" fill="#5a3500"/></svg></span>`;
+const KEYB=`<span class="badge keyb"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5" fill="none" stroke="#5a3500" stroke-width="3.4"/><circle cx="7.5" cy="12" r="4.5" fill="none" stroke="#f6c945" stroke-width="2"/><path d="M12 12h9M18 12v3.5M21 12v2.5" stroke="#5a3500" stroke-width="3.4" stroke-linecap="round"/><path d="M12 12h9M18 12v3.5M21 12v2.5" stroke="#f6c945" stroke-width="2" stroke-linecap="round"/></svg></span>`;
+function paint(t){t.el.innerHTML=t.hid?BACK:face(t.f)+(t.lock?LOCKB:'')+(t.key?KEYB:'');t.el.classList.toggle('hid',!!t.hid);t.el.classList.toggle('locked',!!t.lock);t.el.classList.toggle('gold',!!t.gold&&!t.hid)}
 const ttLimit=(lvl,n)=>{const np=n/2;return Math.round(np*Math.max(3.6,5.4-(lvl-1)*.06)+15)*1000};
 function startGame(mode){
   if(mode===true)mode='daily';if(!mode)mode='classic';
@@ -765,10 +876,18 @@ function startGame(mode){
   const pos=spec.pos.map(p=>({...p})),np=pos.length/2;
   const pairs=makePairs(np,spec.ppk,spec.flowers,r);
   const dealt=makeDeal(pos,pairs,spec.hard,r)||(()=>{const fl=shuf(pairs.flat(),r);return pos.map((p,i)=>({f:fl[i],pid:-1}))})();
-  const goldP=new Set();const gN=np>30?2:1;while(goldP.size<gN)goldP.add(Math.floor(Math.random()*np));
-  G={on:true,daily,tt,mode,free:spec.free,boss:!!spec.boss,stuck:dealt.stuck||0,el:0,lastT:performance.now(),limit:tt?ttLimit(S.tt.level,pos.length):0,extended:false,lastSec:-1,name:spec.lay.name,tiles:pos.map((p,i)=>({...p,id:i,f:dealt[i].f,gold:goldP.has(dealt[i].pid),alive:true})),sel:null,score:0,combo:0,maxCombo:0,last:0,hist:[],helped:false,paid:new Set(),t0:performance.now(),done:false,matched:0};
+  // locks and keys: the key pair comes early in the known solution, every locked tile later, so the board stays solvable
+  const hasPid=dealt.every(d=>d.pid>=0);const nLock=hasPid&&!tt?spec.locks:0;let keyPid=-1;
+  if(nLock)keyPid=Math.floor(Math.random()*Math.max(1,Math.floor(np*.2)));
+  const goldP=new Set();const gN=Math.min(np-2,spec.goldN||(np>30?2:1));while(goldP.size<gN){const q=Math.floor(Math.random()*np);if(q!==keyPid)goldP.add(q)}
+  G={on:true,daily,tt,mode,free:spec.free,boss:!!spec.boss,classic:spec.lay.classic||null,stuck:dealt.stuck||0,el:0,lastT:performance.now(),limit:tt?ttLimit(S.tt.level,pos.length):0,extended:false,lastSec:-1,name:spec.lay.name,tiles:pos.map((p,i)=>({...p,id:i,f:dealt[i].f,pid:dealt[i].pid,gold:goldP.has(dealt[i].pid),key:nLock>0&&dealt[i].pid===keyPid,alive:true})),keysLeft:nLock?2:0,twists:twistTags(spec).filter(k=>k!=='locks'||nLock),sel:null,score:0,combo:0,maxCombo:0,last:0,hist:[],helped:false,paid:new Set(),t0:performance.now(),done:false,matched:0};
+  if(nLock){const later=shuf(G.tiles.filter(t=>t.pid>keyPid+Math.max(2,np*.15)&&!t.gold),Math.random);later.slice(0,nLock).forEach(t=>t.lock=true)}
+  if(spec.hidden){const g=graph(pos),al1=new Uint8Array(G.tiles.length).fill(1),cand=G.tiles.filter(t=>!freeG(g,t.id,al1)&&!t.key&&!t.lock),n=Math.round(cand.length*spec.hidden);
+    // mostly tiles you can see but can't pick yet (in the middle of a row), so the twist shows from the first move
+    const vis=shuf(cand.filter(t=>!g.A[t.id].length),Math.random),cov=shuf(cand.filter(t=>g.A[t.id].length),Math.random),nv=Math.min(vis.length,Math.ceil(n*.7));
+    vis.slice(0,nv).concat(cov.slice(0,n-nv)).forEach(t=>t.hid=true)}
   board.innerHTML='';Z.z=1;Z.cx=Z.cy=null;
-  for(const t of G.tiles){const e=document.createElement('div');e.className='tile'+(t.gold?' gold':'');e.innerHTML=face(t.f);e._t=t;t.el=e;board.appendChild(e)}
+  for(const t of G.tiles){const e=document.createElement('div');e.className='tile';e._t=t;t.el=e;paint(t);board.appendChild(e)}
   layoutBoard(G.tiles);
   $('#gLvl').textContent=daily?`Daily puzzle · ${spec.name}`:tt?`Time trial ${S.tt.level} · ${spec.name}`:`Level ${S.level} · ${spec.name}`;
   $('#gTb').classList.toggle('hidden',!tt);$('#gTb').className='tbar'+(tt?'':' hidden');$('#gTime').classList.remove('crit');
@@ -778,6 +897,12 @@ function startGame(mode){
   if(!S.seenZoom&&TW*Z.base<44){S.seenZoom=1;save();setTimeout(()=>toast(`<div><b>Tiles looking small?</b><small>Pinch to zoom, drag to look around, double-tap empty space to fit.</small></div>`),900)}
   startClock();musStop();
   if(!S.seenHelp){S.seenHelp=1;save();showHelp()}
+  const TWI={classic:['Classic layout','This board is a classic mahjong layout, redrawn for your phone. Collect them all as you climb!'],
+    breather:['Breather level','A smaller, gentler board to catch your breath after the boss, with extra golden tiles.'],
+    gold:['Gold rush!','This board is packed with golden tiles. Each golden pair you match pays bonus coins.'],
+    hidden:['Hidden tiles','Some tiles are face down. They flip over as soon as they are free, so plan ahead! Twist levels pay 25% more coins.'],
+    locks:['Locks and keys','Tiles with a padlock can\'t be picked yet. Match the two tiles marked with a key to open every lock.']};
+  S.seenTw=S.seenTw||{};for(const k of G.twists)if(!S.seenTw[k]){S.seenTw[k]=1;save();modal(`<h2>New: ${TWI[k][0]}</h2><p class="sub">${TWI[k][1]}</p><button class="btn gold wide" data-close="1">Got it</button>`)}
   if(tt&&!S.seenTT){S.seenTT=1;save();modal(`<h2>Time trial</h2><div class="help"><div>Clear the board before the clock runs out. The faster you finish, the more stars you earn.</div><div>Combos of 3 or more add <b style="color:#7ff3ff">+1 second</b> each.</div><div>The music speeds up as time runs low!</div></div><button class="btn gold wide" data-close="1">Start the clock</button>`)}
   musStart();
 }
@@ -863,13 +988,16 @@ async function timeUp(){
 }
 const alive=()=>G.tiles.filter(t=>t.alive);
 const isFree=t=>freeIn(t,alive());
-function refreshFree(){const a=alive();for(const t of a)t.el.classList.toggle('blk',!freeIn(t,a))}
+function refreshFree(){const a=alive();let rv=0;for(const t of a){const f=freeIn(t,a);t.el.classList.toggle('blk',!f);
+  if(f&&t.hid){t.hid=false;rv++;t.el.classList.remove('flip');void t.el.offsetWidth;t.el.classList.add('flip');setTimeout(()=>paint(t),200)}}
+  if(rv)tone(1568,.12,'sine',.06,.18)}
 function updHud(){$('#gScore').textContent=G.score.toLocaleString();updCoins();$('#hintN').textContent=S.hints;$('#shufN').textContent=S.shuffles;$('#gProg').style.width=(G.matched*2/G.tiles.length*100)+'%'}
-function findPair(){const m={};for(const t of alive())if(isFree(t)){const k=key(t.f);if(m[k])return[m[k],t];m[k]=t}return null}
+function findPair(){const m={};for(const t of alive())if(isFree(t)&&!t.lock&&!t.hid){const k=key(t.f);if(m[k])return[m[k],t];m[k]=t}return null}
 function clearHint(){G.tiles.forEach(t=>t.el.classList.remove('hint'))}
 function tap(t){
   if(!G||G.done||!t.alive||mOpen)return;ac();
   if(!isFree(t)){t.el.classList.remove('nope');void t.el.offsetWidth;t.el.classList.add('nope');sfx.bad();buzz(25);return}
+  if(t.lock){t.el.classList.remove('nope');void t.el.offsetWidth;t.el.classList.add('nope');sfx.bad();buzz(40);G.tiles.filter(k=>k.alive&&k.key).forEach(k=>{k.el.classList.remove('hint');void k.el.offsetWidth;k.el.classList.add('hint');setTimeout(()=>k.el.classList.remove('hint'),1500)});toast(`<div><b>Locked</b><small>Match the two key tiles to open the locks</small></div>`);return}
   if(G.sel===t){t.el.classList.remove('sel');G.sel=null;sfx.tap();return}
   if(G.sel&&key(G.sel.f)===key(t.f)){match(G.sel,t);return}
   if(G.sel)G.sel.el.classList.remove('sel');
@@ -892,7 +1020,11 @@ function match(a,b){
   if(goldGain){setTimeout(()=>{sfx.gold();floatText((ax+bx)/2,(ay+by)/2+24,`+${goldGain} gold!`,'coin');burst((ax+bx)/2,(ay+by)/2,['#f6c945','#ffe37d','#fff'],40,9);addCoins(goldGain,(ax+bx)/2,(ay+by)/2)},150)}
   if(WORDS[G.combo]||(G.combo>20&&G.combo%5===0)){bigWord(WORDS[G.combo]||`x${G.combo}!`);sfx.word();if(G.combo>=7){const st=$('#stage');st.classList.remove('shake');void st.offsetWidth;st.classList.add('shake')}}
   S.matches++;S.bestCombo=Math.max(S.bestCombo,G.combo);save();
-  G.hist.push({a,b,pts});
+  let unl=null;const kk=(a.key?1:0)+(b.key?1:0);
+  if(kk&&G.keysLeft>0){G.keysLeft-=kk;if(G.keysLeft<=0){unl=G.tiles.filter(t=>t.alive&&t.lock);if(unl.length){S.unlocks=(S.unlocks||0)+1;save();
+    setTimeout(()=>{unl.forEach((t,i)=>{t.lock=false;paint(t);t.el.classList.remove('pop');void t.el.offsetWidth;t.el.classList.add('pop');const[x,y]=center(t.el);setTimeout(()=>burst(x,y,['#f6c945','#fff','#ffe37d'],16,5),i*60)});
+      bigWord('Unlocked!');sfx.word();buzz([50,40,80]);checkAch()},250)}}}
+  G.hist.push({a,b,pts,unl,kk});
   setCombo(G.combo);updHud();refreshFree();
   if(G.combo===5||G.combo===10||G.combo===20)checkAch();
   if(G.tt&&G.combo>=3){G.limit+=1000;floatText((ax+bx)/2,(ay+by)/2+30,'+1s','time')}
@@ -913,7 +1045,8 @@ function noMoves(){
 }
 function undo(){
   if(!G||G.done||!G.hist.length){sfx.bad();return}
-  const{a,b,pts}=G.hist.pop();clearHint();
+  const{a,b,pts,unl,kk}=G.hist.pop();clearHint();
+  if(kk){G.keysLeft+=kk;if(unl)unl.forEach(t=>{t.lock=true;paint(t)})}
   if(G.sel){G.sel.el.classList.remove('sel');G.sel=null}
   for(const t of[a,b]){t.alive=true;t.el.style.display='';t.el.classList.remove('gone','sel')}
   G.score=Math.max(0,G.score-pts);G.matched--;G.combo=0;setCombo(0);sfx.tap();updHud();refreshFree();
@@ -932,7 +1065,12 @@ function doShuffle(free){
   const pairs=[];for(const k in gr){const g=gr[k];for(let i=0;i+1<g.length;i+=2)pairs.push([g[i],g[i+1]])}
   const goldN=al.filter(t=>t.gold).length;let d=deal(al,pairs,Math.random,150);
   if(!d){flatten(al);d=deal(al,pairs,Math.random)}
-  al.forEach((t,i)=>{t.f=d[i].f;t.gold=goldN>0&&d[i].pid>=0&&d[i].pid<Math.ceil(goldN/2);if(t.gold)G.paid.delete(t.id);t.el.classList.remove('flip');void t.el.offsetWidth;t.el.classList.add('flip');setTimeout(()=>{t.el.innerHTML=face(t.f);t.el.classList.toggle('gold',t.gold)},200)});
+  // keys move to the first pair of the new solution and locks to the last ones, so a shuffled board stays solvable
+  const lockN=al.filter(t=>t.lock).length,keyOn=G.keysLeft>0&&lockN>0,off=keyOn?1:0,np2=al.length/2;
+  al.forEach((t,i)=>{const pid=d[i].pid;t.f=d[i].f;t.pid=pid;t.gold=goldN>0&&pid>=off&&pid<off+Math.ceil(goldN/2);if(t.gold)G.paid.delete(t.id);
+    if(keyOn){t.key=pid===0;t.lock=false}});
+  if(keyOn){G.keysLeft=2;al.filter(t=>!t.key&&!t.gold&&!t.hid&&t.pid>=np2-Math.ceil(lockN/2)-2).sort((x,y)=>y.pid-x.pid).slice(0,lockN).forEach(t=>t.lock=true)}
+  al.forEach(t=>{t.el.classList.remove('flip');void t.el.offsetWidth;t.el.classList.add('flip');setTimeout(()=>paint(t),200)});
   G.hist=[];sfx.shuffle();buzz([10,20,10]);updHud();setTimeout(refreshFree,220);
 }
 function outOf(t){
@@ -947,7 +1085,8 @@ async function win(){
   const stars=tt?(G.el<=G.limit*.5?3:G.el<=G.limit*.75?2:1):(secs<=np*4?3:secs<=np*8?2:1);
   const ws=(daily||tt)?S.winStreak:S.winStreak+1,mult=tt?1:1+Math.min(Math.max(ws-1,0),5)*.1;
   const tb=tt?Math.ceil(rem/1000):0;
-  const base=10+Math.floor(np/3),sc=stars*(tt?8:5),cc=G.maxCombo*2,tot=Math.round((base+sc+cc+tb)*mult*(daily?2:1)*(G.boss?2:1));if(G.boss)S.bosses=(S.bosses||0)+1;
+  const tw=G.twists.includes('hidden')||G.twists.includes('locks');if(G.classic){S.classics=S.classics||{};S.classics[G.classic]=1}
+  const base=10+Math.floor(np/3),sc=stars*(tt?8:5),cc=G.maxCombo*2,tot=Math.round((base+sc+cc+tb)*mult*(daily?2:1)*(G.boss?2:1)*(tw?1.25:1));if(G.boss)S.bosses=(S.bosses||0)+1;
   const lvl=tt?S.tt.level:S.level;
   S.wins++;if(!daily&&!tt)S.winStreak++;if(stars===3)S.three++;if(secs<60)S.fast=1;if(G.tiles.length>=60&&!G.helped)S.pure=1;
   if(daily){S.dailyDone=dayStr();S.dailies++}else if(tt){S.tt.stars[lvl]=Math.max(S.tt.stars[lvl]||0,stars);S.tt.level++;if(rem<5000)S.ttPhoto=1}else{S.stars[lvl]=Math.max(S.stars[lvl]||0,stars);S.level++}
@@ -958,7 +1097,7 @@ async function win(){
   const html=`<h2>${daily?'Daily puzzle done!':tt?(rem<5000?'Photo finish!':`Time trial ${lvl} clear!`):`Level ${lvl} clear!`}</h2>`+(tt?`<p class="sub" style="margin:4px 0 0">${stars===3?'Lightning fast!':stars===2?'Quick work!':'Just made it!'}</p>`:'')+`
   <div class="stars">${[0,1,2].map(i=>`<svg data-i="${i}"><use href="#nostar"/></svg>`).join('')}</div>
   <p class="sub">Score <b id="wScore">0</b> · ${tt?`${fmt(G.el)} of ${fmt(G.limit)}`:Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')}</p>
-  <div class="lines">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws} · x${mult.toFixed(1)}</span><span>bonus</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}${G.boss?'<div><span>Boss level</span><span>x2</span></div>':''}<div class="tot"><span>Coins</span><span>+${tot}</span></div></div>
+  <div class="lines">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws} · x${mult.toFixed(1)}</span><span>bonus</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}${G.boss?'<div><span>Boss level</span><span>x2</span></div>':''}${tw?'<div><span>Twist bonus</span><span>x1.25</span></div>':''}<div class="tot"><span>Coins</span><span>+${tot}</span></div></div>
   <div class="xpl"><span>Player level <b id="wPl">${oldPl}</b></span><span>+${G.score} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div>
   <h3>Pick a lucky chest!</h3>
   <div class="chests">${ch.map((_,i)=>`<button class="chest wig" data-c="${i}"><svg><use href="#chest"/></svg><span>?</span></button>`).join('')}</div>
@@ -991,7 +1130,7 @@ function showHome(){if(G){clearInterval(G.timer);G.on=false}musStop();$('#game')
 function renderHome(){
   $('#hPL').textContent=S.pl;$('#hXP').style.width=Math.min(100,S.xp/xpNeed(S.pl)*100)+'%';updCoins();$('#hStreak b').textContent=S.streak;
   const ts=levelSpec(S.tt.level);$('#ttSub').textContent=`Level ${S.tt.level} · ${ts.n} tiles · ${fmt(ttLimit(S.tt.level,ts.n))} limit`;
-  const sp=levelSpec(S.level);$('#playSub').textContent=`Level ${S.level} · ${sp.name} · ${sp.n} tiles`;
+  const sp=levelSpec(S.level),tw=[sp.hidden&&'hidden tiles',sp.locks&&'locks'].filter(Boolean);$('#playSub').textContent=`Level ${S.level} · ${sp.name} · ${sp.n} tiles`+(tw.length?` · ${tw.join(' + ')}`:'');
   $('#dailyDot').classList.toggle('hidden',S.dailyDone===dayStr());
   const st=Object.values(S.stars).reduce((a,b)=>a+b,0);$('#sStars').textContent=`${st} stars`;$('#sWins').textContent=`${S.wins} wins`;$('#sCombo').textContent=`Best combo x${S.bestCombo}`;
   document.querySelectorAll('.tg[data-k]').forEach(b=>b.classList.toggle('on',!!S[b.dataset.k]));
@@ -1029,7 +1168,7 @@ function trophies(){
   modal(`<h2>Trophies</h2><p class="sub">${n} of ${ACH.length} unlocked</p><div class="list">${ACH.map(([id,nm,d,r])=>`<div class="it ${S.ach[id]?'done':'lock'}"><svg class="ico" style="width:32px;height:32px;${S.ach[id]?'':'filter:grayscale(1)'}"><use href="#trophy"/></svg><div class="nm">${nm}<small>${d}</small></div><span class="pill">${COINI}${r}</span></div>`).join('')}</div><button class="btn ghost wide" style="margin-top:16px" data-close="1">Close</button>`);
 }
 function showHelp(){
-  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 stars, then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins.</div><div>Pinch the board to zoom in and drag to look around. Tap <b>Fit board</b> or double-tap empty space to see it all again.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
+  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 stars, then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins, and classic layouts like the Turtle and Angel appear along the way. Later levels add twists: hidden tiles and locks with keys.</div><div>Pinch the board to zoom in and drag to look around. Tap <b>Fit board</b> or double-tap empty space to see it all again.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
 }
 
 function resetProgress(){
