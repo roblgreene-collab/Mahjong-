@@ -689,6 +689,51 @@ function musStart(){if(!S.music||MUS.on||!G)return;const a=ac();if(!a)return;MUS
   if(MUS.mode==='calm'){MUS.g.gain.setValueAtTime(0,a.currentTime);MUS.g.gain.linearRampToValueAtTime(.8,a.currentTime+2.5);calmGraph(a)} // fade in gently
   else MUS.g.gain.value=.45;MUS.step=0;MUS.cyc=null;MUS.next=a.currentTime+.1;MUS.timer=setInterval(musSched,25)}
 function musStop(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);if(MUS.lfo){try{MUS.lfo.stop(AC.currentTime+.5)}catch(e){}MUS.lfo=null}const g=MUS.g;try{g.gain.setTargetAtTime(0,AC.currentTime,.04)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},400)}
+
+/* ---------- menu music: our own light, plucky loop for the home screen and map (G major, 92 bpm, 32 bars, about 83 s) ---------- */
+const MENU={on:false,step:0,next:0,timer:null,g:null};
+const MCH={G:[55,59,62,66],Em:[52,55,59,62],C:[48,52,55,59],D:[50,54,57,64],Bm:[47,50,54,57]};
+const MPROG={A:['G','Em','C','D','G','Bm','C','D'],B:['C','D','Bm','Em','C','D','G','G']};
+const MMEL={A:[[74,0,71,74,76,0,74,0],[71,0,67,69,71,0,0,0],[67,0,69,71,74,0,71,69],[69,0,74,0,69,0,0,0],[74,0,71,74,79,0,76,74],[74,0,71,0,69,71,74,0],[76,0,74,71,69,0,67,0],[69,0,71,0,74,0,0,0]],
+  B:[[79,0,0,76,74,0,76,0],[78,0,76,0,74,0,0,0],[74,0,0,71,69,0,71,0],[71,0,74,0,76,0,0,0],[79,0,81,0,79,0,76,0],[78,0,76,0,74,0,69,0],[71,0,74,0,67,0,0,0],[0,0,0,0,0,0,0,0]]};
+// form: [progression, melody, layers] for each 8-bar section; layers: 0 sparse, 1 with bells and light drums, 2 full
+const MFORM=[['A','A',0],['A','A',1],['B','B',2],['A','A',1]];
+function menuPluck(f,t,v){const a=AC,o=a.createOscillator(),o2=a.createOscillator(),lp=a.createBiquadFilter(),g=a.createGain();
+  o.type='sawtooth';o2.type='triangle';o.frequency.setValueAtTime(f*1.012,t);o.frequency.exponentialRampToValueAtTime(f,t+.06);o2.frequency.setValueAtTime(f*2,t);
+  lp.type='lowpass';lp.frequency.setValueAtTime(f*7,t);lp.frequency.exponentialRampToValueAtTime(f*1.6,t+.35);lp.Q.value=2;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0005,t+1.1);
+  const g2=a.createGain();g2.gain.value=.18;o.connect(lp);o2.connect(g2).connect(lp);lp.connect(g);g.connect(MENU.g);g.connect(MENU.echo);
+  o.start(t);o2.start(t);o.stop(t+1.15);o2.stop(t+1.15)}
+function menuNoise(t,d,f,type,v){const a=AC,n=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();n.buffer=sfxNoise(a);fl.type=type;fl.frequency.value=f;fl.Q.value=1.4;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);n.connect(fl).connect(g).connect(MENU.g);n.start(t);n.stop(t+d+.02)}
+function menuStep(i,t,e8){
+  const bar=Math.floor(i/8),s=i%8,sec=MFORM[Math.floor(bar/8)%MFORM.length],b=bar%8,ch=MCH[MPROG[sec[0]][b]],lay=sec[2];
+  const sw=s%2?e8*.07:0,T=t+sw;
+  if(s===0){ch.forEach((n,j)=>{mNote(mf(n+12),t,e8*8.6,'sine',.026,MENU.g,.5,j%2?6:-6);mNote(mf(n+12),t,e8*8.6,'triangle',.009,MENU.g,.7,j%2?-9:9)})}
+  // bouncy bass: root, fifth, octave
+  const r=ch[0]-12;const bp={0:[r,.2],3:[r+7,.1],4:[r+12,.12],6:[r+7,.09]};if(bp[s])mNote(mf(bp[s][0]),T,e8*(s===0?2.6:1.4),'triangle',bp[s][1],MENU.g,.01);
+  // plucked melody
+  const m=MMEL[sec[1]][b][s];if(m)menuPluck(mf(m),T,lay===0?.07:.085);
+  // bell arpeggio answering the melody in the fuller sections
+  if(lay>=1&&!m&&s%2===1){const n=ch[(s>>1)%4]+24;mBellM(mf(n),T,.022)}
+  // drums: shaker always, soft kick and a wood block once the loop opens up
+  if(s%2===1)menuNoise(T,.035,8000,'highpass',lay?.02:.012);
+  if(lay>=1&&(s===0||(lay===2&&s===5)))mNote(60,t,.25,'sine',.16,MENU.g,.003);
+  if(lay>=1&&s===4)menuNoise(T,.05,1700,'bandpass',.07);
+  // a little sparkle at the end of each section
+  if(b===7&&s===4){[0,1,2].forEach(k=>mBellM(mf(ch[(k+1)%4]+36),T+k*e8*.5,.014))}
+}
+function mBellM(f,t,v){const a=AC,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0004,t+1.4);o.connect(g);g.connect(MENU.g);g.connect(MENU.echo);o.start(t);o.stop(t+1.45)}
+function menuSched(){const a=AC;if(!a||!MENU.on)return;if(document.hidden){MENU.next=a.currentTime+.05;return}
+  const e8=60/92/2;while(MENU.next<a.currentTime+.15){menuStep(MENU.step,MENU.next,e8);MENU.next+=e8;MENU.step=(MENU.step+1)%(MFORM.length*64)}}
+const onMenu=()=>!$('#home').classList.contains('hidden')||!$('#map').classList.contains('hidden');
+function menuStart(){if(!S.music||MENU.on||!onMenu()||(G&&G.on))return;const a=AC;if(!a)return;if(a.state!=='running'){a.resume().then(()=>{if(a.state==='running')menuStart()}).catch(()=>{});return}MENU.on=true;
+  MENU.g=a.createGain();MENU.g.connect(a.destination);MENU.g.gain.setValueAtTime(0,a.currentTime);MENU.g.gain.linearRampToValueAtTime(.88,a.currentTime+1.5);
+  const d=a.createDelay(1);d.delayTime.value=60/92*.75;const fb=a.createGain();fb.gain.value=.32;const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;const wet=a.createGain();wet.gain.value=.35;
+  MENU.echo=a.createGain();MENU.echo.connect(d);d.connect(lp).connect(fb).connect(d);lp.connect(wet).connect(MENU.g);
+  MENU.step=0;MENU.next=a.currentTime+.12;MENU.timer=setInterval(menuSched,30)}
+function menuStop(){if(!MENU.on)return;MENU.on=false;clearInterval(MENU.timer);const g=MENU.g;try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.setTargetAtTime(0,AC.currentTime,.12)}catch(e){}setTimeout(()=>{try{g.disconnect()}catch(e){}},900)}
+// browsers only allow sound after a tap, so the menu music starts on the first touch
+addEventListener('pointerdown',()=>{if(!MENU.on&&S.music&&onMenu()&&!(G&&G.on)){ac();setTimeout(menuStart,60)}},{capture:true,passive:true});
 // Many Android vibration motors can't be felt below ~35 ms, so stretch every pulse (even entries) and keep gaps (odd entries) clear.
 const buzz=(p,force)=>{if((!S.vib&&!force)||!navigator.vibrate)return;const a=(Array.isArray(p)?p:[p]).map((v,i)=>i%2?Math.max(45,v):Math.min(160,Math.max(40,Math.round(v*2))));try{navigator.vibrate(a)}catch(e){}};
 
@@ -1220,7 +1265,7 @@ const LOCKB=`<span class="badge lockb"><svg viewBox="0 0 24 24"><path d="M7 11V8
 const KEYB=`<span class="badge keyb"><svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5" fill="none" stroke="#5a3500" stroke-width="3.4"/><circle cx="7.5" cy="12" r="4.5" fill="none" stroke="#f6c945" stroke-width="2"/><path d="M12 12h9M18 12v3.5M21 12v2.5" stroke="#5a3500" stroke-width="3.4" stroke-linecap="round"/><path d="M12 12h9M18 12v3.5M21 12v2.5" stroke="#f6c945" stroke-width="2" stroke-linecap="round"/></svg></span>`;
 function paint(t){t.el.innerHTML=t.hid?BACK:face(t.f)+(t.lock?LOCKB:'')+(t.key?KEYB:'');t.el.classList.toggle('hid',!!t.hid);t.el.classList.toggle('locked',!!t.lock);t.el.classList.toggle('gold',!!t.gold&&!t.hid)}
 const ttLimit=(lvl,n)=>{const np=n/2;return Math.round(np*Math.max(3.6,5.4-(lvl-1)*.06)+15)*1000};
-function startGame(mode,lvl){hidePause();
+function startGame(mode,lvl){hidePause();menuStop();
   if(mode===true)mode='daily';if(!mode)mode='classic';
   const daily=mode==='daily',tt=mode==='tt',L=daily?Math.max(8,Math.min(40,S.level+3)):tt?S.tt.level:Math.min(S.level,lvl||S.level);
   let spec,r=Math.random;
@@ -1646,7 +1691,7 @@ async function win(){
   if(res==='next'&&replay)openMap();else if(res==='next'&&!daily)startGame(tt?'tt':'classic');else showHome();
 }
 function leaveGame(){if(G){clearInterval(G.timer);G.on=false}musStop();showHome()}
-function showHome(){hidePause();comboGlow(0);setTimeout(homeCascade,0);if(G){clearInterval(G.timer);G.on=false}musStop();$('#game').classList.add('hidden');$('#map').classList.add('hidden');$('#home').classList.remove('hidden');renderHome();fitTitle()}
+function showHome(){hidePause();comboGlow(0);setTimeout(menuStart,350);setTimeout(homeCascade,0);if(G){clearInterval(G.timer);G.on=false}musStop();$('#game').classList.add('hidden');$('#map').classList.add('hidden');$('#home').classList.remove('hidden');renderHome();fitTitle()}
 
 /* ---------- chapters: ten levels each, with a clear prize and a 30-star prize ---------- */
 const CHT=[['Bamboo Grove','🎋','#2e8b57'],['Lotus Pond','🌺','#c2557a'],['Cherry Hill','🌸','#d27aa6'],['Moon Gate','🌕','#4f63c9'],['Jade Temple','🏯','#1f8f6e'],
@@ -1661,7 +1706,7 @@ async function chapterDone(c){if(S.chDone&&S.chDone[c])return;const i=chInfo(c),
   await modal(`<div class="chapb">${i.em}</div><h2>Chapter ${c} complete!</h2><p class="sub">${i.name}</p><div class="lines"><div><span>Coins</span><span>+${chPrize(c)}</span></div><div><span>Hints</span><span>+2</span></div><div><span>Shuffle</span><span>+1</span></div></div><p class="sub">Up next: ${n.em} Chapter ${c+1} · ${n.name}</p><button class="btn gold wide" id="cc">Collect</button>`,
     (card,close)=>{confetti(160);sfx.win();buzz([60,40,60,40,120]);card.querySelector('#cc').onclick=()=>{chClaim(c,card.querySelector('#cc'));close()}})}
 function nodeIcon(sp){return sp.boss?'👑':sp.lay.classic?'🏛️':sp.breather?'🍃':sp.goldN>=5?'💰':sp.locks?'🔒':sp.hidden?'🎴':''}
-function openMap(){hidePause();if(G){clearInterval(G.timer);G.on=false}musStop();$('#home').classList.add('hidden');$('#game').classList.add('hidden');$('#map').classList.remove('hidden');renderMap()}
+function openMap(){hidePause();if(G){clearInterval(G.timer);G.on=false}musStop();$('#home').classList.add('hidden');$('#game').classList.add('hidden');$('#map').classList.remove('hidden');renderMap();setTimeout(menuStart,350)}
 function renderMap(){
   const cur=S.level,curC=Math.ceil(cur/10),last=curC+1,sc=$('#mapScroll'),W=Math.min(sc.clientWidth||360,460)-24,ROWH=84;let h='';
   const tot=Object.values(S.stars).reduce((a,b)=>a+b,0);$('#mapStars').textContent=tot;$('#mapSub').textContent=`Chapter ${curC} · ${chInfo(curC).name}`;
@@ -1753,10 +1798,10 @@ $('#dailyBtn').onclick=()=>{ac();if(S.dailyDone===dayStr()){modal(`<h2>Daily puz
 $('#shopBtn').onclick=()=>{ac();shop()};
 $('#achBtn').onclick=()=>{ac();trophies()};
 $('#optBtn').onclick=()=>{ac();openOptions()};
-function togg(k){S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music)musStop();if(k==='sound'&&S.sound){ac();sfx.coin()}if(k==='vib'&&S.vib)buzz([120,80,120],true)}
+function togg(k){S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music){musStop();menuStop()}if(k==='music'&&S.music){ac();setTimeout(menuStart,60)}if(k==='sound'&&S.sound){ac();sfx.coin()}if(k==='vib'&&S.vib)buzz([120,80,120],true)}
 document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>togg(b.dataset.k));
 const OPTS=[['sound','Sound','Taps, matches and rewards','<path d="M8 18h7l10-8v28l-10-8H8z" fill="#ff8cc6"/><path d="M31 17a10 10 0 0 1 0 14M35 12a16 16 0 0 1 0 24" stroke="#ff8cc6" stroke-width="3.5" fill="none" stroke-linecap="round"/>'],
- ['music','Music','Calm soundtrack and time trial music','<path d="M18 34V12l20-5v22" stroke="#9d7bff" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="13" cy="35" r="6" fill="#9d7bff"/><circle cx="33" cy="30" r="6" fill="#9d7bff"/>'],
+ ['music','Music','Menu, calm and time trial music','<path d="M18 34V12l20-5v22" stroke="#9d7bff" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="13" cy="35" r="6" fill="#9d7bff"/><circle cx="33" cy="30" r="6" fill="#9d7bff"/>'],
  ['vib','Vibration','Buzz on matches, combos and wins','<rect x="16" y="6" width="16" height="36" rx="4" fill="#5ff0c0"/><rect x="19" y="11" width="10" height="22" rx="1.5" fill="#0b6b4a"/><path d="M9 16v16M4 20v8M39 16v16M44 20v8" stroke="#5ff0c0" stroke-width="3" stroke-linecap="round"/>'],
  ['hl','Dim blocked tiles','Shade tiles you can\'t pick yet (until level 70)','<rect x="6" y="10" width="16" height="22" rx="3" fill="#fff8ec"/><rect x="26" y="16" width="16" height="22" rx="3" fill="#6a5a8a"/><circle cx="14" cy="21" r="4" fill="#ff4f6d"/>'],
  ['amb','Board effects','Falling petals, snow and fireflies','<g fill="#ffb47a"><circle cx="14" cy="14" r="5"/><circle cx="34" cy="20" r="4"/><circle cx="20" cy="34" r="4.5"/><circle cx="38" cy="38" r="3"/></g><path d="M8 40c6-3 8-9 14-10" stroke="#ff8cc6" stroke-width="3" fill="none" stroke-linecap="round"/>']];
@@ -1791,7 +1836,11 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 window.__mjRender=async sec=>{const keep=AC,off=new OfflineAudioContext(2,Math.floor(44100*sec),44100);AC=off;const m=MUS.mode;MUS.mode='calm';
   MUS.g=off.createGain();MUS.g.gain.value=.8;MUS.g.connect(off.destination);MUS.noise=null;MUS.cyc=null;calmGraph(off);const spb=60/72/4;let tt=.05,i=0;while(tt<sec-.5){calmStep(i,tt,spb);tt+=spb;i=(i+1)%CALM.len}
   const buf=await off.startRendering();AC=keep;MUS.mode=m;MUS.noise=null;MUS.lfo=null;return[buf.getChannelData(0),buf.getChannelData(1)]};
-window.__mj={S,get G(){return G},findPair,match,startGame,get amb(){return AP},get mus(){return MUS.on?MUS.step:-1},levelSpec,makePairs,makeDeal,ARTS,sceneDraw,themeBurst,lanterns};
+window.__mjRenderMenu=async sec=>{const keep=AC,off=new OfflineAudioContext(2,Math.floor(44100*sec),44100);AC=off;
+  MENU.g=off.createGain();MENU.g.gain.value=.88;MENU.g.connect(off.destination);const d=off.createDelay(1);d.delayTime.value=60/92*.75;const fb=off.createGain();fb.gain.value=.32;const lp=off.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;const wet=off.createGain();wet.gain.value=.35;
+  MENU.echo=off.createGain();MENU.echo.connect(d);d.connect(lp).connect(fb).connect(d);lp.connect(wet).connect(MENU.g);
+  const e8=60/92/2;let tt=.05,i=0;while(tt<sec-.5){menuStep(i,tt,e8);tt+=e8;i=(i+1)%(MFORM.length*64)}const buf=await off.startRendering();AC=keep;return[buf.getChannelData(0),buf.getChannelData(1)]};
+window.__mj={S,get G(){return G},findPair,match,startGame,get amb(){return AP},get mus(){return MUS.on?MUS.step:-1},get menu(){return MENU.on?MENU.step:-1},levelSpec,makePairs,makeDeal,ARTS,sceneDraw,themeBurst,lanterns};
 }
 </script>
 </body>
