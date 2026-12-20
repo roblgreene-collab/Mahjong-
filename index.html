@@ -638,10 +638,10 @@ const CLKV={i1:1.3,i2:1.2,i3:1.25,i4:1.15,felt:1.2};
 const CLKW={i1:.3,i2:.3,i3:.3,i4:.42,felt:.2}; // how much room sound each kind sends
 // a small, bright room so the clacks have some air around them (made once per audio context)
 let CREV=null;function clackRoom(a){if(CREV&&CREV.ctx===a)return CREV.inp;
-  const len=Math.floor(a.sampleRate*.75),ir=a.createBuffer(2,len,a.sampleRate);
+  const len=Math.floor(a.sampleRate*.4),ir=a.createBuffer(2,len,a.sampleRate);
   for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<len;i++){const x=i/len;lp=lp*.55+(Math.random()*2-1)*.45;d[i]=lp*Math.pow(1-x,3.2)*(i<a.sampleRate*.004?i/(a.sampleRate*.004):1)}
     for(const [ms,g] of [[11,.5],[17,.35],[23,.28],[31,.2]]){const j=Math.floor(a.sampleRate*ms/1000)+c*7;if(j<len)d[j]+=g*(c?.9:1)}}
-  const inp=a.createGain(),cv=a.createConvolver(),hp=a.createBiquadFilter(),out=a.createGain();cv.buffer=ir;hp.type='highpass';hp.frequency.value=500;out.gain.value=3.4;
+  const inp=a.createGain(),cv=a.createConvolver(),hp=a.createBiquadFilter(),out=a.createGain();cv.buffer=ir;hp.type='highpass';hp.frequency.value=500;out.gain.value=1.5;
   inp.connect(cv).connect(hp).connect(out).connect(a.destination);CREV={ctx:a,inp};return inp}
 function knock(a,t,P,p,vv,dst,wet){const out=a.createGain();out.gain.value=vv;out.connect(dst||a.destination);if(wet){const w=a.createGain();w.gain.value=wet;out.connect(w).connect(clackRoom(a))}
   const n=a.createBufferSource();n.buffer=sfxNoise(a);const ng=a.createGain();ng.gain.setValueAtTime(1,t);ng.gain.exponentialRampToValueAtTime(.002,t+P.n);n.connect(ng);
