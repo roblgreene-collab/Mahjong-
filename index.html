@@ -726,15 +726,18 @@ function musStop(){if(!MUS.on)return;MUS.on=false;clearInterval(MUS.timer);if(MU
 
 /* ---------- menu music: our own light, plucky loop for the home screen and map (G major, 92 bpm, 32 bars, about 83 s) ---------- */
 const MENU={on:false,step:0,next:0,timer:null,g:null};
-// cosy café-style chords with 7ths and 9ths (full major scale, not the five-note scale)
-const MCH={G:[43,59,62,66,69],Em:[40,55,59,62,66],C:[36,55,59,62,64],D:[38,57,60,64,66],Bm:[35,57,62,64,66],Am:[33,55,60,64,67]};
-const MPROG={A:['G','Em','C','D','G','Bm','C','D'],B:['C','D','Bm','Em','Am','D','G','G']};
-// melodies: per bar, [eighth step, midi note, length in eighths]; short phrases with plenty of space between them
-const MMEL={A:[[[2,74,3],[5,78,3]],[[0,76,5]],[[3,72,2],[5,71,1],[6,72,2]],[[0,74,6]],[[2,79,2],[4,78,2],[6,74,3]],[[1,73,1],[2,74,5]],[[3,76,2],[5,72,3]],[]],
-  B:[[[0,79,3],[4,76,4]],[[2,78,2],[4,81,4]],[[0,78,3],[3,74,5]],[],[[2,76,2],[4,79,2],[6,83,3]],[[1,81,6]],[[2,78,2],[4,79,6]],[]],
-  C:[[[2,74,3],[5,78,3]],[[0,76,5]],[[3,72,2],[5,71,1],[6,72,2]],[[0,74,6]],[],[],[[4,71,4]],[]],N:[[],[],[],[],[],[],[],[]]};
+// wistful chords (bass note first, then the voicing): Cmaj9, Bm11, Em9, Am9, D9
+const MCH={C:[36,55,59,62,64],Bm:[35,57,62,64,66],Em:[40,55,59,62,66],Am:[33,55,59,60,64],D:[38,57,60,64,66]};
+const MPROG={A:['C','Bm','Em','Em','Am','Bm','C','D'],B:['Am','Bm','C','D','Em','C','Am','D']};
+// melodies: per bar, [eighth step, midi note, length in eighths]. One 2-bar phrase shape (long, short, long, then a held note)
+// repeats through the A tune, falling and answering itself; the B tune climbs in even steps and sighs back down.
+const PH=(x,y,z,h)=>[[[0,x,3],[3,y,1],[4,z,4]],[[0,h,6]]];
+const MMEL={A:[...PH(76,74,71,74),...PH(74,71,67,66),...PH(76,74,72,71),...PH(79,78,74,76)],
+  B:[[[0,72,2],[2,76,2],[4,79,2],[6,78,2]],[[0,74,6]],[[0,71,2],[2,76,2],[4,79,2],[6,81,2]],[[0,78,6]],[[0,79,2],[2,78,2],[4,76,2],[6,74,2]],[[0,76,6]],[[0,72,2],[2,71,2],[4,69,2],[6,67,2]],[[0,69,6]]],
+  N:[[],[],[],[],[],[],[],[]]};
 // form: [progression, melody, layers] for each 8-bar section; layers: 0 sparse, 1 light drums, 2 full
-const MFORM=[['A','N',0],['A','A',1],['B','B',2],['A','C',1]];
+const MFORM=[['A','N',0],['A','A',1],['B','B',2],['A','A',1]];
+const MARP=[0,1,2,3,2,3,2,1]; // a steady rippling arpeggio under everything
 // soft electric piano: a sine with a gentle bell-like attack (FM) that fades into a warm tone
 function menuEP(f,t,dur,v){const a=AC,o=a.createOscillator(),m=a.createOscillator(),mg=a.createGain(),lp=a.createBiquadFilter(),g=a.createGain();
   o.type='sine';m.type='sine';o.frequency.value=f;m.frequency.value=f*1.004;mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.12,t+.25);
@@ -748,11 +751,11 @@ function menuStep(i,t,e8){
   // bass: a long root, and a soft walk-up note into the next bar
   if(s===0)mNote(mf(ch[0]),t,e8*4.5,'triangle',.2,MENU.g,.012);
   if(s===6&&lay>=1)mNote(mf(ch[0]+7),t,e8*1.6,'triangle',.11,MENU.g,.012);
-  // chords on the electric piano: a long soft chord, and a quiet off-beat touch in the fuller parts
-  if(s===0)ch.slice(1).forEach((n,k)=>menuEP(mf(n),t+k*.012,e8*3.5,.028));
-  if(s===3&&lay===2&&b%2===0)ch.slice(2).forEach(n=>menuEP(mf(n),t,e8*1.5,.016));
-  // melody: short phrases with gaps
-  const mel=MMEL[sec[1]][b];for(const [st,n,l] of mel)if(st===s)menuEP(mf(n),t,e8*l,lay===0?.06:.075);
+  // a soft chord at the top of each bar, and the steady arpeggio
+  if(s===0)ch.slice(1).forEach((n,k)=>menuEP(mf(n),t+k*.012,e8*3.5,.018));
+  menuEP(mf(ch[1+MARP[s]]),t,e8*1.4,(s===0?.03:.022)*(lay===0?.85:1));
+  // melody
+  const mel=MMEL[sec[1]][b];for(const [st,n,l] of mel)if(st===s)menuEP(mf(n),t,e8*l,.08);
   // drums: shaker on the off-beats, soft kick, and a rim tap in the full part
   if(lay>=1&&s%2===1)menuNoise(T,.035,8000,'highpass',.014);
   if(lay>=1&&(s===0||(lay===2&&s===5)))mNote(60,t,.25,'sine',.15,MENU.g,.003);
