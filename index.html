@@ -396,7 +396,7 @@ body.scn .btn.ghost{backdrop-filter:none;-webkit-backdrop-filter:none;background
 .spl .mrow{margin-top:10px}
 .spl .btn .ico{width:24px;height:24px;vertical-align:-5px;margin-right:4px}
 #intro{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:#000;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
-#intro.out{transition:opacity .7s ease;opacity:0;pointer-events:none}
+#intro.out{transition:opacity .7s ease;opacity:0}
 #introTap{display:grid;gap:10px;text-align:center;background:none;border:0;color:#fff;font:800 21px/1.2 'M PLUS Rounded 1c',sans-serif;letter-spacing:.03em;animation:itP 1.2s steps(2) infinite;pointer-events:none}
 #introTap span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b9a9c9}
 @keyframes itP{0%{opacity:1}100%{opacity:.25}}
@@ -1915,7 +1915,9 @@ function fitHead(){fitInfo();const e=document.querySelector('#gLvl .gl1');if(!e)
 addEventListener('resize',()=>{fitTitle();fitHead();sizeFx();ambSize();fit();drawScene()});
 sizeFx();ambSize();applyLook();buildFan();renderHome();
 // Start-up: "Tap to begin" (browsers only allow sound after a tap), then the Pixel Mullet logo with its sting, then the home screen.
-let logoBus=null,introState='tap',introTimer=null;
+let logoBus=null,introState='tap',introTimer=null,introEnd=0;
+// the tap that skips the logo must not also press a button on the home screen underneath
+['click','pointerup','touchend'].forEach(ev=>addEventListener(ev,e=>{if(introState!=='done'||performance.now()-introEnd<700){e.stopPropagation();if(ev==='click')e.preventDefault()}},{capture:true}));
 function playLogoSting(vt){const a=AC;if(!a||!S.music)return;
   const bus=a.createGain();bus.connect(a.destination);logoBus=bus;
   if(!MUS.ir||MUS.ir.sampleRate!==a.sampleRate){const len=Math.floor(a.sampleRate*3.4),ir=a.createBuffer(2,len,a.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}MUS.ir=ir}
@@ -1949,7 +1951,7 @@ function beginLogo(){introState='logo';try{ac()}catch(e){}AC&&AC.resume&&AC.resu
   try{v.currentTime=0}catch(e){}const pr=v.play();if(pr&&pr.catch)pr.catch(()=>finishIntro());introTimer=setTimeout(()=>finishIntro(),12000)}
 function finishIntro(){if(introState==='done')return;const skipped=introState==='tap'||!$('#logoV').ended;introState='done';clearTimeout(introTimer);
   try{ac()}catch(e){}const v=$('#logoV');try{v.pause()}catch(e){}if(skipped)stopLogoSting();else logoBus=null;
-  const el=$('#intro');el.classList.add('out');INTRO=false;homeCascade();setTimeout(menuStart,250);
+  const el=$('#intro');el.classList.add('out');INTRO=false;introEnd=performance.now();homeCascade();setTimeout(menuStart,250);
   setTimeout(()=>{el.remove();dailyReward();checkAch()},720)}
 $('#intro').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(introState==='tap')beginLogo();else if(introState==='logo')finishIntro()});
 addEventListener('keydown',e=>{if(introState==='tap')beginLogo();else if(introState==='logo')finishIntro()});
