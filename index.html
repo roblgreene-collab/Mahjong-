@@ -623,25 +623,27 @@ function clackClassic(p,v,delay,dst){try{const a=ac();if(!a)return;const t=a.cur
   const n=a.createBufferSource(),bp=a.createBiquadFilter(),ng=a.createGain();n.buffer=sfxNoise(a);bp.type='bandpass';bp.frequency.value=2600*p*r;bp.Q.value=2.2;ng.gain.setValueAtTime(.38*vv,t);ng.gain.exponentialRampToValueAtTime(.001,t+.05);n.connect(bp).connect(ng).connect(dst||a.destination);n.start(t);n.stop(t+.07);
   const o=a.createOscillator(),og=a.createGain();o.type='triangle';o.frequency.setValueAtTime(1750*p*r,t);o.frequency.exponentialRampToValueAtTime(1350*p*r,t+.05);og.gain.setValueAtTime(.07*vv,t);og.gain.exponentialRampToValueAtTime(.0008,t+.07);o.connect(og).connect(dst||a.destination);o.start(t);o.stop(t+.09);
   const b=a.createOscillator(),bg=a.createGain();b.type='sine';b.frequency.setValueAtTime(260*p*r,t);b.frequency.exponentialRampToValueAtTime(150*p,t+.07);bg.gain.setValueAtTime(.16*vv,t);bg.gain.exponentialRampToValueAtTime(.001,t+.09);b.connect(bg).connect(dst||a.destination);b.start(t);b.stop(t+.11)}catch(e){}}
-// Tile sounds. A real tile knock is a very short, sharp click followed by a few quickly fading, inharmonic ringing
-// tones from the tile itself (modal synthesis), plus a low thud from whatever it lands on.
-// [f0, mode ratios, mode decays (s), mode gains, click level, click brightness, thud Hz, thud level, thud decay, second contact (s), its level]
+// Tile sounds. Hard tiles (ivory, bone, melamine) give a dense, very short "clack": a sharp click whose energy sits in a few
+// broad, heavily damped bands, with only a faint, very short ring. Long clean rings sound metallic; a big low thud sounds woody.
+// Each kind: bands [[Hz, Q, level]] the click is filtered through, click length (s), faint ring [[Hz, decay s, level]],
+// thud [Hz, level, decay], and the contacts [[delay s, pitch, level]] (two tiles meeting touch more than once).
 const CLK={
-  ivory:  [2150,[1,1.62,2.76,4.1],[.06,.042,.03,.018],[1,.55,.42,.22],.5,4200,300,.22,.04,.007,.5],
-  table:  [1750,[1,2.76,5.4],[.036,.022,.012],[1,.45,.2],.45,3200,190,.55,.07,0,0],
-  felt:   [1300,[1,2.76],[.026,.014],[.75,.28],.22,2000,140,.7,.06,0,0],
-  acrylic:[2900,[1,1.48,2.76,3.9],[.095,.065,.045,.03],[1,.65,.45,.28],.6,5200,330,.14,.035,.032,.33]};
-const CLKN={classic:'Classic',ivory:'Ivory',table:'Table',felt:'Felt',acrylic:'Acrylic'};
-function knock(a,t,P,p,vv,dst){const [f0,R,D,Gm,cl,cb,th,tl,td]=P,out=a.createGain();out.gain.value=vv;out.connect(dst||a.destination);
-  R.forEach((r,i)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f0*p*r*(1+(Math.random()-.5)*.03);
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(Gm[i]*.11,t+.0006);g.gain.exponentialRampToValueAtTime(.0001,t+D[i]);o.connect(g).connect(out);o.start(t);o.stop(t+D[i]+.01)});
-  const n=a.createBufferSource(),hp=a.createBiquadFilter(),ng=a.createGain();n.buffer=sfxNoise(a);hp.type='highpass';hp.frequency.value=cb*p;
-  ng.gain.setValueAtTime(cl*.5,t);ng.gain.exponentialRampToValueAtTime(.001,t+.006);n.connect(hp).connect(ng).connect(out);n.start(t);n.stop(t+.012);
-  const b=a.createOscillator(),bg=a.createGain();b.type='sine';b.frequency.setValueAtTime(th*p,t);b.frequency.exponentialRampToValueAtTime(th*p*.6,t+td);
-  bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(tl*.3,t+.002);bg.gain.exponentialRampToValueAtTime(.0005,t+td);b.connect(bg).connect(out);b.start(t);b.stop(t+td+.01)}
-function clack(p=1,v=1,delay=0,dst,kind){if(!S.sound)return;const k=kind||S.clk||'classic';if(k==='classic'){clackClassic(p,v,delay,dst);return}
-  try{const a=ac();if(!a)return;const P=CLK[k],t=a.currentTime+delay,r=1+(Math.random()-.5)*.1,vv=v*(.85+Math.random()*.3)*({ivory:.85,table:.9,felt:1,acrylic:.72}[k]);
-    knock(a,t,P,p*r,vv,dst);if(P[9])knock(a,t+P[9]*(.8+Math.random()*.4),P,p*r*1.03,vv*P[10],dst)}catch(e){}}
+  i1:{b:[[2700,5,1],[4600,7,.7],[7200,4,.35]],n:.018,r:[[2550,.022,.22],[4380,.014,.12]],t:[420,.1,.02],h:[[0,1,1]]},
+  i2:{b:[[2900,5,1],[4900,7,.7],[7600,4,.35]],n:.016,r:[[2750,.02,.2],[4650,.012,.1]],t:[440,.08,.018],h:[[0,1,1],[.009,1.04,.55],[.021,.98,.18]]},
+  i3:{b:[[2000,4,1],[3400,6,.75],[5600,4,.3]],n:.022,r:[[1900,.03,.24],[3250,.018,.12]],t:[300,.18,.03],h:[[0,1,1],[.012,1.03,.45]]},
+  i4:{b:[[3600,4,1],[6100,6,.6],[9000,3,.3]],n:.012,r:[[3400,.014,.18]],t:[520,.06,.014],h:[[0,1,1],[.005,1.05,.6]]},
+  felt:{b:[[1300,3,1],[2300,4,.4]],n:.02,r:[[1250,.022,.2]],t:[150,.6,.06],h:[[0,1,1]]}};
+const CLKN={classic:'Classic',i1:'Ivory 1',i2:'Ivory 2',i3:'Ivory 3',i4:'Ivory 4',felt:'Felt'};
+const CLKV={i1:1.3,i2:1.2,i3:1.25,i4:1.15,felt:1.2};
+function knock(a,t,P,p,vv,dst){const out=a.createGain();out.gain.value=vv;out.connect(dst||a.destination);
+  const n=a.createBufferSource();n.buffer=sfxNoise(a);const ng=a.createGain();ng.gain.setValueAtTime(1,t);ng.gain.exponentialRampToValueAtTime(.002,t+P.n);n.connect(ng);
+  for(const [f,q,l] of P.b){const bp=a.createBiquadFilter();bp.type='bandpass';bp.frequency.value=f*p*(1+(Math.random()-.5)*.04);bp.Q.value=q;const g=a.createGain();g.gain.value=l*.9;ng.connect(bp).connect(g).connect(out)}
+  n.start(t);n.stop(t+P.n+.01);
+  for(const [f,d,l] of P.r){const o=a.createOscillator(),g=a.createGain();o.frequency.value=f*p*(1+(Math.random()-.5)*.03);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(l*.12,t+.0008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d+.01)}
+  const [th,tl,td]=P.t,b=a.createOscillator(),bg=a.createGain();b.frequency.setValueAtTime(th*p,t);b.frequency.exponentialRampToValueAtTime(th*p*.7,t+td);bg.gain.setValueAtTime(0,t);bg.gain.linearRampToValueAtTime(tl*.3,t+.0015);bg.gain.exponentialRampToValueAtTime(.0005,t+td);b.connect(bg).connect(out);b.start(t);b.stop(t+td+.01)}
+function clack(p=1,v=1,delay=0,dst,kind){if(!S.sound)return;let k=kind||S.clk||'classic';if(!CLK[k]&&k!=='classic')k='i2';if(k==='classic'){clackClassic(p,v,delay,dst);return}
+  try{const a=ac();if(!a)return;const P=CLK[k],t=a.currentTime+delay,r=1+(Math.random()-.5)*.08,vv=v*(.85+Math.random()*.3)*CLKV[k];
+    for(const [dt,pm,lm] of P.h)knock(a,t+dt*(.8+Math.random()*.4),P,p*r*pm,vv*lm,dst)}catch(e){}}
 // match notes come from the chord the music is playing right now and climb with the combo, so matching plays along with the track
 function matchNotes(c){const ch=(MUS.on&&MUS.chord)||[62,66,69,73,76];const pcs=[...new Set(ch.map(n=>n%12))];const tones=[];
   for(let o=60;o<108;o+=12)for(const pc of pcs){const m=o+((pc-o%12)+12)%12;if(m>=67)tones.push(m)}tones.sort((x,y)=>x-y);
