@@ -31,5 +31,5 @@ Open `index.html` in a mobile browser and use "Add to Home Screen" so it runs fu
 - 30 trophies and a shop with hints, shuffles, 7 tile picture sets (classic, fruit, animals, snacks, nature, winter, games), 17 tile colours, 13 patterned boards and 6 pixel-art landscape boards.
 - Themed boards have falling petals, leaves, bubbles, fireflies, snow or gold dust that scatter when you touch the screen.
 
-- Tile sound choice in Options: Classic, four Ivory variations (a dense, damped click with a faint short ring; 2 and 3 add the extra quick contacts of two tiles meeting) or Felt.
+- Tile sound choice in Options: Ivory 4 (the default: a crisp, bright double click with a small room around it), Ivory 1–3, Felt or Classic.
 - Text shrinks to fit narrow screens and large Android font settings (title, game header, score row, map and shop).
