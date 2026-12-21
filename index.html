@@ -1953,6 +1953,9 @@ function lbNameForm(c,done,cancel){c.innerHTML=`<h2>Friends</h2><p class="sub">P
   c.querySelector('#lbC').onclick=cancel}
 function friends(){ac();
   if(!lbOn()){modal(`<h2>Friends</h2><p class="sub">The leaderboard isn't switched on yet.</p><button class="btn ghost wide" data-close="1">Close</button>`);return}
+  // inside the Claude artifact viewer the page may not reach outside servers, so point people to the game's own address
+  let framed=true;try{framed=window.top!==window.self}catch(e){}
+  if(framed){modal(`<h2>Friends</h2><p class="sub">The friends leaderboard works in the installed app. Open the game at its own address in Chrome, then use ⋮ → Install app:</p><p style="margin:10px 0;font-weight:800;word-break:break-all">roblgreene-collab.github.io/Mahjong-</p><button class="btn ghost wide" data-close="1">Close</button>`);return}
   modal(`<div id="lbBox"></div>`,(c,close)=>{const box=c.querySelector('#lbBox');
     const list=async()=>{box.innerHTML=`<h2>Friends</h2><p class="sub">Loading the leaderboard…</p><div class="lbload"><i></i><i></i><i></i></div>`;
       let rows;const tm=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000));
