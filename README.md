@@ -33,3 +33,5 @@ Open `index.html` in a mobile browser and use "Add to Home Screen" so it runs fu
 
 - Tile sound choice in Options: Ivory 4 (the default: a crisp, bright double click with a small room around it), Ivory 1–3, Felt or Classic.
 - Text shrinks to fit narrow screens and large Android font settings (title, game header, score row, map and shop).
+
+- Shop items unlock by player level (about one level per 100 coins of price), and the level-up screen lists what just became available. Coin rewards are roughly half what they were: wins, chests, golden tiles, trophies, daily rewards, level-ups and chapter prizes.

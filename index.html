@@ -225,7 +225,7 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .it .nm small{display:block;font-weight:500;opacity:.8;font-size:14px}
 .it .btn{min-height:40px;font-size:15px;padding:4px 12px;border-radius:12px;white-space:nowrap}
 .it.done{background:rgba(246,201,69,.16)}
-.it.lock{opacity:.6}
+.it.lock{opacity:.6}.it.lock .bgw,.it.lock .sw,.it.lock .artp{filter:grayscale(.85)}.lockb{display:inline-flex;align-items:center;gap:5px}
 .sw{width:30px;height:40px;border-radius:6px;flex:none;box-shadow:2px 2px 0 var(--e1),3px 3px 0 var(--e2)}
 .bgw{width:40px;height:40px;position:relative;overflow:hidden;border-radius:10px;flex:none;border:2px solid rgba(255,255,255,.3)}
 .xpbig{height:14px;border-radius:9px;background:rgba(0,0,0,.35);overflow:hidden;margin:4px 0 2px}
@@ -1087,7 +1087,7 @@ function nextModal(){const m=MQ.shift();const box=$('#modal'),c=$('#mcard');if(!
 /* ---------- progression ---------- */
 const xpNeed=l=>150+(l-1)*90;
 function addXP(n){S.xp+=n;let ups=0;while(S.xp>=xpNeed(S.pl)){S.xp-=xpNeed(S.pl);S.pl++;ups++}save();return ups}
-const ACH=[
+const ACH0=[
  ['first','First bloom','Win your first level',25,()=>S.wins>=1],
  ['fast','Lightning hands','Clear a level in under 60 seconds',100,()=>S.fast],
  ['c5','Combo starter','Reach a 5x combo',50,()=>S.bestCombo>=5],
@@ -1119,6 +1119,7 @@ const ACH=[
  ['classic5','Classicist','Clear 5 different classic layouts',300,()=>Object.keys(S.classics||{}).length>=5],
  ['classicAll','Museum piece','Clear every classic layout',800,()=>Object.keys(S.classics||{}).length>=CK.length],
 ];
+const ACH=ACH0.map(a=>{const b=a.slice();b[3]=Math.max(15,Math.round(a[3]*.6/5)*5);return b});
 function checkAch(){let d=0;for(const[id,n,,r,t]of ACH)if(!S.ach[id]&&t()){S.ach[id]=1;save();setTimeout(()=>{toast(`${TROPHY}<div><b>${n}</b><small>Trophy unlocked · +${r} coins</small></div>`);sfx.ach();addCoins(r,innerWidth/2,90)},d);d+=1400}}
 // Tile sets: [id, name, price, [face light, face shade, edge, deep edge]]
 const THEMES=[
@@ -1640,7 +1641,7 @@ function match(a,b){
   const pts=10*G.combo;G.score+=pts;G.matched++;G.lastM=G.el;
   a.alive=b.alive=false;G.sel=null;
   const[ax0,ay0]=center(a.el),[bx0,by0]=center(b.el);const ax=(ax0+bx0)/2,ay=(ay0+by0)/2,bx=ax,by=ay;
-  let goldGain=0;for(const t of[a,b])if(t.gold&&!G.paid.has(t.id)){G.paid.add(t.id);goldGain+=15;S.golds++}
+  let goldGain=0;for(const t of[a,b])if(t.gold&&!G.paid.has(t.id)){G.paid.add(t.id);goldGain+=8;S.golds++}
   const c=G.combo,full=alive().length<=8,me=G,last=!alive().length;if(full&&!last&&FXL())finalStretch();
   flyMatch(a,b,()=>{if(G!==me)return;if(last&&FXL()){punch(1.8);HS=performance.now()+160;themeBurst(ax,ay,a.f,40,9);burst(ax,ay,['#fff','#f6c945','#ff8ad8'],30,10)}
     const n=Math.min(26,12+c*1.2),sp=5+Math.min(c,8)*.6,m=c>=12?1.6:1;themeBurst(ax,ay,a.f,n*m,sp);
@@ -1735,7 +1736,7 @@ function outOf(t){
   const h=t==='h',price=h?30:50,nm=h?'hint':'shuffle';
   modal(`<h2>Out of ${nm}s</h2><p class="sub">Grab one for ${price} coins? You have ${S.coins}.</p><div class="mrow"><button class="btn ghost" data-close="0">Not now</button><button class="btn gold" id="buy" ${S.coins<price?'disabled':''}>Buy · ${price}</button></div>`,(c,close)=>{c.querySelector('#buy').onclick=()=>{S.coins-=price;h?S.hints++:S.shuffles++;save();sfx.coin();updHud();close();}});
 }
-function chestRoll(){const T=[[30,'c',15],[24,'c',30],[16,'c',60],[12,'h',1],[10,'s',1],[6,'c',150],[2,'c',500]];let v=Math.random()*100;for(const[w,t,n]of T){if((v-=w)<0)return{t,n}}return{t:'c',n:15}}
+function chestRoll(){const T=[[30,'c',8],[24,'c',15],[16,'c',30],[12,'h',1],[10,'s',1],[6,'c',75],[2,'c',250]];let v=Math.random()*100;for(const[w,t,n]of T){if((v-=w)<0)return{t,n}}return{t:'c',n:8}}
 const chestLbl=o=>o.t==='c'?`${o.n}<br>coins`:o.t==='h'?`+1<br>hint`:`+1<br>shuffle`;
 async function win(){
   G.done=true;clearInterval(G.timer);musStop();objUpd('win');const bonus=G.obj&&G.obj.st>0,replay=G.replay;
@@ -1744,7 +1745,7 @@ async function win(){
   const ws=(daily||tt||replay)?S.winStreak:S.winStreak+1,mult=tt||replay?1:1+Math.min(Math.max(ws-1,0),5)*.1;
   const tb=tt?Math.ceil(rem/1000):0;
   const tw=G.twists.includes('hidden')||G.twists.includes('locks')||G.twists.includes('nodim');if(G.classic){S.classics=S.classics||{};S.classics[G.classic]=1}
-  const base=10+Math.floor(np/3),sc=stars*(tt?8:5),cc=G.maxCombo*2,tot=Math.round((base+sc+cc+tb)*mult*(daily?2:1)*(G.boss?2:1)*(tw?1.25:1)*(replay?.5:1))+(bonus?25:0);if(G.boss&&!replay)S.bosses=(S.bosses||0)+1;
+  const base=5+Math.floor(np/6),sc=stars*(tt?5:3),cc=G.maxCombo,tot=Math.round((base+sc+cc+tb)*mult*(daily?2:1)*(G.boss?2:1)*(tw?1.25:1)*(replay?.5:1))+(bonus?15:0);if(G.boss&&!replay)S.bosses=(S.bosses||0)+1;
   const lvl=tt?S.tt.level:G.lvl;
   S.wins++;if(!daily&&!tt&&!replay)S.winStreak++;if(stars===3)S.three++;if(secs<60)S.fast=1;if(G.tiles.length>=60&&!G.helped)S.pure=1;
   if(daily){S.dailyDone=dayStr();S.dailies++}else if(tt){S.tt.stars[lvl]=Math.max(S.tt.stars[lvl]||0,stars);S.tt.level++;if(rem<5000)S.ttPhoto=1}else{S.stars[lvl]=Math.max(S.stars[lvl]||0,stars);if(!replay)S.level++}
@@ -1755,7 +1756,7 @@ async function win(){
   const html=`<h2>${daily?'Daily puzzle done!':tt?(rem<5000?'Photo finish!':`Time trial ${lvl} clear!`):`Level ${lvl} clear!`}</h2>`+(tt?`<p class="sub" style="margin:4px 0 0">${stars===3?'Lightning fast!':stars===2?'Quick work!':'Just made it!'}</p>`:'')+`
   <div class="stars">${[0,1,2].map(i=>`<svg data-i="${i}" viewBox="0 0 64 64"><use href="#nostar"/></svg>`).join('')}</div>
   <p class="sub">Score <b id="wScore">0</b> · ${tt?`${fmt(G.el)} of ${fmt(G.limit)}`:Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')}</p>
-  <div class="lines">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws} · x${mult.toFixed(1)}</span><span>bonus</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}${G.boss?'<div><span>Boss level</span><span>x2</span></div>':''}${tw?'<div><span>Twist bonus</span><span>x1.25</span></div>':''}${replay?'<div><span>Replay</span><span>x0.5</span></div>':''}${bonus?'<div><span>Bonus objective</span><span>+25</span></div>':''}<div class="tot"><span>Coins</span><span>+${tot}</span></div></div>
+  <div class="lines">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws} · x${mult.toFixed(1)}</span><span>bonus</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}${G.boss?'<div><span>Boss level</span><span>x2</span></div>':''}${tw?'<div><span>Twist bonus</span><span>x1.25</span></div>':''}${replay?'<div><span>Replay</span><span>x0.5</span></div>':''}${bonus?'<div><span>Bonus objective</span><span>+15</span></div>':''}<div class="tot"><span>Coins</span><span>+${tot}</span></div></div>
   <div class="xpl"><span>Player level <b id="wPl">${oldPl}</b></span><span>+${G.score} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div>
   <h3>${bonus?'Bonus objective done: pick 2 chests!':'Pick a lucky chest!'}</h3>
   <div class="chests">${ch.map((_,i)=>`<button class="chest wig" data-c="${i}"><svg viewBox="0 0 64 64"><use href="#chest"/></svg><span>?</span></button>`).join('')}</div>
@@ -1788,7 +1789,7 @@ async function win(){
     });
     c.querySelector('#wNext').onclick=()=>close('next');c.querySelector('#wHome').onclick=()=>close('home');
   });
-  if(ups){const rc=40+S.pl*10;await modal(`<h2>Level up!</h2><div class="big" style="margin:14px 0">${S.pl}</div><p class="sub">You reached player level ${S.pl}. Here's a reward:</p><div class="lines"><div><span>Coins</span><span>+${rc}</span></div><div><span>Hint</span><span>+1</span></div></div><button class="btn gold wide" id="lc">Collect</button>`,(c,close)=>{confetti(100);sfx.ach();c.querySelector('#lc').onclick=()=>{const[x,y]=center(c.querySelector('#lc'));S.hints++;addCoins(rc,x,y);close()}})}
+  if(ups){const rc=20+S.pl*5;await modal(`<h2>Level up!</h2><div class="big" style="margin:14px 0">${S.pl}</div><p class="sub">You reached player level ${S.pl}. Here's a reward:</p><div class="lines"><div><span>Coins</span><span>+${rc}</span></div><div><span>Hint</span><span>+1</span></div></div>${(()=>{const nw=SHOPITEMS().filter(i=>{const r=reqLv(i[3]);return r>oldPl&&r<=S.pl});return nw.length?`<p class="sub" style="margin-top:12px">New in the shop: <b>${nw.map(i=>i[2]).join(', ')}</b></p>`:''})()}<button class="btn gold wide" id="lc">Collect</button>`,(c,close)=>{confetti(100);sfx.ach();c.querySelector('#lc').onclick=()=>{const[x,y]=center(c.querySelector('#lc'));S.hints++;addCoins(rc,x,y);close()}})}
   if(!daily&&!tt&&!replay&&lvl%10===0)await chapterDone(lvl/10);
   checkAch();
   if(res==='next'&&replay)openMap();else if(res==='next'&&!daily)startGame(tt?'tt':'classic');else showHome();
@@ -1802,7 +1803,7 @@ const CHT=[['Bamboo Grove','🎋','#2e8b57'],['Lotus Pond','🌺','#c2557a'],['C
 const ROM=['','',' II',' III',' IV',' V',' VI',' VII',' VIII',' IX',' X'];
 const chInfo=c=>{const t=CHT[(c-1)%10],cy=Math.floor((c-1)/10)+1;return{name:t[0]+(cy>1?ROM[cy]||' '+cy:''),em:t[1],col:t[2]}};
 const chStars=c=>{let n=0;for(let l=(c-1)*10+1;l<=c*10;l++)n+=S.stars[l]||0;return n};
-const chPrize=c=>150+c*50,chStarPrize=c=>250+c*25;
+const chPrize=c=>80+c*25,chStarPrize=c=>120+c*15;
 function chClaim(c,el){S.chDone=S.chDone||{};if(S.chDone[c])return;S.chDone[c]=1;S.hints+=2;S.shuffles++;save();const[x,y]=el?center(el):[innerWidth/2,innerHeight/2];addCoins(chPrize(c),x,y);burst(x,y,['#f6c945','#fff','#ff8ad8'],50,9);sfx.chest();buzz([60,40,90]);checkAch()}
 function chStarClaim(c,el){S.chStar=S.chStar||{};if(S.chStar[c]||chStars(c)<30)return;S.chStar[c]=1;save();const[x,y]=center(el);addCoins(chStarPrize(c),x,y);confetti(120);bigWord('All 30 stars!');sfx.win();buzz([60,40,60,40,120]);checkAch()}
 async function chapterDone(c){if(S.chDone&&S.chDone[c])return;const i=chInfo(c),n=chInfo(c+1);
@@ -1860,15 +1861,20 @@ function buildFan(){const fs=['rR','d5','F1','b1','rG'];$('#fan').innerHTML=fs.m
 function dailyReward(){
   const t=dayStr();if(S.lastDay===t)return;
   S.streak=S.lastDay===yday()?S.streak+1:1;S.lastDay=t;save();
-  const DR=[20,30,40,60,80,120,300],di=(S.streak-1)%7;
+  const DR=[10,15,20,30,40,60,150],di=(S.streak-1)%7;
   modal(`<h2>Daily reward</h2><p class="sub">${S.streak} day streak! Come back tomorrow for a bigger prize.</p><div class="dgrid">${DR.map((v,i)=>`<div class="dc ${i<di?'done':''} ${i===di?'now':''}"><small>Day ${i+1}</small><span style="width:26px;height:26px">${COIN}</span>${v}${i===6?' + 2 hints':''}</div>`).join('')}</div><button class="btn gold wide" id="claim">Claim ${DR[di]} coins</button>`,(c,close)=>{if(FXL())c.querySelectorAll('.dc').forEach((d,i)=>{d.animate([{transform:'perspective(200px) rotateY(-100deg)',opacity:0},{transform:'perspective(200px) rotateY(12deg)',opacity:1,offset:.7},{transform:'none'}],{duration:420,delay:150+i*90,easing:'ease-out',fill:'backwards'});setTimeout(()=>clack(1+i*.05,.35),350+i*90)});c.querySelector('#claim').onclick=()=>{const[x,y]=center(c.querySelector('.dc.now'));addCoins(DR[di],x,y);if(di===6)S.hints+=2;save();burst(x,y,['#f6c945','#fff'],30,7);sfx.chest();close();renderHome();checkAch()}});
 }
+// Shop items unlock as the player levels up: roughly one player level per 100 coins of price.
+const reqLv=price=>price?Math.max(2,Math.round(price/100)):0;
+const SHOPITEMS=()=>[...ARTS.map(a=>['a',a[0],a[1],a[2]]),...THEMES.map(t=>['t',t[0],t[1],t[2]]),...BGS.map(b=>['b',b[0],b[1],b[2]])];
 function shop(){
   const sw=c=>`<span class="sw" style="background:linear-gradient(150deg,${c[0]} 30%,${c[1]});--e1:${c[2]};--e2:${c[3]}"></span>`;
   const bgPrev=id=>{const b=BGS.find(x=>x[0]===id);if(b[9])return`<span class="bgw"><img alt="" src="${scenePreview(b[9])}"></span>`;return`<span class="bgw" style="background:radial-gradient(circle at 50% 35%,${b[3]},${b[4]})"><span style="position:absolute;inset:0;opacity:${Math.min(.5,b[7]*2.5)};background:${PAT[b[5]].replaceAll('C',b[6])}"></span></span>`};
   const row=(kind,[id,nm,price,look,,,,,ef])=>{look=kind==='b'?ef:look;return row0(kind,[id,nm,price,look])};
   const artPrev=a=>`<span class="artp">${(a[3]?a[3].slice(0,4):['中','發','東','萬']).map(x=>`<i>${x}</i>`).join('')}</span>`;
-  const row0=(kind,[id,nm,price,look])=>{const k=kind+'_'+id,own=S.owned[k],eq=(kind==='t'?S.theme:kind==='a'?S.art:S.bg)===id;return`<div class="it">${kind==='t'?sw(look):kind==='a'?artPrev(ARTS.find(a=>a[0]===id)):bgPrev(id)}<div class="nm">${nm}<small>${own?(eq?'Equipped':'Owned'):price+' coins'}${kind==='b'&&FXNAME[look]?' · '+FXNAME[look]:''}</small></div><button class="btn ${own?'ghost':'gold'}" data-k="${kind}" data-id="${id}" data-p="${price}" ${eq?'disabled':''}>${eq?'In use':own?'Use':'Buy'}</button></div>`};
+  const row0=(kind,[id,nm,price,look])=>{const k=kind+'_'+id,own=S.owned[k],eq=(kind==='t'?S.theme:kind==='a'?S.art:S.bg)===id,rq=reqLv(price),lk=!own&&S.pl<rq;
+    if(lk)return`<div class="it lock">${kind==='t'?sw(look):kind==='a'?artPrev(ARTS.find(a=>a[0]===id)):bgPrev(id)}<div class="nm">${nm}<small>Player level ${rq} · ${price} coins</small></div><button class="btn ghost lockb" data-lk="${rq}"><svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="2.6" fill="none"/><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor"/></svg> Lv ${rq}</button></div>`;
+    return`<div class="it">${kind==='t'?sw(look):kind==='a'?artPrev(ARTS.find(a=>a[0]===id)):bgPrev(id)}<div class="nm">${nm}<small>${own?(eq?'Equipped':'Owned'):price+' coins'}${kind==='b'&&FXNAME[look]?' · '+FXNAME[look]:''}</small></div><button class="btn ${own?'ghost':'gold'}" data-k="${kind}" data-id="${id}" data-p="${price}" ${eq?'disabled':''}>${eq?'In use':own?'Use':'Buy'}</button></div>`};
   const html=()=>`<h2>Shop</h2><p class="sub">You have <b>${S.coins}</b> coins</p><h3>Power-ups</h3><div class="list">
    <div class="it"><div class="nm">1 hint<small>You have ${S.hints}</small></div><button class="btn gold" data-b="h1">30</button></div>
    <div class="it"><div class="nm">5 hints<small>Save 30 coins</small></div><button class="btn gold" data-b="h5">120</button></div>
@@ -1881,6 +1887,7 @@ function shop(){
   return modal(html(),(c,close)=>{const wire=()=>{
     c.querySelector('[data-close]').onclick=()=>{close();renderHome()};
     c.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const P={h1:[30,()=>S.hints++],h5:[120,()=>S.hints+=5],s1:[50,()=>S.shuffles++]}[b.dataset.b];if(S.coins<P[0]){toast(`<div><b>Not enough coins</b><small>Win levels and open chests to earn more</small></div>`);sfx.bad();return}S.coins-=P[0];P[1]();save();sfx.coin();const[x,y]=center(b);burst(x,y,['#f6c945','#fff'],20,6);redraw()});
+    c.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{toast(`<div><b>Reach player level ${b.dataset.lk}</b><small>Win levels to earn XP and level up</small></div>`);sfx.bad();b.animate([{translate:'0 0'},{translate:'-5px 0'},{translate:'5px 0'},{translate:'0 0'}],{duration:260})});
     c.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,id=b.dataset.id,p=+b.dataset.p,ok=k+'_'+id;if(!S.owned[ok]){if(S.coins<p){toast(`<div><b>Need ${p-S.coins} more coins</b><small>Keep playing to unlock it!</small></div>`);sfx.bad();return}S.coins-=p;S.owned[ok]=1;sfx.ach();const[x,y]=center(b);burst(x,y,['#f6c945','#fff','#ff8ad8'],40,8);bigWord('Unlocked!');checkAch()}if(k==='t')S.theme=id;else if(k==='a')S.art=id;else S.bg=id;save();applyLook();redraw()});
   };const redraw=()=>{c.innerHTML=html();updCoins();wire()};wire()});
 }
