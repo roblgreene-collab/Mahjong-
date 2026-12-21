@@ -1926,7 +1926,7 @@ $('#optBtn').onclick=()=>{ac();openOptions()};
 /* ---------- friends leaderboard (Supabase) ---------- */
 // Fill these in from the Supabase project (Project Settings > API): the project URL and its public "anon" / publishable key.
 // The anon key is meant to be public: the database's row level security decides what it can do.
-const LB={url:'',key:''};
+const LB={url:'https://vhfgfprvopzyhopqmveg.supabase.co',key:'sb_publishable_T4yro4vS-v58iuASmtdvdA_KbeeB3MS'};
 const LBK='jgmLeaderboard1';
 const lbOn=()=>!!(LB.url&&LB.key);
 let LBS=null;try{LBS=JSON.parse(localStorage.getItem(LBK)||'null')}catch(e){}

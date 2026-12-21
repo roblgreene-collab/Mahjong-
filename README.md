@@ -35,3 +35,4 @@ Open `index.html` in a mobile browser and use "Add to Home Screen" so it runs fu
 - Text shrinks to fit narrow screens and large Android font settings (title, game header, score row, map and shop).
 
 - Shop items unlock by player level (about one level per 100 coins of price), and the level-up screen lists what just became available. Coin rewards are roughly half what they were: wins, chests, golden tiles, trophies, daily rewards, level-ups and chapter prizes.
+- Friends leaderboard (Supabase): pick a name and see everyone's game level, player level and stars; each phone signs in anonymously and can only change its own row. Setup SQL is in supabase/leaderboard.sql.
