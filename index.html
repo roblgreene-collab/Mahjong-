@@ -225,6 +225,15 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .it .nm small{display:block;font-weight:500;opacity:.8;font-size:14px}
 .it .btn{min-height:40px;font-size:15px;padding:4px 12px;border-radius:12px;white-space:nowrap}
 .it.done{background:rgba(246,201,69,.16)}
+.lbin{width:100%;padding:12px 14px;border-radius:14px;border:2px solid rgba(255,255,255,.3);background:rgba(0,0,0,.3);color:#fff;font:700 18px 'M PLUS Rounded 1c',sans-serif;text-align:center;outline:none}.lbin:focus{border-color:#ff8cc6}
+.lbh,.lbr{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.4em 3.6em 3.4em;gap:4px;align-items:center;text-align:center}
+.lbh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.7;padding:0 8px 4px}.lbh span:nth-child(2),.lbr .nm{text-align:left}
+.lbl{display:grid;gap:5px;max-height:52vh;overflow:auto;padding:2px}
+.lbr{padding:9px 8px;border-radius:12px;background:rgba(0,0,0,.25);font-weight:700}.lbr .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbr .rk{font-family:var(--sf);opacity:.85}.lbr.top1 .rk{color:#ffd23f}.lbr.top2 .rk{color:#dfe6f2}.lbr.top3 .rk{color:#ffb07a}
+.lbr.me{background:linear-gradient(rgba(255,140,198,.45),rgba(224,85,156,.35));box-shadow:0 0 0 2px #ffd0e8 inset}
+.lbload{display:flex;justify-content:center;gap:8px;margin:18px 0}.lbload i{width:10px;height:10px;border-radius:50%;background:#ff8cc6;animation:lbd 1s ease-in-out infinite}.lbload i:nth-child(2){animation-delay:.15s}.lbload i:nth-child(3){animation-delay:.3s}
+@keyframes lbd{0%,100%{opacity:.3;translate:0 0}50%{opacity:1;translate:0 -6px}}
 .it.lock{opacity:.6}.it.lock .bgw,.it.lock .sw,.it.lock .artp{filter:grayscale(.85)}.lockb{display:inline-flex;align-items:center;gap:5px}
 .sw{width:30px;height:40px;border-radius:6px;flex:none;box-shadow:2px 2px 0 var(--e1),3px 3px 0 var(--e2)}
 .bgw{width:40px;height:40px;position:relative;overflow:hidden;border-radius:10px;flex:none;border:2px solid rgba(255,255,255,.3)}
@@ -267,6 +276,7 @@ body.scn .btn.ghost{background:linear-gradient(rgba(60,25,110,.7),rgba(30,10,60,
 #dailyBtn:active{box-shadow:0 1px 0 var(--sunL)}#mapBtn:active{box-shadow:0 1px 0 var(--mintL)}#shopBtn:active{box-shadow:0 1px 0 var(--tangL)}#achBtn:active{box-shadow:0 1px 0 var(--skyL)}
 .row3 .btn{min-height:78px;border-radius:20px;font-size:14px;gap:2px;padding:6px 2px}
 .row3 .btn .ico{width:40px;height:40px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.22))}
+.orow{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px;margin:12px auto 0}.orow .opts{margin:0}
 .opts{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;font-size:17px;background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.08));border:2px solid var(--glassB);box-shadow:0 4px 0 rgba(20,5,40,.45);width:100%;max-width:440px;margin:12px auto 0}
 body.scn .opts{background:linear-gradient(rgba(60,25,110,.7),rgba(30,10,60,.7))}
 .opts .ico{width:28px;height:28px}
@@ -505,7 +515,7 @@ body.scn .btn.ghost{backdrop-filter:none;-webkit-backdrop-filter:none;background
     </div>
     <div class="stats"><span id="sStars">0 stars</span><span id="sWins">0 wins</span><span id="sCombo">Best combo x0</span></div>
   </div>
-  <button class="btn opts" id="optBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M24 4l4 5 6-2 1 6 6 2-2 6 5 3-5 3 2 6-6 2-1 6-6-2-4 5-4-5-6 2-1-6-6-2 2-6-5-3 5-3-2-6 6-2 1-6 6 2z" fill="#d9ccff"/><circle cx="24" cy="24" r="8" fill="#6a3cff"/><circle cx="24" cy="24" r="3.5" fill="#fff"/></svg><span>Options</span></button>
+  <div class="orow"><button class="btn opts" id="lbBtn"><svg viewBox="0 0 48 48" class="ico"><rect x="4" y="24" width="12" height="18" rx="2" fill="#9ad7ff"/><rect x="18" y="12" width="12" height="30" rx="2" fill="#ffd23f"/><rect x="32" y="30" width="12" height="12" rx="2" fill="#ffb07a"/><path d="M24 3l2.4 4.8 5.3.8-3.8 3.7.9 5.2L24 15l-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z" fill="#fff6c0"/></svg>Friends</button><button class="btn opts" id="optBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M24 4l4 5 6-2 1 6 6 2-2 6 5 3-5 3 2 6-6 2-1 6-6-2-4 5-4-5-6 2-1-6-6-2 2-6-5-3 5-3-2-6 6-2 1-6 6 2z" fill="#d9ccff"/><circle cx="24" cy="24" r="8" fill="#6a3cff"/><circle cx="24" cy="24" r="3.5" fill="#fff"/></svg><span>Options</span></button></div>
 </section>
 
 <div id="pause" class="hidden" role="dialog" aria-label="Paused"><div class="pin">
@@ -1791,7 +1801,7 @@ async function win(){
   });
   if(ups){const rc=20+S.pl*5;await modal(`<h2>Level up!</h2><div class="big" style="margin:14px 0">${S.pl}</div><p class="sub">You reached player level ${S.pl}. Here's a reward:</p><div class="lines"><div><span>Coins</span><span>+${rc}</span></div><div><span>Hint</span><span>+1</span></div></div>${(()=>{const nw=SHOPITEMS().filter(i=>{const r=reqLv(i[3]);return r>oldPl&&r<=S.pl});return nw.length?`<p class="sub" style="margin-top:12px">New in the shop: <b>${nw.map(i=>i[2]).join(', ')}</b></p>`:''})()}<button class="btn gold wide" id="lc">Collect</button>`,(c,close)=>{confetti(100);sfx.ach();c.querySelector('#lc').onclick=()=>{const[x,y]=center(c.querySelector('#lc'));S.hints++;addCoins(rc,x,y);close()}})}
   if(!daily&&!tt&&!replay&&lvl%10===0)await chapterDone(lvl/10);
-  checkAch();
+  checkAch();lbPush();
   if(res==='next'&&replay)openMap();else if(res==='next'&&!daily)startGame(tt?'tt':'classic');else showHome();
 }
 function leaveGame(){if(G){clearInterval(G.timer);G.on=false}musStop();showHome()}
@@ -1913,6 +1923,51 @@ $('#dailyBtn').onclick=()=>{ac();if(S.dailyDone===dayStr()){modal(`<h2>Daily puz
 $('#shopBtn').onclick=()=>{ac();shop()};
 $('#achBtn').onclick=()=>{ac();trophies()};
 $('#optBtn').onclick=()=>{ac();openOptions()};
+/* ---------- friends leaderboard (Supabase) ---------- */
+// Fill these in from the Supabase project (Project Settings > API): the project URL and its public "anon" / publishable key.
+// The anon key is meant to be public: the database's row level security decides what it can do.
+const LB={url:'',key:''};
+const LBK='jgmLeaderboard1';
+const lbOn=()=>!!(LB.url&&LB.key);
+let LBS=null;try{LBS=JSON.parse(localStorage.getItem(LBK)||'null')}catch(e){}
+const lbSave=()=>{try{localStorage.setItem(LBK,JSON.stringify(LBS))}catch(e){}};
+async function lbAuth(){if(!lbOn())throw new Error('off');const H={apikey:LB.key,'Content-Type':'application/json'};
+  if(LBS&&LBS.access&&LBS.exp>Date.now()/1000+60)return LBS;
+  let r;
+  if(LBS&&LBS.refresh){r=await fetch(LB.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:H,body:JSON.stringify({refresh_token:LBS.refresh})});if(!r.ok)r=null}
+  if(!r)r=await fetch(LB.url+'/auth/v1/signup',{method:'POST',headers:H,body:JSON.stringify({data:{}})}); // anonymous sign-in
+  if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();
+  LBS={...(LBS||{}),access:j.access_token,refresh:j.refresh_token,exp:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),uid:j.user&&j.user.id};lbSave();return LBS}
+const lbH=a=>({apikey:LB.key,Authorization:'Bearer '+a.access,'Content-Type':'application/json'});
+const lbStars=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+let lbBusy=false;
+async function lbPush(){if(!lbOn()||!S.lbName||lbBusy)return;lbBusy=true;
+  try{const a=await lbAuth();await fetch(LB.url+'/rest/v1/players?on_conflict=id',{method:'POST',headers:{...lbH(a),Prefer:'resolution=merge-duplicates,return=minimal'},
+    body:JSON.stringify({id:a.uid,name:S.lbName,level:S.level,pl:S.pl,stars:lbStars(),best_combo:S.bestCombo||0,wins:S.wins||0,updated_at:new Date().toISOString()})})}catch(e){}lbBusy=false}
+async function lbFetch(){const a=await lbAuth();const r=await fetch(LB.url+'/rest/v1/players?select=id,name,level,pl,stars,best_combo&order=level.desc,stars.desc,pl.desc&limit=100',{headers:lbH(a)});if(!r.ok)throw new Error('read '+r.status);return r.json()}
+const escH=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function lbNameForm(c,done,cancel){c.innerHTML=`<h2>Friends</h2><p class="sub">Pick a name your friends will see on the leaderboard.</p><input id="lbIn" class="lbin" maxlength="16" autocomplete="off" placeholder="Your name" value="${escH(S.lbName||'')}"><button class="btn gold wide" id="lbGo" style="margin-top:12px">${S.lbName?'Save name':'Join the leaderboard'}</button><button class="btn ghost wide" style="margin-top:10px" id="lbC">Cancel</button>`;
+  const inp=c.querySelector('#lbIn');setTimeout(()=>inp.focus(),250);
+  const go=()=>{const v=inp.value.replace(/\s+/g,' ').trim().slice(0,16);if(v.length<2){inp.animate([{translate:'0 0'},{translate:'-6px 0'},{translate:'6px 0'},{translate:'0 0'}],{duration:260});sfx.bad();return}S.lbName=v;save();clack(1.1,.8);done()};
+  c.querySelector('#lbGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+  c.querySelector('#lbC').onclick=cancel}
+function friends(){ac();
+  if(!lbOn()){modal(`<h2>Friends</h2><p class="sub">The leaderboard isn't switched on yet.</p><button class="btn ghost wide" data-close="1">Close</button>`);return}
+  modal(`<div id="lbBox"></div>`,(c,close)=>{const box=c.querySelector('#lbBox');
+    const list=async()=>{box.innerHTML=`<h2>Friends</h2><p class="sub">Loading the leaderboard…</p><div class="lbload"><i></i><i></i><i></i></div>`;
+      let rows;const tm=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),10000));
+      try{await lbPush();rows=await Promise.race([lbFetch(),tm])}catch(e){box.innerHTML=`<h2>Friends</h2><p class="sub">Couldn't reach the leaderboard. Check your connection and try again.</p><button class="btn gold wide" id="lbR">Try again</button><button class="btn ghost wide" style="margin-top:10px" id="lbX">Close</button>`;box.querySelector('#lbR').onclick=list;box.querySelector('#lbX').onclick=close;return}
+      const me=LBS&&LBS.uid,mi=rows.findIndex(r=>r.id===me);
+      box.innerHTML=`<h2>Friends</h2><p class="sub">${rows.length} player${rows.length===1?'':'s'}${mi>=0?` · you're <b>#${mi+1}</b>`:''}</p>
+        <div class="lbh"><span>#</span><span>Name</span><span>Level</span><span>Player</span><span>Stars</span></div>
+        <div class="lbl">${rows.map((r,i)=>`<div class="lbr ${r.id===me?'me':''} ${i<3?'top'+(i+1):''}"><span class="rk">${i+1}</span><span class="nm"></span><span>${r.level|0}</span><span>${r.pl|0}</span><span>${r.stars|0}</span></div>`).join('')||'<p class="sub">No one here yet.</p>'}</div>
+        <div class="mrow" style="margin-top:14px"><button class="btn ghost" id="lbN">Change name</button><button class="btn gold" id="lbX">Done</button></div>`;
+      box.querySelectorAll('.lbr .nm').forEach((el,i)=>el.textContent=rows[i].name);
+      box.querySelectorAll('.lbr').forEach((el,i)=>{if(FXL())el.animate([{opacity:0,translate:'0 12px'},{opacity:1,translate:'0 0'}],{duration:300,delay:i*35,easing:'cubic-bezier(.2,1.4,.4,1)',fill:'backwards'});if(i<12)setTimeout(()=>clack(1+Math.min(i,8)*.03,.3),i*35)});
+      const meEl=box.querySelector('.lbr.me');if(meEl)setTimeout(()=>{meEl.scrollIntoView({block:'nearest',behavior:'smooth'});if(FXL()){const[x,y]=center(meEl);burst(x,y,['#f6c945','#fff','#ff8ad8'],24,6)}},rows.length*35+250);
+      box.querySelector('#lbN').onclick=()=>lbNameForm(box,()=>list(),()=>list());box.querySelector('#lbX').onclick=close};
+    if(!S.lbName)lbNameForm(box,()=>list(),close);else list()})}
+$('#lbBtn').onclick=friends;
 function togg(k){S[k]=S[k]?0:1;save();renderHome();if(k==='amb')ambSet();if(k==='music'&&!S.music){musStop();menuStop()}if(k==='music'&&S.music){ac();setTimeout(menuStart,60)}if(k==='sound'&&S.sound){ac();sfx.coin()}if(k==='vib'&&S.vib)buzz([120,80,120],true)}
 document.querySelectorAll('.tg[data-k]').forEach(b=>b.onclick=()=>togg(b.dataset.k));
 const OPTS=[['sound','Sound','Taps, matches and rewards','<path d="M8 18h7l10-8v28l-10-8H8z" fill="#ff8cc6"/><path d="M31 17a10 10 0 0 1 0 14M35 12a16 16 0 0 1 0 24" stroke="#ff8cc6" stroke-width="3.5" fill="none" stroke-linecap="round"/>'],
@@ -1990,7 +2045,7 @@ function beginLogo(){introState='logo';try{ac()}catch(e){}AC&&AC.resume&&AC.resu
 function finishIntro(){if(introState==='done')return;const skipped=introState==='tap'||!$('#logoV').ended;introState='done';clearTimeout(introTimer);
   try{ac()}catch(e){}const v=$('#logoV');try{v.pause()}catch(e){}if(skipped)stopLogoSting();else logoBus=null;
   const el=$('#intro');el.classList.add('out');INTRO=false;introEnd=performance.now();homeCascade();setTimeout(menuStart,250);
-  setTimeout(()=>{el.remove();dailyReward();checkAch()},720)}
+  setTimeout(()=>{el.remove();dailyReward();checkAch();lbPush()},720)}
 $('#intro').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(introState==='tap')beginLogo();else if(introState==='logo')finishIntro()});
 addEventListener('keydown',e=>{if(introState==='tap')beginLogo();else if(introState==='logo')finishIntro()});
 window.__mjSkipIntro=()=>finishIntro();
