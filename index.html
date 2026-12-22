@@ -591,6 +591,8 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 const S=Object.assign({level:1,coins:100,hints:3,shuffles:2,xp:0,pl:1,stars:{},wins:0,matches:0,bestCombo:0,golds:0,three:0,fast:0,pure:0,streak:0,lastDay:'',ach:{},theme:'ivory',bg:'jade',owned:{t_ivory:1,b_jade:1,a_classic:1},art:'classic',sound:1,vib:1,hl:1,dailyDone:'',dailies:0,winStreak:0,seenHelp:0,amb:1,music:1,tt:{level:1,stars:{},best:0},seenTT:0},saved||{});
 if(!S.owned.a_classic)S.owned.a_classic=1;if(!S.art)S.art='classic';
 if(!S.tt||typeof S.tt!=='object')S.tt={level:1,stars:{},best:0};
+// v2 levelling: XP now comes from finished levels, so re-work player level for older saves (about 180 XP a win)
+if(!S.xpv2){let x=(S.wins||0)*180,l=1;while(x>=100+(l-1)*25){x-=100+(l-1)*25;l++}if(l<S.pl){S.pl=l;S.xp=x}S.xpv2=1}
 const save=()=>{if(window.__resetting)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const dayStr=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dayStr(d)};
@@ -1095,7 +1097,7 @@ function nextModal(){const m=MQ.shift();const box=$('#modal'),c=$('#mcard');if(!
   c.getAnimations().forEach(a=>a.cancel());box.getAnimations().forEach(a=>a.cancel());box.style.pointerEvents='';mOpen=true;box.classList.remove('hidden');c._t0=performance.now();c.innerHTML=m.html;c.scrollTop=0;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');let done=false;const close=v=>{if(done)return;done=true;m.res(v);nextModal()};c.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>close(b.dataset.close));m.mount&&m.mount(c,close)}
 
 /* ---------- progression ---------- */
-const xpNeed=l=>150+(l-1)*90;
+const xpNeed=l=>100+(l-1)*25;
 function addXP(n){S.xp+=n;let ups=0;while(S.xp>=xpNeed(S.pl)){S.xp-=xpNeed(S.pl);S.pl++;ups++}save();return ups}
 const ACH0=[
  ['first','First bloom','Win your first level',25,()=>S.wins>=1],
@@ -1759,7 +1761,9 @@ async function win(){
   const lvl=tt?S.tt.level:G.lvl;
   S.wins++;if(!daily&&!tt&&!replay)S.winStreak++;if(stars===3)S.three++;if(secs<60)S.fast=1;if(G.tiles.length>=60&&!G.helped)S.pure=1;
   if(daily){S.dailyDone=dayStr();S.dailies++}else if(tt){S.tt.stars[lvl]=Math.max(S.tt.stars[lvl]||0,stars);S.tt.level++;if(rem<5000)S.ttPhoto=1}else{S.stars[lvl]=Math.max(S.stars[lvl]||0,stars);if(!replay)S.level++}
-  const oldPl=S.pl,oldPct=S.xp/xpNeed(S.pl)*100;const ups=addXP(G.score);save();
+  const oldPl=S.pl,oldPct=Math.min(100,S.xp/xpNeed(S.pl)*100);
+  // XP comes from finishing levels, not raw score, so player levels (and the shop unlocks tied to them) arrive steadily
+  const xpG=Math.round((40+np+stars*15+(bonus?25:0))*(G.boss?1.5:1)*(daily?1.5:1)*(tt?.6:1)*(replay?.3:1));const ups=addXP(xpG);save();
   sfxWin();flashScreen();confetti();if(FXL())lanterns(14);buzz([30,50,30,50,60]);
   const ch=[chestRoll(),chestRoll(),chestRoll()];
   const lines=[['Clear',base],[`${stars} star${stars>1?'s':''}`,sc],[`Best combo x${G.maxCombo}`,cc]];if(tt)lines.push([`Time left ${fmt(rem)}`,tb]);
@@ -1767,7 +1771,7 @@ async function win(){
   <div class="stars">${[0,1,2].map(i=>`<svg data-i="${i}" viewBox="0 0 64 64"><use href="#nostar"/></svg>`).join('')}</div>
   <p class="sub">Score <b id="wScore">0</b> · ${tt?`${fmt(G.el)} of ${fmt(G.limit)}`:Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')}</p>
   <div class="lines">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws} · x${mult.toFixed(1)}</span><span>bonus</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}${G.boss?'<div><span>Boss level</span><span>x2</span></div>':''}${tw?'<div><span>Twist bonus</span><span>x1.25</span></div>':''}${replay?'<div><span>Replay</span><span>x0.5</span></div>':''}${bonus?'<div><span>Bonus objective</span><span>+15</span></div>':''}<div class="tot"><span>Coins</span><span>+${tot}</span></div></div>
-  <div class="xpl"><span>Player level <b id="wPl">${oldPl}</b></span><span>+${G.score} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div>
+  <div class="xpl"><span>Player level <b id="wPl">${oldPl}</b></span><span>+${xpG} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div>
   <h3>${bonus?'Bonus objective done: pick 2 chests!':'Pick a lucky chest!'}</h3>
   <div class="chests">${ch.map((_,i)=>`<button class="chest wig" data-c="${i}"><svg viewBox="0 0 64 64"><use href="#chest"/></svg><span>?</span></button>`).join('')}</div>
   <div class="mrow"><button class="btn ghost" id="wHome" disabled>Menu</button><button class="btn gold" id="wNext" disabled>${daily?'Play levels':tt?'Next time trial':replay?'Journey map':'Next level'}</button></div>`;
