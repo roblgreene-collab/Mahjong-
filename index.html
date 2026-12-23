@@ -1879,7 +1879,8 @@ function dailyReward(){
   modal(`<h2>Daily reward</h2><p class="sub">${S.streak} day streak! Come back tomorrow for a bigger prize.</p><div class="dgrid">${DR.map((v,i)=>`<div class="dc ${i<di?'done':''} ${i===di?'now':''}"><small>Day ${i+1}</small><span style="width:26px;height:26px">${COIN}</span>${v}${i===6?' + 2 hints':''}</div>`).join('')}</div><button class="btn gold wide" id="claim">Claim ${DR[di]} coins</button>`,(c,close)=>{if(FXL())c.querySelectorAll('.dc').forEach((d,i)=>{d.animate([{transform:'perspective(200px) rotateY(-100deg)',opacity:0},{transform:'perspective(200px) rotateY(12deg)',opacity:1,offset:.7},{transform:'none'}],{duration:420,delay:150+i*90,easing:'ease-out',fill:'backwards'});setTimeout(()=>clack(1+i*.05,.35),350+i*90)});c.querySelector('#claim').onclick=()=>{const[x,y]=center(c.querySelector('.dc.now'));addCoins(DR[di],x,y);if(di===6)S.hints+=2;save();burst(x,y,['#f6c945','#fff'],30,7);sfx.chest();close();renderHome();checkAch()}});
 }
 // Shop items unlock as the player levels up: roughly one player level per 100 coins of price.
-const reqLv=price=>price?Math.max(2,Math.round(price/100)):0;
+// player level needed to buy: spreads the shop out to level 60, where the three most expensive items unlock
+const reqLv=price=>price?Math.min(60,Math.max(2,Math.round(price/38))):0;
 const SHOPITEMS=()=>[...ARTS.map(a=>['a',a[0],a[1],a[2]]),...THEMES.map(t=>['t',t[0],t[1],t[2]]),...BGS.map(b=>['b',b[0],b[1],b[2]])];
 function shop(){
   const sw=c=>`<span class="sw" style="background:linear-gradient(150deg,${c[0]} 30%,${c[1]});--e1:${c[2]};--e2:${c[3]}"></span>`;
