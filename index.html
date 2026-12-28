@@ -235,6 +235,16 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .lbload{display:flex;justify-content:center;gap:8px;margin:18px 0}.lbload i{width:10px;height:10px;border-radius:50%;background:#ff8cc6;animation:lbd 1s ease-in-out infinite}.lbload i:nth-child(2){animation-delay:.15s}.lbload i:nth-child(3){animation-delay:.3s}
 @keyframes lbd{0%,100%{opacity:.3;translate:0 0}50%{opacity:1;translate:0 -6px}}
 .it.lock{opacity:.6}
+.fbk{margin:8px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.25);text-align:left}
+.fhd{font:400 13px 'Mochiy Pop One',sans-serif;margin-bottom:8px}
+.fbar{position:relative;height:12px;border-radius:7px;background:rgba(255,255,255,.14);margin:16px 2px 10px}
+.fbar i{position:absolute;top:0;bottom:0;left:0}.fbar .z3{background:linear-gradient(90deg,#ffe27a,#f0b400);border-radius:7px 0 0 7px}.fbar .z2{background:#ff8cc6;opacity:.8}
+.fbar em{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff}
+.fbar em small{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font:800 10px 'M PLUS Rounded 1c',sans-serif;font-style:normal;white-space:nowrap}
+.fr{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:2px 0}.fr span:not(.ff){flex:1;min-width:0}.fr b{flex:none;font-size:13px}
+.fr.ok b{color:#7cf0b4}.fr.no{opacity:.75}.fr.no b{color:#ff9ab8}
+.ff{display:inline-flex;width:54px;flex:none}.ff svg{width:16px;height:16px}
+.fnote{margin:6px 0 0;font-size:12px;opacity:.85;line-height:1.3}
 .xpc{flex:1;max-width:170px;display:grid;gap:3px}.xpc .xpw{max-width:none}#hRank{font:400 11px 'Mochiy Pop One',sans-serif;color:#ffd0e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(0,0,0,.4)}
 .lbr .nm small{display:block;font-size:10px;font-weight:700;opacity:.7;overflow:hidden;text-overflow:ellipsis}
 .it.nw{box-shadow:0 0 0 2px #ffd56a inset,0 0 16px rgba(255,210,80,.35)}.newt{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;background:#ff3f8e;color:#fff;font:400 11px 'Mochiy Pop One',sans-serif;vertical-align:2px}
@@ -544,7 +554,7 @@ body.scn .btn.ghost{backdrop-filter:none;-webkit-backdrop-filter:none;background
       <button class="btn ghost" id="shopBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M9 16h30l-2.5 26h-25z" fill="#ffefe0"/><path d="M9 16h30l-.6 6H9.6z" fill="#ffd2b0"/><path d="M17 18v-5a7 7 0 0 1 14 0v5" stroke="#8a3410" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="24" cy="31" r="6.5" fill="#ffd34d" stroke="#c48a00" stroke-width="1.6"/><rect x="21.8" y="28.8" width="4.4" height="4.4" fill="#c48a00" rx=".6"/></svg><span>Shop</span></button>
       <button class="btn ghost" id="achBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M14 7h20v9a10 10 0 0 1-20 0z" fill="#ffc93d"/><path d="M14 10H8a6 6 0 0 0 7 9M34 10h6a6 6 0 0 1-7 9" stroke="#ffe27a" stroke-width="3" fill="none"/><rect x="21" y="25" width="6" height="8" fill="#e0a000"/><rect x="14" y="33" width="20" height="8" rx="3" fill="#7a3fd0"/><path d="M24 10l2 4 4.4.6-3.2 3 .8 4.4L24 20l-4 2 .8-4.4-3.2-3 4.4-.6z" fill="#fff4c2"/><rect x="19" y="35.5" width="10" height="3" rx="1.5" fill="#ffd34d"/></svg><span>Trophies</span></button>
     </div>
-    <div class="stats"><span id="sStars">0 stars</span><span id="sWins">0 wins</span><span id="sCombo">Best combo x0</span></div>
+    <div class="stats"><span id="sStars">0 flowers</span><span id="sWins">0 wins</span><span id="sCombo">Best combo x0</span></div>
   </div>
   <div class="orow"><button class="btn opts" id="lbBtn"><svg viewBox="0 0 48 48" class="ico"><rect x="4" y="24" width="12" height="18" rx="2" fill="#9ad7ff"/><rect x="18" y="12" width="12" height="30" rx="2" fill="#ffd23f"/><rect x="32" y="30" width="12" height="12" rx="2" fill="#ffb07a"/><path d="M24 3l2.4 4.8 5.3.8-3.8 3.7.9 5.2L24 15l-4.8 2.5.9-5.2-3.8-3.7 5.3-.8z" fill="#fff6c0"/></svg>Friends</button><button class="btn opts" id="optBtn"><svg viewBox="0 0 48 48" class="ico"><path d="M24 4l4 5 6-2 1 6 6 2-2 6 5 3-5 3 2 6-6 2-1 6-6-2-4 5-4-5-6 2-1-6-6-2 2-6-5-3 5-3-2-6 6-2 1-6 6 2z" fill="#d9ccff"/><circle cx="24" cy="24" r="8" fill="#6a3cff"/><circle cx="24" cy="24" r="3.5" fill="#fff"/></svg><span>Options</span></button></div>
 </section>
@@ -1138,12 +1148,12 @@ const ACH0=[
  ['c20','Unstoppable','Reach a 20x combo',400,()=>S.bestCombo>=20],
  ['g10','Gold digger','Match 10 golden tiles',100,()=>S.golds>=10],
  ['w10','Gardener','Win 10 levels',100,()=>S.wins>=10],
- ['p5','Perfectionist','Earn 3 stars on 5 levels',120,()=>S.three>=5],
+ ['p5','Perfectionist','Earn 3 flowers on 5 levels',120,()=>S.three>=5],
  ['pure','Pure skill','Clear 60+ tiles without hints or shuffles',120,()=>S.pure],
  ['dly','Daily ritual','Finish a daily puzzle',60,()=>S.dailies>=1],
  ['st3','Regular','Play 3 days in a row',75,()=>S.streak>=3],
  ['m500','Tile whisperer','Match 500 pairs',200,()=>S.matches>=500],
- ['pl10','Rising star','Reach player level 10',200,()=>S.pl>=10],
+ ['pl10','Rising bloom','Reach player level 10',200,()=>S.pl>=10],
  ['st7','Devoted','Play 7 days in a row',250,()=>S.streak>=7],
  ['w50','Master gardener','Win 50 levels',300,()=>S.wins>=50],
  ['col5','Collector','Own 5 tile sets',150,()=>Object.keys(S.owned).filter(k=>k[0]==='t').length>=5],
@@ -1157,7 +1167,7 @@ const ACH0=[
  ['col16','Curator','Own every tile set',1000,()=>THEMES.every(t=>S.owned['t_'+t[0]])],
  ['obj10','Overachiever','Complete 10 bonus objectives',200,()=>(S.objs||0)>=10],
  ['chap3','Explorer','Complete 3 chapters',300,()=>Object.keys(S.chDone||{}).length>=3],
- ['star30','Star collector','Earn all 30 stars in a chapter',300,()=>{for(let c=1;c<=Math.ceil(S.level/10);c++)if(chStars(c)>=30)return true;return false}],
+ ['star30','Flower collector','Earn all 30 flowers in a chapter',300,()=>{for(let c=1;c<=Math.ceil(S.level/10);c++)if(chStars(c)>=30)return true;return false}],
  ['unlock','Locksmith','Open the locks on a board',150,()=>(S.unlocks||0)>=1],
  ['classic5','Classicist','Clear 5 different classic layouts',300,()=>Object.keys(S.classics||{}).length>=5],
  ['classicAll','Museum piece','Clear every classic layout',800,()=>Object.keys(S.classics||{}).length>=CK.length],
@@ -1392,7 +1402,7 @@ function startGame(mode,lvl){hidePause();menuStop();
   const hasPid=dealt.every(d=>d.pid>=0);const nLock=hasPid&&!tt?spec.locks:0;let keyPid=-1;
   if(nLock)keyPid=Math.floor(Math.random()*Math.max(1,Math.floor(np*.2)));
   const goldP=new Set();const gN=Math.min(np-2,spec.goldN||(np>30?2:1));while(goldP.size<gN){const q=Math.floor(Math.random()*np);if(q!==keyPid)goldP.add(q)}
-  G={on:true,daily,tt,mode,lvl:L,replay:tt?L<S.tt.level:!daily&&L<S.level,c3:0,goldT:0,fsT:0,undid:false,free:spec.free,boss:!!spec.boss,classic:spec.lay.classic||null,stuck:dealt.stuck||0,el:0,lastT:performance.now(),limit:tt?ttLimit(L,pos.length):0,extended:false,lastSec:-1,name:spec.lay.name,tiles:pos.map((p,i)=>({...p,id:i,f:dealt[i].f,pid:dealt[i].pid,gold:goldP.has(dealt[i].pid),key:nLock>0&&dealt[i].pid===keyPid,alive:true})),keysLeft:nLock?2:0,twists:twistTags(spec).filter(k=>k!=='locks'||nLock),sel:null,score:0,combo:0,maxCombo:0,last:0,hist:[],helped:false,paid:new Set(),t0:performance.now(),done:false,matched:0};
+  G={on:true,daily,tt,mode,lvl:L,goldN:gN,replay:tt?L<S.tt.level:!daily&&L<S.level,c3:0,goldT:0,fsT:0,undid:false,free:spec.free,boss:!!spec.boss,classic:spec.lay.classic||null,stuck:dealt.stuck||0,el:0,lastT:performance.now(),limit:tt?ttLimit(L,pos.length):0,extended:false,lastSec:-1,name:spec.lay.name,tiles:pos.map((p,i)=>({...p,id:i,f:dealt[i].f,pid:dealt[i].pid,gold:goldP.has(dealt[i].pid),key:nLock>0&&dealt[i].pid===keyPid,alive:true})),keysLeft:nLock?2:0,twists:twistTags(spec).filter(k=>k!=='locks'||nLock),sel:null,score:0,combo:0,maxCombo:0,last:0,hist:[],helped:false,paid:new Set(),t0:performance.now(),done:false,matched:0};
   if(nLock){const later=shuf(G.tiles.filter(t=>t.pid>keyPid+Math.max(2,np*.15)&&!t.gold),Math.random);later.slice(0,nLock).forEach(t=>t.lock=true)}
   if(spec.hidden){const g=graph(pos),al1=new Uint8Array(G.tiles.length).fill(1),cand=G.tiles.filter(t=>!freeG(g,t.id,al1)&&!t.key&&!t.lock),n=Math.round(cand.length*spec.hidden);
     // mostly tiles you can see but can't pick yet (in the middle of a row), so the twist shows from the first move
@@ -1417,7 +1427,7 @@ function startGame(mode,lvl){hidePause();menuStop();
     nodim:['No highlights','From here on, blocked tiles are no longer dimmed. Work out which tiles are free yourself! These levels pay 25% more coins.'],
     locks:['Locks and keys','Tiles with a padlock can\'t be picked yet. Match the two tiles marked with a key to open every lock.']};
   S.seenTw=S.seenTw||{};for(const k of G.twists)if(!S.seenTw[k]){S.seenTw[k]=1;save();modal(`<h2>New: ${TWI[k][0]}</h2><p class="sub">${TWI[k][1]}</p><button class="btn gold wide" data-close="1">Got it</button>`)}
-  if(tt&&!S.seenTT){S.seenTT=1;save();modal(`<h2>Time trial</h2><div class="help"><div>Clear the board before the clock runs out. The faster you finish, the more stars you earn.</div><div>Combos of 3 or more add <b style="color:#7ff3ff">+1 second</b> each.</div><div>The music speeds up as time runs low!</div></div><button class="btn gold wide" data-close="1">Start the clock</button>`)}
+  if(tt&&!S.seenTT){S.seenTT=1;save();modal(`<h2>Time trial</h2><div class="help"><div>Clear the board before the clock runs out. The faster you finish, the more flowers you earn.</div><div>Combos of 3 or more add <b style="color:#7ff3ff">+1 second</b> each.</div><div>The music speeds up as time runs low!</div></div><button class="btn gold wide" data-close="1">Start the clock</button>`)}
   musStart();comboGlow(0);setTimeout(dropIn,60);
 }
 
@@ -1545,17 +1555,19 @@ const OBJ={
   speed:[o=>`Clear the board within ${fmt(o.n*1000)}`,o=>fmt(Math.max(0,o.n*1000-G.el))],
   pure:[()=>'Clear without hints, shuffles or Undo',()=>''],
   pace:[o=>`Never pause over ${o.n}s between matches`,o=>G.matched?fmt(Math.max(0,o.n*1000-(G.el-G.lastM))):'Ready'],
-  golds:[o=>`All ${o.n} golden pairs in your first ${o.m} matches`,o=>`${Math.min(Math.floor(G.goldT/2),o.n)}/${o.n} · ${Math.max(0,o.m-G.matched)} left`],
+  golds:[o=>`Match ${o.n} golden pair${o.n>1?'s':''} on a x2 combo or better`,o=>`${Math.min(Math.floor((G.goldC||0)/2),o.n)}/${o.n}`],
+  hot:[o=>`Make ${o.n} matches on a x3 combo or better`,o=>`${Math.min(G.hot||0,o.n)}/${o.n}`],
   flowers:[o=>`All ${o.n} flower and season pairs in your first ${o.m} matches`,o=>`${Math.min(Math.floor(G.fsT/2),o.n)}/${o.n} · ${Math.max(0,o.m-G.matched)} left`],
   keys:[o=>`Open the locks within ${o.n} matches`,o=>`${Math.max(0,o.n-G.matched)} left`],
 };
 // Bonus objectives: each asks for something beyond simply clearing the board, and they tighten as the levels climb.
-function makeObj(L,seed,spec,np,ng,nl,fs){if(L<3)return null;const r=rng(hashStr('obj'+seed));if(fs==null)fs=G.tiles.filter(t=>/^[FS]/.test(t.f)).length/2;
-  const c=['combo','combos','speed','pure','pace'];if(ng>=2)c.push('golds');if(fs>=2)c.push('flowers');if(nl)c.push('keys','keys');
+function makeObj(L,seed,spec,np,ng,nl,fs){if(L<3)return null;const r=rng(hashStr('obj'+seed));
+  // targets scale with level (k) and board size; every one is reachable by playing well, none depends on where tiles were dealt
+  const c=['combo','hot','speed','pure','pace'];if(ng>=1)c.push('golds');if(nl)c.push('keys');
   const id=c[Math.floor(r()*c.length)],k=Math.min(1,L/120);
-  const n={combo:Math.max(4,Math.min(12,5+Math.floor(L/12),Math.floor(np/3))),combos:Math.max(3,Math.min(9,3+Math.floor(L/14),Math.floor(np/6))),
-    speed:Math.round(np*(2.9-1*k))+8,pace:Math.max(5,9-Math.floor(L/25)),golds:ng,flowers:fs,keys:Math.ceil(np*(.42-.12*k))}[id]||0;
-  const m={golds:Math.max(ng+2,Math.ceil(np*(.5-.15*k))),flowers:Math.max(fs+2,Math.ceil(np*(.55-.15*k)))}[id]||0;
+  const n={combo:Math.max(4,Math.min(10,4+Math.floor(L/15),Math.floor(np/4))),hot:Math.max(4,Math.round(np*(.2+.15*k))),
+    speed:Math.round(np*(5.5-1*k))+10,pace:Math.max(8,12-Math.floor(L/30)),golds:ng<=2?ng:ng-1,keys:Math.ceil(np*(.5-.1*k))}[id]||0;
+  const m=0;
   return{id,n,m,st:0}}
 function objRender(){const el=$('#gObj'),o=G&&G.obj;el.classList.toggle('hidden',!o);if(!o)return;
   el.className='obj'+(o.st>0?' done':o.st<0?' fail':'');
@@ -1564,7 +1576,8 @@ function objUpd(ev){const o=G&&G.obj;if(!o||o.st)return;let r=0;
   switch(o.id){
     case'combo':if(G.maxCombo>=o.n)r=1;break;
     case'combos':if(G.c3>=o.n)r=1;break;
-    case'golds':if(G.goldT>=2*o.n)r=1;else if(G.matched>=o.m)r=-1;break;
+    case'hot':if((G.hot||0)>=o.n)r=1;break;
+    case'golds':if((G.goldC||0)>=2*o.n)r=1;else if(G.goldT-(G.goldC||0)>2*((G.goldN||o.n)-o.n))r=-1;break;
     case'flowers':if(G.fsT>=2*o.n)r=1;else if(G.matched>=o.m)r=-1;break;
     case'pace':if(ev==='tick'&&G.matched&&G.el-G.lastM>o.n*1000)r=-1;else if(ev==='win')r=1;break;
     case'keys':if(G.keysLeft<=0)r=1;else if(G.matched>=o.n)r=-1;break;
@@ -1679,8 +1692,8 @@ const WORDS={3:'Nice!',5:'Great!',7:'Amazing!',10:'Incredible!',13:'Legendary!',
 function setCombo(c){if(G){clearTimeout(G.cto);if(c>=1)G.cto=setTimeout(comboEnd,COMBO_MS);if(c<1)comboGlow(0)}const el=$('#gCombo'),bar=$('#gCbar');el.textContent=c>=2?`Combo x${c}`:'';fitInfo();if(c>=2)bump(el);bar.style.transition='none';bar.style.width=c>=1?'100%':'0';void bar.offsetWidth;if(c>=1){bar.style.transition=`width ${COMBO_MS}ms linear`;bar.style.width='0'}}
 function match(a,b){
   clearHint();const now=performance.now();
-  G.combo=(now-G.last<COMBO_MS)?G.combo+1:1;G.last=now;G.maxCombo=Math.max(G.maxCombo,G.combo);if(G.combo===3)G.c3++;
-  for(const t of[a,b]){if(t.gold)G.goldT++;if(/^[FS]/.test(t.f))G.fsT++}
+  G.combo=(now-G.last<COMBO_MS)?G.combo+1:1;G.last=now;G.maxCombo=Math.max(G.maxCombo,G.combo);if(G.combo===3)G.c3++;if(G.combo>=3)G.hot=(G.hot||0)+1;
+  for(const t of[a,b]){if(t.gold){G.goldT++;if(G.combo>=2)G.goldC=(G.goldC||0)+1}if(/^[FS]/.test(t.f))G.fsT++}
   const pts=10*G.combo;G.score+=pts;G.matched++;G.lastM=G.el;
   a.alive=b.alive=false;G.sel=null;
   const[ax0,ay0]=center(a.el),[bx0,by0]=center(b.el);const ax=(ax0+bx0)/2,ay=(ay0+by0)/2,bx=ax,by=ay;
@@ -1784,7 +1797,9 @@ const chestLbl=o=>o.t==='c'?`${o.n}<br>coins`:o.t==='h'?`+1<br>hint`:`+1<br>shuf
 async function win(){
   G.done=true;clearInterval(G.timer);musStop();objUpd('win');const bonus=G.obj&&G.obj.st>0,replay=G.replay;
   const secs=Math.round(G.el/1000),np=G.tiles.length/2,daily=G.daily,tt=G.tt,rem=tt?G.limit-G.el:0;
-  const stars=tt?(G.el<=G.limit*.5?3:G.el<=G.limit*.75?2:1):(secs<=np*4?3:secs<=np*8?2:1);
+  // flowers come from speed: 3 within about 4s a pair (or half the time trial clock), 2 within double that
+  const t3=tt?G.limit*.5:np*4000,t2=tt?G.limit*.75:np*8000;
+  const stars=tt?(G.el<=t3?3:G.el<=t2?2:1):(secs*1000<=t3?3:secs*1000<=t2?2:1);
   const ws=(daily||tt||replay)?S.winStreak:S.winStreak+1,mult=tt||replay?1:1+Math.min(Math.max(ws-1,0),5)*.1;
   const tb=tt?Math.ceil(rem/1000):0;
   const tw=G.twists.includes('hidden')||G.twists.includes('locks')||G.twists.includes('nodim');if(G.classic){S.classics=S.classics||{};S.classics[G.classic]=1}
@@ -1797,10 +1812,17 @@ async function win(){
   const xpG=Math.round((40+np+stars*15+(bonus?25:0))*(G.boss?1.5:1)*(daily?1.5:1)*(tt?.6:1)*(replay?.3:1));const ups=addXP(xpG);save();
   sfxWin();flashScreen();confetti();if(FXL())lanterns(14);buzz([30,50,30,50,60]);
   const ch=[chestRoll(),chestRoll(),chestRoll()];
-  const lines=[['Clear',base],[`${stars} star${stars>1?'s':''}`,sc],[`Best combo x${G.maxCombo}`,cc]];if(tt)lines.push([`Time left ${fmt(rem)}`,tb]);
+  const lines=[['Clear',base],[`${stars} flower${stars>1?'s':''}`,sc],[`Best combo x${G.maxCombo}`,cc]];if(tt)lines.push([`Time left ${fmt(rem)}`,tb]);
   const html=`<h2>${daily?'Daily puzzle done!':tt?(rem<5000?'Photo finish!':`Time trial ${lvl} clear!`):`Level ${lvl} clear!`}</h2>`+(tt?`<p class="sub" style="margin:4px 0 0">${stars===3?'Lightning fast!':stars===2?'Quick work!':'Just made it!'}</p>`:'')+`
   <div class="stars">${[0,1,2].map(i=>`<svg data-i="${i}" viewBox="0 0 64 64"><use href="#nostar"/></svg>`).join('')}</div>
   <p class="sub">Score <b id="wScore">0</b> · ${tt?`${fmt(G.el)} of ${fmt(G.limit)}`:Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')}</p>
+  ${(()=>{const el=tt?G.el:secs*1000,mx=Math.max(t2*1.2,el*1.06),pc=v=>Math.min(100,v/mx*100),F=n=>`<span class="ff">${'<svg viewBox="0 0 64 64"><use href="#star"/></svg>'.repeat(n)}</span>`;
+    const row=(n,ok,txt,miss)=>`<div class="fr ${ok?'ok':'no'}">${F(n)}<span>${txt}</span><b>${ok?'✓':miss}</b></div>`;
+    const need=stars===3?'':`Finish ${fmt(Math.max(1000,el-(stars===2?t3:t2)))} faster for ${stars+1} flowers`;
+    return`<div class="fbk"><div class="fhd">How your flowers were earned</div>
+    <div class="fbar"><i class="z3" style="width:${pc(t3)}%"></i><i class="z2" style="left:${pc(t3)}%;width:${pc(t2)-pc(t3)}%"></i><em style="left:${pc(el)}%"><small>You</small></em></div>
+    ${row(3,stars===3,`${tt?'Use':'Finish in'} ${fmt(t3)} or less`,`${fmt(el-t3)} over`)}${row(2,stars>=2,`${tt?'Use':'Finish in'} ${fmt(t2)} or less`,`${fmt(el-t2)} over`)}${row(1,true,'Clear the board','')}
+    <p class="fnote">${need?need+'. ':'Top speed! '}Flowers come from your time; your score comes from matches and combos.</p></div>`})()}
   <div class="lines">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws} · x${mult.toFixed(1)}</span><span>bonus</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}${G.boss?'<div><span>Boss level</span><span>x2</span></div>':''}${tw?'<div><span>Twist bonus</span><span>x1.25</span></div>':''}${replay?'<div><span>Replay</span><span>x0.5</span></div>':''}${bonus?'<div><span>Bonus objective</span><span>+15</span></div>':''}<div class="tot"><span>Coins</span><span>+${tot}</span></div></div>
   <div class="xpl"><span>Player level <b id="wPl">${oldPl}</b></span><span>+${xpG} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div>
   <h3>${bonus?'Bonus objective done: pick 2 chests!':'Pick a lucky chest!'}</h3>
@@ -1850,7 +1872,7 @@ const chInfo=c=>{const t=CHT[(c-1)%10],cy=Math.floor((c-1)/10)+1;return{name:t[0
 const chStars=c=>{let n=0;for(let l=(c-1)*10+1;l<=c*10;l++)n+=S.stars[l]||0;return n};
 const chPrize=c=>80+c*25,chStarPrize=c=>120+c*15;
 function chClaim(c,el){S.chDone=S.chDone||{};if(S.chDone[c])return;S.chDone[c]=1;S.hints+=2;S.shuffles++;save();const[x,y]=el?center(el):[innerWidth/2,innerHeight/2];addCoins(chPrize(c),x,y);burst(x,y,['#f6c945','#fff','#ff8ad8'],50,9);sfx.chest();buzz([60,40,90]);checkAch()}
-function chStarClaim(c,el){S.chStar=S.chStar||{};if(S.chStar[c]||chStars(c)<30)return;S.chStar[c]=1;save();const[x,y]=center(el);addCoins(chStarPrize(c),x,y);confetti(120);bigWord('All 30 stars!');sfx.win();buzz([60,40,60,40,120]);checkAch()}
+function chStarClaim(c,el){S.chStar=S.chStar||{};if(S.chStar[c]||chStars(c)<30)return;S.chStar[c]=1;save();const[x,y]=center(el);addCoins(chStarPrize(c),x,y);confetti(120);bigWord('All 30 flowers!');sfx.win();buzz([60,40,60,40,120]);checkAch()}
 async function chapterDone(c){if(S.chDone&&S.chDone[c])return;const i=chInfo(c),n=chInfo(c+1);
   await modal(`<div class="chapb">${i.em}</div><h2>Chapter ${c} complete!</h2><p class="sub">${i.name}</p><div class="lines"><div><span>Coins</span><span>+${chPrize(c)}</span></div><div><span>Hints</span><span>+2</span></div><div><span>Shuffle</span><span>+1</span></div></div><p class="sub">Up next: ${n.em} Chapter ${c+1} · ${n.name}</p><button class="btn gold wide" id="cc">Collect</button>`,
     (card,close)=>{confetti(160);sfx.win();buzz([60,40,60,40,120]);card.querySelector('#cc').onclick=()=>{chClaim(c,card.querySelector('#cc'));close()}})}
@@ -1862,9 +1884,9 @@ function renderMap(){
   for(let c=1;c<=last;c++){const i=chInfo(c),st=chStars(c),done=cur>c*10,lock=c>curC,dn=S.chDone&&S.chDone[c],sd=S.chStar&&S.chStar[c];
     h+=`<div class="chap ${lock?'lockd':''}" style="--cc:${i.col}" id="ch${c}"><div class="ch1"><span class="em">${i.em}</span><div><small>Chapter ${c} · levels ${(c-1)*10+1}-${c*10}</small><h3>${i.name}</h3></div></div>
       <div class="cbar2"><div style="width:${st/30*100}%"></div></div>
-      <div class="pz"><span class="cst"><svg><use href="#star"/></svg> ${st}/30 stars</span><span>${lock?`Unlocks at level ${(c-1)*10+1}`:''}</span></div>
+      <div class="pz"><span class="cst"><svg><use href="#star"/></svg> ${st}/30 flowers</span><span>${lock?`Unlocks at level ${(c-1)*10+1}`:''}</span></div>
       <div class="pz"><span>Clear prize: ${chPrize(c)} coins, 2 hints, 1 shuffle</span>${dn?'<span>✓</span>':done?`<button class="btn gold" data-cc="${c}">Claim</button>`:''}</div>
-      <div class="pz"><span>30-star prize: ${chStarPrize(c)} coins</span>${sd?'<span>✓</span>':st>=30?`<button class="btn gold" data-cs="${c}">Claim</button>`:''}</div></div>`;
+      <div class="pz"><span>30-flower prize: ${chStarPrize(c)} coins</span>${sd?'<span>✓</span>':st>=30?`<button class="btn gold" data-cs="${c}">Claim</button>`:''}</div></div>`;
     const pts=[];for(let k=0;k<10;k++){const x=W/2+12+Math.sin(k*.95+c)*W*.3,y=46+k*ROWH;pts.push([x,y])}
     h+=`<div class="path" style="height:${10*ROWH+20}px"><svg class="ln"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="rgba(255,246,224,.35)" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/></svg>`;
     for(let k=0;k<10;k++){const L=(c-1)*10+k+1,sp=levelSpec(L),s=S.stars[L]||0,cls=L<cur?'':L===cur?'cur':'lk',ic=nodeIcon(sp);
@@ -1877,7 +1899,7 @@ function renderMap(){
     if(L===cur){startGame('classic');return}
     if(L>cur){toast(`<div><b>Not yet</b><small>Clear level ${cur} to keep going</small></div>`);sfx.bad();return}
     const sp=levelSpec(L),s=S.stars[L]||0;
-    modal(`<h2>Level ${L}</h2><p class="sub">${sp.name} · ${sp.n} tiles</p><div class="stars">${[0,1,2].map(i=>`<svg class="${i<s?'on':''}"><use href="#${i<s?'star':'nostar'}"/></svg>`).join('')}</div>${objBox(objFor(L),S.objDone&&S.objDone[L],S.objDone&&S.objDone[L]?'Completed. Do it again on a replay for an extra chest':'Not completed yet. Replay to try it')}<p class="sub">Replay to improve your stars. Replays pay half coins.</p><div class="mrow"><button class="btn ghost" data-close="0">Close</button><button class="btn gold" id="rp">Replay</button></div>`,
+    modal(`<h2>Level ${L}</h2><p class="sub">${sp.name} · ${sp.n} tiles</p><div class="stars">${[0,1,2].map(i=>`<svg class="${i<s?'on':''}"><use href="#${i<s?'star':'nostar'}"/></svg>`).join('')}</div>${objBox(objFor(L),S.objDone&&S.objDone[L],S.objDone&&S.objDone[L]?'Completed. Do it again on a replay for an extra chest':'Not completed yet. Replay to try it')}<p class="sub">Replay to improve your flowers. Replays pay half coins.</p><div class="mrow"><button class="btn ghost" data-close="0">Close</button><button class="btn gold" id="rp">Replay</button></div>`,
       (card,close)=>{card.querySelector('#rp').onclick=()=>{close();startGame('classic',L)};if(!FXL())return;
         card.querySelectorAll('.stars svg').forEach((s,i)=>s.animate([{transform:'scale(0) rotate(-60deg)'},{transform:'scale(1.3)',offset:.7},{transform:'none'}],{duration:420,delay:150+i*130,fill:'backwards'}));
         card.querySelectorAll('.stars svg.on').forEach((s,i)=>setTimeout(()=>{tone(mf(matchNotes(1)[0]+12+i*4),.22,'sine',.06);clack(1+i*.1,.4)},300+i*130));
@@ -1902,7 +1924,7 @@ function renderHome(){
   const ts=levelSpec(S.tt.level);$('#ttSub').textContent=`Level ${S.tt.level} · ${ts.n} tiles · ${fmt(ttLimit(S.tt.level,ts.n))} limit`;
   const sp=levelSpec(S.level),tw=[sp.hidden&&'hidden tiles',sp.locks&&'locks',sp.nodim&&'no highlights'].filter(Boolean);$('#playSub').textContent=`Level ${S.level} · ${sp.name} · ${sp.n} tiles`+(tw.length?` · ${tw.join(' + ')}`:'');
   $('#dailyDot').classList.toggle('hidden',S.dailyDone===dayStr());$('#mapDot').classList.toggle('hidden',!mapClaimable());
-  const st=Object.values(S.stars).reduce((a,b)=>a+b,0);$('#sStars').textContent=`${st} stars`;$('#sWins').textContent=`${S.wins} wins`;$('#sCombo').textContent=`Best combo x${S.bestCombo}`;
+  const st=Object.values(S.stars).reduce((a,b)=>a+b,0);$('#sStars').textContent=`${st} flowers`;$('#sWins').textContent=`${S.wins} wins`;$('#sCombo').textContent=`Best combo x${S.bestCombo}`;
   document.querySelectorAll('.tg[data-k]').forEach(b=>b.classList.toggle('on',!!S[b.dataset.k]));
 }
 function buildFan(){const fs=['rR','d5','F1','b1','rG'];$('#fan').innerHTML=fs.map((f,i)=>`<div class="tile" style="left:${25+i*38}px;transform:rotate(${(i-2)*9}deg) translateY(${Math.abs(i-2)*8}px);animation-delay:${i*.25}s;z-index:${i===2?9:5-Math.abs(i-2)}">${face(f)}</div>`).join('')}
@@ -1955,11 +1977,11 @@ function trophies(){
   modal(`<h2>Trophies</h2><p class="sub">${n} of ${ACH.length} unlocked</p><div class="list">${ACH.map(([id,nm,d,r])=>`<div class="it ${S.ach[id]?'done':'lock'}"><svg class="ico" style="width:32px;height:32px;${S.ach[id]?'':'filter:grayscale(1)'}"><use href="#trophy"/></svg><div class="nm">${nm}<small>${d}</small></div><span class="pill">${COINI}${r}</span></div>`).join('')}</div><button class="btn ghost wide" style="margin-top:16px" data-close="1">Close</button>`);
 }
 function showHelp(){
-  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 stars, then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins, and classic layouts like the Turtle and Angel appear along the way. Later levels add twists: hidden tiles, locks with keys and, from level 71, no highlighting of blocked tiles.</div><div>Each level has an optional <b style="color:var(--gold)">bonus objective</b>: complete it to pick two chests. Open the <b>Map</b> to see your journey, replay levels for more stars and claim chapter prizes.</div><div>Pinch the board to zoom in and drag to look around. Tap <b>Fit board</b> or double-tap empty space to see it all again.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
+  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 flowers, then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins, and classic layouts like the Turtle and Angel appear along the way. Later levels add twists: hidden tiles, locks with keys and, from level 71, no highlighting of blocked tiles.</div><div>Each level has an optional <b style="color:var(--gold)">bonus objective</b>: complete it to pick two chests. Open the <b>Map</b> to see your journey, replay levels for more flowers and claim chapter prizes.</div><div>Pinch the board to zoom in and drag to look around. Tap <b>Fit board</b> or double-tap empty space to see it all again.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
 }
 
 function resetProgress(){
-  modal(`<h2>Reset progress?</h2><p class="sub">This erases your level, coins, stars, trophies, time trial records and everything you've bought, and starts you again from level 1. It can't be undone.</p><div style="display:grid;gap:10px"><button class="btn wide" id="rsY">Reset everything</button><button class="btn ghost wide" data-close="1">Keep my progress</button></div>`,(c,close)=>{
+  modal(`<h2>Reset progress?</h2><p class="sub">This erases your level, coins, flowers, trophies, time trial records and everything you've bought, and starts you again from level 1. It can't be undone.</p><div style="display:grid;gap:10px"><button class="btn wide" id="rsY">Reset everything</button><button class="btn ghost wide" data-close="1">Keep my progress</button></div>`,(c,close)=>{
     const y=c.querySelector('#rsY');let armed=false;
     y.onclick=()=>{if(!armed){armed=true;y.textContent='Tap again to erase everything';buzz(30);return}
       window.__resetting=true;try{localStorage.removeItem(KEY)}catch(e){}location.reload()}});
@@ -2051,7 +2073,7 @@ function friends(){ac();
       try{await lbPush();rows=await Promise.race([lbFetch(),tm])}catch(e){box.innerHTML=`<h2>Friends</h2><p class="sub">Couldn't reach the leaderboard. Check your connection and try again.</p><button class="btn gold wide" id="lbR">Try again</button><button class="btn ghost wide" style="margin-top:10px" id="lbX">Close</button>`;box.querySelector('#lbR').onclick=list;box.querySelector('#lbX').onclick=close;return}
       const me=LBS&&LBS.uid,mi=rows.findIndex(r=>r.id===me);
       box.innerHTML=`<h2>Friends</h2><p class="sub">${rows.length} player${rows.length===1?'':'s'}${mi>=0?` · you're <b>#${mi+1}</b>`:''}</p>
-        <div class="lbh"><span>#</span><span>Name</span><span>Level</span><span>Player</span><span>Stars</span></div>
+        <div class="lbh"><span>#</span><span>Name</span><span>Level</span><span>Player</span><span>Flowers</span></div>
         <div class="lbl">${rows.map((r,i)=>`<div class="lbr ${r.id===me?'me':''} ${i<3?'top'+(i+1):''}"><span class="rk">${i+1}</span><span class="nm"></span><span>${r.level|0}</span><span>${r.pl|0}</span><span>${r.stars|0}</span></div>`).join('')||'<p class="sub">No one here yet.</p>'}</div>
         <div class="mrow" style="margin-top:14px"><button class="btn ghost" id="lbN">Change name</button><button class="btn gold" id="lbX">Done</button></div>`;
       box.querySelectorAll('.lbr .nm').forEach((el,i)=>{el.textContent=rows[i].name;const r=document.createElement('small');r.textContent=rankOf(rows[i].pl|0);el.appendChild(r)});
