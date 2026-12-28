@@ -1768,10 +1768,11 @@ function hint(){
   if(!G||G.done)return;
   if(S.hints<=0){outOf('h');return}
   const all=allPairs();if(!all.length){doShuffle(true);return}
-  // hinting again before playing shows the next pair for free, until every pair has been shown
+  // hinting again before playing shows a different pair (each hint costs one), until every pair has been shown
   const sig=alive().filter(t=>isFree(t)&&!t.lock&&!t.hid).map(t=>G.tiles.indexOf(t)+t.f).join();
   let p;if(G.hs&&G.hs.sig===sig){p=all[G.hs.i];if(!p){toast(`<div><b>No other pairs</b><small>That's every match you can make right now</small></div>`);sfx.bad();return}G.hs.i++}
-  else{p=all[0];G.hs={sig,i:1};S.hints--;G.helped=true;save();objUpd('help')}
+  else{p=all[0];G.hs={sig,i:1}}
+  S.hints--;G.helped=true;save();objUpd('help');
   clearHint();panTo(p);tone(1047,.2,'sine',.12);updHud();setTimeout(()=>hintSpark(p,()=>{if(p.every(t=>t.alive))p.forEach(t=>t.el.classList.add('hint'))}),Z.z>1.03?380:0);
 }
 function doShuffle(free){
@@ -1985,7 +1986,7 @@ function trophies(){
   modal(`<h2>Trophies</h2><p class="sub">${n} of ${ACH.length} unlocked</p><div class="list">${ACH.map(([id,nm,d,r])=>`<div class="it ${S.ach[id]?'done':'lock'}"><svg class="ico" style="width:32px;height:32px;${S.ach[id]?'':'filter:grayscale(1)'}"><use href="#trophy"/></svg><div class="nm">${nm}<small>${d}</small></div><span class="pill">${COINI}${r}</span></div>`).join('')}</div><button class="btn ghost wide" style="margin-top:16px" data-close="1">Close</button>`);
 }
 function showHelp(){
-  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Stuck? <b style="color:var(--gold)">Hint</b> shows a pair you can match. Tap it again before playing to see a different pair for free.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 flowers (levels with twists give you extra time), then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins, and classic layouts like the Turtle and Angel appear along the way. Later levels add twists: hidden tiles, locks with keys and, from level 71, no highlighting of blocked tiles.</div><div>Each level has an optional <b style="color:var(--gold)">bonus objective</b>: complete it to pick two chests. Open the <b>Map</b> to see your journey, replay levels for more flowers and claim chapter prizes.</div><div>Pinch the board to zoom in and drag to look around. Tap <b>Fit board</b> or double-tap empty space to see it all again.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
+  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Stuck? <b style="color:var(--gold)">Hint</b> shows a pair you can match. Tap it again before playing to see a different pair (each hint uses one).</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 flowers (levels with twists give you extra time), then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins, and classic layouts like the Turtle and Angel appear along the way. Later levels add twists: hidden tiles, locks with keys and, from level 71, no highlighting of blocked tiles.</div><div>Each level has an optional <b style="color:var(--gold)">bonus objective</b>: complete it to pick two chests. Open the <b>Map</b> to see your journey, replay levels for more flowers and claim chapter prizes.</div><div>Pinch the board to zoom in and drag to look around. Tap <b>Fit board</b> or double-tap empty space to see it all again.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
 }
 
 function resetProgress(){
