@@ -1566,7 +1566,7 @@ function makeObj(L,seed,spec,np,ng,nl,fs){if(L<3)return null;const r=rng(hashStr
   const c=['combo','hot','speed','pure','pace'];if(ng>=1)c.push('golds');if(nl)c.push('keys');
   const id=c[Math.floor(r()*c.length)],k=Math.min(1,L/120);
   const n={combo:Math.max(4,Math.min(10,4+Math.floor(L/15),Math.floor(np/4))),hot:Math.max(4,Math.round(np*(.2+.15*k))),
-    speed:Math.round(np*(5.5-1*k))+10,pace:Math.max(8,12-Math.floor(L/30)),golds:ng<=2?ng:ng-1,keys:Math.ceil(np*(.5-.1*k))}[id]||0;
+    speed:Math.round(np*(5.5-1*k+[spec&&spec.hidden,nl,spec&&spec.nodim].filter(Boolean).length))+10,pace:Math.max(8,12-Math.floor(L/30)),golds:ng<=2?ng:ng-1,keys:Math.ceil(np*(.5-.1*k))}[id]||0;
   const m=0;
   return{id,n,m,st:0}}
 function objRender(){const el=$('#gObj'),o=G&&G.obj;el.classList.toggle('hidden',!o);if(!o)return;
@@ -1677,6 +1677,10 @@ function refreshFree(){const a=alive();let rv=0,hop=0;for(const t of a){const f=
 function updHud(){scoreTo(G.score);fitInfo();updCoins();for(const[id,v]of[['#hintN',S.hints],['#shufN',S.shuffles]]){const e=$(id);if(e.textContent!==''+v){if(e.textContent!==''&&FXL())bump(e);e.textContent=v}}
   const pr=G.matched*2/G.tiles.length,q=Math.floor(pr*4);$('#gProg').style.width=(pr*100)+'%';if(G.q!=null&&q>G.q&&q<4){const pe=$('#gProg').parentNode;pe.classList.remove('flash');void pe.offsetWidth;pe.classList.add('flash');const[n1,n2]=matchNotes(q*2+1);tone(mf(n1+12),.3,'sine',.05,.25);tone(mf(n2+12),.35,'sine',.04,.32)}G.q=q}
 function findPair(){const m={};for(const t of alive())if(isFree(t)&&!t.lock&&!t.hid){const k=key(t.f);if(m[k])return[m[k],t];m[k]=t}return null}
+// 3-flower time: 4s a pair, plus 1s a pair for each twist (hidden tiles, locks, no highlights)
+const flowerT=(np,tw=[])=>np*1000*(4+['hidden','locks','nodim'].filter(x=>tw.includes(x)).length);
+function allPairs(){const m={},out=[];for(const t of alive())if(isFree(t)&&!t.lock&&!t.hid){const k=key(t.f);(m[k]=m[k]||[]).push(t)}
+  for(const g of Object.values(m))for(let i=0;i+1<g.length;i+=2)out.push([g[i],g[i+1]]);return out}
 function clearHint(){G.tiles.forEach(t=>t.el.classList.remove('hint'))}
 function tap(t){
   if(!G||G.done||!t.alive||mOpen)return;ac();
@@ -1763,8 +1767,12 @@ function undo(){
 function hint(){
   if(!G||G.done)return;
   if(S.hints<=0){outOf('h');return}
-  const p=findPair();if(!p){doShuffle(true);return}
-  S.hints--;G.helped=true;save();objUpd('help');clearHint();panTo(p);tone(1047,.2,'sine',.12);updHud();setTimeout(()=>hintSpark(p,()=>{if(p.every(t=>t.alive))p.forEach(t=>t.el.classList.add('hint'))}),Z.z>1.03?380:0);
+  const all=allPairs();if(!all.length){doShuffle(true);return}
+  // hinting again before playing shows the next pair for free, until every pair has been shown
+  const sig=alive().filter(t=>isFree(t)&&!t.lock&&!t.hid).map(t=>G.tiles.indexOf(t)+t.f).join();
+  let p;if(G.hs&&G.hs.sig===sig){p=all[G.hs.i];if(!p){toast(`<div><b>No other pairs</b><small>That's every match you can make right now</small></div>`);sfx.bad();return}G.hs.i++}
+  else{p=all[0];G.hs={sig,i:1};S.hints--;G.helped=true;save();objUpd('help')}
+  clearHint();panTo(p);tone(1047,.2,'sine',.12);updHud();setTimeout(()=>hintSpark(p,()=>{if(p.every(t=>t.alive))p.forEach(t=>t.el.classList.add('hint'))}),Z.z>1.03?380:0);
 }
 function doShuffle(free){
   if(!G||G.done)return;
@@ -1798,7 +1806,7 @@ async function win(){
   G.done=true;clearInterval(G.timer);musStop();objUpd('win');const bonus=G.obj&&G.obj.st>0,replay=G.replay;
   const secs=Math.round(G.el/1000),np=G.tiles.length/2,daily=G.daily,tt=G.tt,rem=tt?G.limit-G.el:0;
   // flowers come from speed: 3 within about 4s a pair (or half the time trial clock), 2 within double that
-  const t3=tt?G.limit*.5:np*4000,t2=tt?G.limit*.75:np*8000;
+  const t3=tt?G.limit*.5:flowerT(np,G.twists),t2=tt?G.limit*.75:2*t3;
   const stars=tt?(G.el<=t3?3:G.el<=t2?2:1):(secs*1000<=t3?3:secs*1000<=t2?2:1);
   const ws=(daily||tt||replay)?S.winStreak:S.winStreak+1,mult=tt||replay?1:1+Math.min(Math.max(ws-1,0),5)*.1;
   const tb=tt?Math.ceil(rem/1000):0;
@@ -1977,7 +1985,7 @@ function trophies(){
   modal(`<h2>Trophies</h2><p class="sub">${n} of ${ACH.length} unlocked</p><div class="list">${ACH.map(([id,nm,d,r])=>`<div class="it ${S.ach[id]?'done':'lock'}"><svg class="ico" style="width:32px;height:32px;${S.ach[id]?'':'filter:grayscale(1)'}"><use href="#trophy"/></svg><div class="nm">${nm}<small>${d}</small></div><span class="pill">${COINI}${r}</span></div>`).join('')}</div><button class="btn ghost wide" style="margin-top:16px" data-close="1">Close</button>`);
 }
 function showHelp(){
-  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 flowers, then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins, and classic layouts like the Turtle and Angel appear along the way. Later levels add twists: hidden tiles, locks with keys and, from level 71, no highlighting of blocked tiles.</div><div>Each level has an optional <b style="color:var(--gold)">bonus objective</b>: complete it to pick two chests. Open the <b>Map</b> to see your journey, replay levels for more flowers and claim chapter prizes.</div><div>Pinch the board to zoom in and drag to look around. Tap <b>Fit board</b> or double-tap empty space to see it all again.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
+  modal(`<h2>How to play</h2><div class="help"><div>Tap two matching tiles to clear them. A tile can only be picked if nothing sits on top of it and its left or right side is open.</div><div>Any flower matches any flower, and any season matches any season.</div><div>Stuck? <b style="color:var(--gold)">Hint</b> shows a pair you can match. Tap it again before playing to see a different pair for free.</div><div>Match quickly to build a <b style="color:var(--gold)">combo</b>: every match inside the gold bar multiplies your score.</div><div>Golden tiles pay bonus coins. Clear the board fast for 3 flowers (levels with twists give you extra time), then pick a lucky chest.</div><div>Boards grow bigger and trickier as you climb. Every 10th level is a <b style="color:var(--gold)">boss level</b> worth double coins, and classic layouts like the Turtle and Angel appear along the way. Later levels add twists: hidden tiles, locks with keys and, from level 71, no highlighting of blocked tiles.</div><div>Each level has an optional <b style="color:var(--gold)">bonus objective</b>: complete it to pick two chests. Open the <b>Map</b> to see your journey, replay levels for more flowers and claim chapter prizes.</div><div>Pinch the board to zoom in and drag to look around. Tap <b>Fit board</b> or double-tap empty space to see it all again.</div></div><button class="btn gold wide" data-close="1">Let's play</button>`);
 }
 
 function resetProgress(){
