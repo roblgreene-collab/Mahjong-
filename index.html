@@ -1382,7 +1382,7 @@ function paint(t){t.el.innerHTML=t.hid?BACK:face(t.f)+(t.lock?LOCKB:'')+(t.key?K
 const ttLimit=(lvl,n)=>{const np=n/2;return Math.round(np*Math.max(3.6,5.4-(lvl-1)*.06)+15)*1000};
 function startGame(mode,lvl){hidePause();menuStop();
   if(mode===true)mode='daily';if(!mode)mode='classic';
-  const daily=mode==='daily',tt=mode==='tt',L=daily?Math.max(8,Math.min(40,S.level+3)):tt?S.tt.level:Math.min(S.level,lvl||S.level);
+  const daily=mode==='daily',tt=mode==='tt',L=daily?Math.max(8,Math.min(40,S.level+3)):tt?Math.min(S.tt.level,lvl||S.tt.level):Math.min(S.level,lvl||S.level);
   let spec,r=Math.random;
   if(daily){r=rng(hashStr('jg'+dayStr()));spec=levelSpec(L,'d'+dayStr())}else spec=levelSpec(L);
   const pos=spec.pos.map(p=>({...p})),np=pos.length/2;
@@ -1392,7 +1392,7 @@ function startGame(mode,lvl){hidePause();menuStop();
   const hasPid=dealt.every(d=>d.pid>=0);const nLock=hasPid&&!tt?spec.locks:0;let keyPid=-1;
   if(nLock)keyPid=Math.floor(Math.random()*Math.max(1,Math.floor(np*.2)));
   const goldP=new Set();const gN=Math.min(np-2,spec.goldN||(np>30?2:1));while(goldP.size<gN){const q=Math.floor(Math.random()*np);if(q!==keyPid)goldP.add(q)}
-  G={on:true,daily,tt,mode,lvl:L,replay:!daily&&!tt&&L<S.level,c3:0,goldT:0,fsT:0,undid:false,free:spec.free,boss:!!spec.boss,classic:spec.lay.classic||null,stuck:dealt.stuck||0,el:0,lastT:performance.now(),limit:tt?ttLimit(S.tt.level,pos.length):0,extended:false,lastSec:-1,name:spec.lay.name,tiles:pos.map((p,i)=>({...p,id:i,f:dealt[i].f,pid:dealt[i].pid,gold:goldP.has(dealt[i].pid),key:nLock>0&&dealt[i].pid===keyPid,alive:true})),keysLeft:nLock?2:0,twists:twistTags(spec).filter(k=>k!=='locks'||nLock),sel:null,score:0,combo:0,maxCombo:0,last:0,hist:[],helped:false,paid:new Set(),t0:performance.now(),done:false,matched:0};
+  G={on:true,daily,tt,mode,lvl:L,replay:tt?L<S.tt.level:!daily&&L<S.level,c3:0,goldT:0,fsT:0,undid:false,free:spec.free,boss:!!spec.boss,classic:spec.lay.classic||null,stuck:dealt.stuck||0,el:0,lastT:performance.now(),limit:tt?ttLimit(L,pos.length):0,extended:false,lastSec:-1,name:spec.lay.name,tiles:pos.map((p,i)=>({...p,id:i,f:dealt[i].f,pid:dealt[i].pid,gold:goldP.has(dealt[i].pid),key:nLock>0&&dealt[i].pid===keyPid,alive:true})),keysLeft:nLock?2:0,twists:twistTags(spec).filter(k=>k!=='locks'||nLock),sel:null,score:0,combo:0,maxCombo:0,last:0,hist:[],helped:false,paid:new Set(),t0:performance.now(),done:false,matched:0};
   if(nLock){const later=shuf(G.tiles.filter(t=>t.pid>keyPid+Math.max(2,np*.15)&&!t.gold),Math.random);later.slice(0,nLock).forEach(t=>t.lock=true)}
   if(spec.hidden){const g=graph(pos),al1=new Uint8Array(G.tiles.length).fill(1),cand=G.tiles.filter(t=>!freeG(g,t.id,al1)&&!t.key&&!t.lock),n=Math.round(cand.length*spec.hidden);
     // mostly tiles you can see but can't pick yet (in the middle of a row), so the twist shows from the first move
@@ -1401,7 +1401,7 @@ function startGame(mode,lvl){hidePause();menuStop();
   board.innerHTML='';board.classList.remove('final');$('#shufBtn').classList.remove('pulse');shownScore=0;Z.z=1;Z.cx=Z.cy=null;
   for(const t of G.tiles){const e=document.createElement('div');e.className='tile'+(FXL()?' pre':'');e._t=t;t.el=e;paint(t);board.appendChild(e)}
   layoutBoard(G.tiles);
-  $('#gLvl').innerHTML=`<span class="gl1">${daily?'Daily puzzle':tt?`Time trial ${S.tt.level}`:`Level ${L}`}</span><span class="gl2">${spec.name}</span>`;
+  $('#gLvl').innerHTML=`<span class="gl1">${daily?'Daily puzzle':tt?`Time trial ${L}`:`Level ${L}`}</span><span class="gl2">${spec.name}</span>`;
   G.obj=tt?null:makeObj(L,daily?'d'+dayStr():''+L,spec,np,gN,nLock);objRender();
   $('#gTb').classList.toggle('hidden',!tt);$('#gTb').className='tbar'+(tt?'':' hidden');$('#gTime').classList.remove('crit');
   $('#home').classList.add('hidden');$('#map').classList.add('hidden');$('#game').classList.remove('hidden');fitHead();
@@ -1789,9 +1789,9 @@ async function win(){
   const tb=tt?Math.ceil(rem/1000):0;
   const tw=G.twists.includes('hidden')||G.twists.includes('locks')||G.twists.includes('nodim');if(G.classic){S.classics=S.classics||{};S.classics[G.classic]=1}
   const base=5+Math.floor(np/6),sc=stars*(tt?5:3),cc=G.maxCombo,tot=Math.round((base+sc+cc+tb)*mult*(daily?2:1)*(G.boss?2:1)*(tw?1.25:1)*(replay?.5:1))+(bonus?15:0);if(G.boss&&!replay)S.bosses=(S.bosses||0)+1;
-  const lvl=tt?S.tt.level:G.lvl;
+  const lvl=G.lvl;
   S.wins++;if(!daily&&!tt&&!replay)S.winStreak++;if(stars===3)S.three++;if(secs<60)S.fast=1;if(G.tiles.length>=60&&!G.helped)S.pure=1;
-  if(daily){S.dailyDone=dayStr();S.dailies++}else if(tt){S.tt.stars[lvl]=Math.max(S.tt.stars[lvl]||0,stars);S.tt.level++;if(rem<5000)S.ttPhoto=1}else{S.stars[lvl]=Math.max(S.stars[lvl]||0,stars);if(!replay)S.level++}
+  if(daily){S.dailyDone=dayStr();S.dailies++}else if(tt){S.tt.stars[lvl]=Math.max(S.tt.stars[lvl]||0,stars);if(lvl>=S.tt.level)S.tt.level=lvl+1;if(rem<5000)S.ttPhoto=1}else{S.stars[lvl]=Math.max(S.stars[lvl]||0,stars);if(!replay)S.level++}
   const oldPl=S.pl,oldPct=Math.min(100,S.xp/xpNeed(S.pl)*100);
   // XP comes from finishing levels, not raw score, so player levels (and the shop unlocks tied to them) arrive steadily
   const xpG=Math.round((40+np+stars*15+(bonus?25:0))*(G.boss?1.5:1)*(daily?1.5:1)*(tt?.6:1)*(replay?.3:1));const ups=addXP(xpG);save();
@@ -1805,7 +1805,7 @@ async function win(){
   <div class="xpl"><span>Player level <b id="wPl">${oldPl}</b></span><span>+${xpG} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div>
   <h3>${bonus?'Bonus objective done: pick 2 chests!':'Pick a lucky chest!'}</h3>
   <div class="chests">${ch.map((_,i)=>`<button class="chest wig" data-c="${i}"><svg viewBox="0 0 64 64"><use href="#chest"/></svg><span>?</span></button>`).join('')}</div>
-  <div class="mrow"><button class="btn ghost" id="wHome" disabled>Menu</button><button class="btn gold" id="wNext" disabled>${daily?'Play levels':tt?'Next time trial':replay?'Journey map':'Next level'}</button></div>`;
+  <button class="btn gold wide" id="wNext" disabled>${daily?'Play levels':tt?'Next time trial':replay?'Journey map':'Next level'}</button><div class="mrow" style="margin-top:10px">${daily?'':`<button class="btn ghost" id="wRetry" disabled><svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px;margin-right:5px"><path d="M4 12a8 8 0 1 0 2.4-5.7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M3 3v6h6" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Try again</button>`}<button class="btn ghost" id="wHome" disabled ${daily?'style="grid-column:1/-1"':''}>Menu</button></div>`;
   const res=await modal(html,(c,close)=>{
     c.querySelectorAll('.stars svg').forEach((s,i)=>{if(i<stars)setTimeout(()=>{s.innerHTML='<use href="#star"/>';s.classList.add('on');
       if(FXL()){s.classList.add('slam');tone(mf(74+i*5),.18,'sine',.05)}
@@ -1830,14 +1830,14 @@ async function win(){
       if(o.n>=150){bigWord(o.n>=500?'JACKPOT!':'Big win!');confetti(80)}
       if(o.t==='c')addCoins(o.n,x,y);else{o.t==='h'?S.hints++:S.shuffles++;save();floatText(x,y-40,o.t==='h'?'+1 hint':'+1 shuffle','big')}
       if(left)return;
-      setTimeout(()=>{c.querySelectorAll('.chest').forEach((x,j)=>{if(!x.classList.contains('got')){x.classList.add('miss');x.querySelector('svg').innerHTML='<use href="#chestO"/>';x.querySelector('span').innerHTML=chestLbl(ch[j])}});c.querySelector('#wNext').disabled=false;c.querySelector('#wHome').disabled=false},700)},wait);
+      setTimeout(()=>{c.querySelectorAll('.chest').forEach((x,j)=>{if(!x.classList.contains('got')){x.classList.add('miss');x.querySelector('svg').innerHTML='<use href="#chestO"/>';x.querySelector('span').innerHTML=chestLbl(ch[j])}});c.querySelector('#wNext').disabled=false;const wr=c.querySelector('#wRetry');if(wr)wr.disabled=false;c.querySelector('#wHome').disabled=false},700)},wait);
     });
-    c.querySelector('#wNext').onclick=()=>close('next');c.querySelector('#wHome').onclick=()=>close('home');
+    c.querySelector('#wNext').onclick=()=>close('next');const wr0=c.querySelector('#wRetry');if(wr0)wr0.onclick=()=>close('retry');c.querySelector('#wHome').onclick=()=>close('home');
   });
   if(ups)await levelUp(oldPl);
   if(!daily&&!tt&&!replay&&lvl%10===0)await chapterDone(lvl/10);
   checkAch();lbPush();
-  if(res==='next'&&replay)openMap();else if(res==='next'&&!daily)startGame(tt?'tt':'classic');else showHome();
+  if(res==='retry')startGame(tt?'tt':'classic',lvl);else if(res==='next'&&replay&&!tt)openMap();else if(res==='next'&&!daily)startGame(tt?'tt':'classic');else showHome();
 }
 function leaveGame(){if(G){clearInterval(G.timer);G.on=false}musStop();showHome()}
 function showHome(){hidePause();comboGlow(0);setTimeout(menuStart,350);setTimeout(homeCascade,0);if(G){clearInterval(G.timer);G.on=false}musStop();$('#game').classList.add('hidden');$('#map').classList.add('hidden');$('#home').classList.remove('hidden');renderHome();fitTitle()}
