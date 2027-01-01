@@ -195,9 +195,9 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .card h2{margin:0;font-size:34px;line-height:1.05;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35)}
 .card h3{margin:16px 0 8px;font-size:19px;color:var(--gold)}
 .sub{margin:4px 0 12px;opacity:.9}
-.stars{display:flex;justify-content:center;gap:6px;margin:10px 0 4px}
-.stars svg{width:62px;height:62px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
-.stars svg:nth-child(2){width:78px;height:78px;margin-top:-12px}
+.stars{display:flex;justify-content:center;gap:6px;margin:6px 0 0}
+.stars svg{width:54px;height:54px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.4))}
+.stars svg:nth-child(2){width:68px;height:68px;margin-top:-10px}
 .stars .on{animation:starIn .5s cubic-bezier(.2,1.8,.4,1) both}
 @keyframes starIn{from{transform:scale(0) rotate(-90deg)}}
 .lines{display:grid;gap:3px;margin:10px 0;padding:10px 14px;border-radius:14px;background:rgba(0,0,0,.25);text-align:left;font-weight:600}
@@ -235,6 +235,24 @@ h1{margin:0;font-size:clamp(40px,12vw,54px);line-height:1.02;text-wrap:balance;d
 .lbload{display:flex;justify-content:center;gap:8px;margin:18px 0}.lbload i{width:10px;height:10px;border-radius:50%;background:#ff8cc6;animation:lbd 1s ease-in-out infinite}.lbload i:nth-child(2){animation-delay:.15s}.lbload i:nth-child(3){animation-delay:.3s}
 @keyframes lbd{0%,100%{opacity:.3;translate:0 0}50%{opacity:1;translate:0 -6px}}
 .it.lock{opacity:.6}
+.fbk2{margin:2px 0 8px}.fbk2 .fbar{margin:18px 4px 4px}
+.fbk2 .fbar em small{font-size:11px}
+.fmk{position:relative;height:32px;margin:0 4px 2px}.fmk span{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;line-height:1}
+.fmk span::before{content:"";width:2px;height:5px;background:rgba(255,255,255,.5);margin-bottom:2px}
+.fmk i{display:flex;font-style:normal}.fmk svg{width:11px;height:11px;margin:0 -1px}.fmk b{font-size:11px;font-weight:800;opacity:.9;margin-top:1px}
+.fln{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:700;opacity:.9;text-align:left}.fln .fok{color:#7cf0b4}.fln span:last-child{text-align:right}
+.rws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;margin:6px 0}
+.rw{border-radius:14px;background:rgba(0,0,0,.25);padding:8px 10px;text-align:left;color:inherit;font:inherit;border:0}
+.rw.tot{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:800;font-size:18px;color:var(--gold);cursor:pointer}
+.rw.tot small{display:block;font-size:10px;font-weight:700;color:#fff;opacity:.6}
+.rw.tot span:last-child{display:inline-block;min-width:3ch;text-align:right}.rw.tot.roll span:last-child{animation:rollB .12s ease-out}
+.xpc2 .xpl{font-size:12px}.xpc2 .xpbig{height:10px;margin:5px 0 0}
+.wdet{margin:0 0 6px;font-size:14px}
+.chh{margin:8px 0 6px;font-size:15px}
+.wbtn{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px}.wbtn.d{grid-template-columns:auto minmax(0,1fr)}
+.wbtn .btn{padding-left:12px;padding-right:12px;white-space:normal;text-overflow:clip;line-height:1.1}#wRetry{display:flex;align-items:center;gap:5px}@media (max-width:380px){#wRetry span{display:none}}
+#mcard .chests{margin-bottom:10px}#mcard .chest{min-height:88px}#mcard .chest svg{width:56px;height:52px}
+@media (max-height:760px){.stars svg{width:46px;height:46px}.stars svg:nth-child(2){width:58px;height:58px;margin-top:-8px}#mcard .chest{min-height:76px}#mcard .chest svg{width:46px;height:42px}}
 .fbk{margin:8px 0 4px;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.25);text-align:left}
 .fhd{font:400 13px 'Mochiy Pop One',sans-serif;margin-bottom:8px}
 .fbar{position:relative;height:12px;border-radius:7px;background:rgba(255,255,255,.14);margin:16px 2px 10px}
@@ -1822,26 +1840,27 @@ async function win(){
   sfxWin();flashScreen();confetti();if(FXL())lanterns(14);buzz([30,50,30,50,60]);
   const ch=[chestRoll(),chestRoll(),chestRoll()];
   const lines=[['Clear',base],[`${stars} flower${stars>1?'s':''}`,sc],[`Best combo x${G.maxCombo}`,cc]];if(tt)lines.push([`Time left ${fmt(rem)}`,tb]);
-  const html=`<h2>${daily?'Daily puzzle done!':tt?(rem<5000?'Photo finish!':`Time trial ${lvl} clear!`):`Level ${lvl} clear!`}</h2>`+(tt?`<p class="sub" style="margin:4px 0 0">${stars===3?'Lightning fast!':stars===2?'Quick work!':'Just made it!'}</p>`:'')+`
+  const RETRY='<svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12a8 8 0 1 0 2.4-5.7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M3 3v6h6" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const el=tt?G.el:secs*1000,need=stars===3?(tt?(rem<5000?'Photo finish!':'Lightning fast!'):'Top speed!'):`${fmt(Math.max(1000,el-(stars===2?t3:t2)))} faster for ${stars+1} flowers`;
+  const mx=Math.max(t2*1.15,el*1.08),pc=v=>Math.min(100,v/mx*100),FL=n=>'<svg viewBox="0 0 64 64"><use href="#star"/></svg>'.repeat(n);
+  const html=`<h2>${daily?'Daily puzzle done!':tt?`Time trial ${lvl} clear!`:`Level ${lvl} clear!`}</h2>
   <div class="stars">${[0,1,2].map(i=>`<svg data-i="${i}" viewBox="0 0 64 64"><use href="#nostar"/></svg>`).join('')}</div>
-  <p class="sub">Score <b id="wScore">0</b> · ${tt?`${fmt(G.el)} of ${fmt(G.limit)}`:Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')}</p>
-  ${(()=>{const el=tt?G.el:secs*1000,mx=Math.max(t2*1.2,el*1.06),pc=v=>Math.min(100,v/mx*100),F=n=>`<span class="ff">${'<svg viewBox="0 0 64 64"><use href="#star"/></svg>'.repeat(n)}</span>`;
-    const row=(n,ok,txt,miss)=>`<div class="fr ${ok?'ok':'no'}">${F(n)}<span>${txt}</span><b>${ok?'✓':miss}</b></div>`;
-    const need=stars===3?'':`Finish ${fmt(Math.max(1000,el-(stars===2?t3:t2)))} faster for ${stars+1} flowers`;
-    return`<div class="fbk"><div class="fhd">How your flowers were earned</div>
-    <div class="fbar"><i class="z3" style="width:${pc(t3)}%"></i><i class="z2" style="left:${pc(t3)}%;width:${pc(t2)-pc(t3)}%"></i><em style="left:${pc(el)}%"><small>You</small></em></div>
-    ${row(3,stars===3,`${tt?'Use':'Finish in'} ${fmt(t3)} or less`,`${fmt(el-t3)} over`)}${row(2,stars>=2,`${tt?'Use':'Finish in'} ${fmt(t2)} or less`,`${fmt(el-t2)} over`)}${row(1,true,'Clear the board','')}
-    <p class="fnote">${need?need+'. ':'Top speed! '}Flowers come from your time; your score comes from matches and combos.</p></div>`})()}
-  <div class="lines">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws} · x${mult.toFixed(1)}</span><span>bonus</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}${G.boss?'<div><span>Boss level</span><span>x2</span></div>':''}${tw?'<div><span>Twist bonus</span><span>x1.25</span></div>':''}${replay?'<div><span>Replay</span><span>x0.5</span></div>':''}${bonus?'<div><span>Bonus objective</span><span>+15</span></div>':''}<div class="tot"><span>Coins</span><span>+${tot}</span></div></div>
-  <div class="xpl"><span>Player level <b id="wPl">${oldPl}</b></span><span>+${xpG} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div>
-  <h3>${bonus?'Bonus objective done: pick 2 chests!':'Pick a lucky chest!'}</h3>
+  <div class="fbk2" title="Flowers come from your time">
+    <div class="fbar"><i class="z3" style="width:${pc(t3)}%"></i><i class="z2" style="left:${pc(t3)}%;width:${pc(t2)-pc(t3)}%"></i><em style="left:${pc(el)}%"><small>${fmt(el)}</small></em></div>
+    <div class="fmk"><span style="left:${pc(t3)}%"><i>${FL(3)}</i><b>${fmt(t3)}</b></span><span style="left:${pc(t2)}%"><i>${FL(2)}</i><b>${fmt(t2)}</b></span></div>
+    <div class="fln"><span>Score <b id="wScore">0</b></span><span class="${stars===3?'fok':''}">${need}</span></div></div>
+  <div class="rws"><button class="rw tot" id="wCoinB" aria-expanded="false"><span>Coins <small>details ▾</small></span><span>+${tot}</span></button>
+    <div class="rw xpc2"><div class="xpl"><span>Level <b id="wPl">${oldPl}</b></span><span>+${xpG} XP</span></div><div class="xpbig"><div id="wXp" style="width:${oldPct}%"></div></div></div></div>
+  <div class="lines wdet hidden">${lines.map(([a,b])=>`<div><span>${a}</span><span>+${b}</span></div>`).join('')}${mult>1?`<div><span>Win streak ${ws}</span><span>x${mult.toFixed(1)}</span></div>`:''}${daily?'<div><span>Daily puzzle</span><span>x2</span></div>':''}${G.boss?'<div><span>Boss level</span><span>x2</span></div>':''}${tw?'<div><span>Twist bonus</span><span>x1.25</span></div>':''}${replay?'<div><span>Replay</span><span>x0.5</span></div>':''}${bonus?'<div><span>Bonus objective</span><span>+15</span></div>':''}</div>
+  <h3 class="chh">${bonus?'Objective done: pick 2 chests!':'Pick a lucky chest!'}</h3>
   <div class="chests">${ch.map((_,i)=>`<button class="chest wig" data-c="${i}"><svg viewBox="0 0 64 64"><use href="#chest"/></svg><span>?</span></button>`).join('')}</div>
-  <button class="btn gold wide" id="wNext" disabled>${daily?'Play levels':tt?'Next time trial':replay?'Journey map':'Next level'}</button><div class="mrow" style="margin-top:10px">${daily?'':`<button class="btn ghost" id="wRetry" disabled><svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px;margin-right:5px"><path d="M4 12a8 8 0 1 0 2.4-5.7" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M3 3v6h6" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Try again</button>`}<button class="btn ghost" id="wHome" disabled ${daily?'style="grid-column:1/-1"':''}>Menu</button></div>`;
+  <div class="wbtn${daily?' d':''}">${daily?'':`<button class="btn ghost" id="wRetry" disabled aria-label="Try again">${RETRY}<span>Retry</span></button>`}<button class="btn ghost" id="wHome" disabled>Menu</button><button class="btn gold" id="wNext" disabled>${daily?'Play levels':tt?'Next trial':replay?'Journey map':'Next level'}</button></div>`;
   const res=await modal(html,(c,close)=>{
     c.querySelectorAll('.stars svg').forEach((s,i)=>{if(i<stars)setTimeout(()=>{s.innerHTML='<use href="#star"/>';s.classList.add('on');
       if(FXL()){s.classList.add('slam');tone(mf(74+i*5),.18,'sine',.05)}
       setTimeout(()=>{sfx.star(i);clack(.8+i*.1,.9);const[x,y]=center(s);burst(x,y,['#f6c945','#fff','#ffe37d'],26+i*8,7+i);buzz(20+i*10);HS=performance.now()+50;
         if(FXL()){c.classList.remove('thud');void c.offsetWidth;c.classList.add('thud')}},FXL()?320:0)},400+i*480)});
+    {const cb=c.querySelector('#wCoinB'),dt=c.querySelector('.wdet');cb.onclick=()=>{const o=dt.classList.toggle('hidden');cb.setAttribute('aria-expanded',!o);cb.querySelector('small').textContent=o?'details ▾':'hide ▴';clack(1.1,.4)}}
     const ws=c.querySelector('#wScore'),totEl=c.querySelector('.tot'),xb=c.querySelector('#wXp'),plEl=c.querySelector('#wPl');const t0=performance.now();(function cnt(){const k=Math.min(1,(performance.now()-t0)/1000);ws.textContent=Math.round(G.score*k).toLocaleString();if(k<1)requestAnimationFrame(cnt)})();
     const totN=totEl.querySelector('span:last-child');totN.textContent='+0';
     setTimeout(()=>{let[x,y]=center(totEl);if(!x&&!y){x=innerWidth/2;y=innerHeight/2}
